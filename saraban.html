@@ -21,9 +21,9 @@
     :root {
       --bg: #F4F6FB;
       --surface: #FFFFFF;
-      --glass: rgba(255, 255, 255, 0.88);
+      --glass: rgba(255, 255, 255, 0.9);
       --fill: rgba(118, 118, 128, 0.11);
-      --border: rgba(15, 23, 42, 0.08);
+      --border: rgba(15, 23, 42, 0.09);
       --text: #0F172A;
       --secondary: #64748B;
       --accent: #4F46E5;
@@ -33,9 +33,9 @@
     [data-theme="dark"] {
       --bg: #0B0D12;
       --surface: #1C1C1E;
-      --glass: rgba(24, 24, 28, 0.88);
+      --glass: rgba(24, 24, 28, 0.9);
       --fill: rgba(118, 118, 128, 0.24);
-      --border: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.1);
       --text: #F2F2F7;
       --secondary: #AEAEB2;
     }
@@ -47,29 +47,35 @@
       -webkit-font-smoothing: antialiased;
       overflow: hidden; overflow-x: hidden; touch-action: pan-y;
     }
-    .app { max-width: 580px; width: 100%; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; }
+    .app { max-width: 960px; width: 100%; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; }
     .topbar {
       flex-shrink: 0; background: var(--glass); backdrop-filter: saturate(180%) blur(24px);
       border-bottom: 0.5px solid var(--border);
-      padding: calc(10px + env(safe-area-inset-top)) 16px 10px; z-index: 20;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px; z-index: 20;
     }
     .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .top-row h1 { margin: 0; font-size: 17.5px; font-weight: 700; letter-spacing: -0.02em; }
+    .top-row h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
     .sub-line { font-size: 11.5px; color: var(--secondary); margin-top: 2px; }
     .seg-bar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
-      background: var(--fill); padding: 4px; border-radius: 13px; margin-top: 10px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      background: var(--fill); padding: 4px; border-radius: 13px; margin-top: 9px;
     }
     .seg-btn {
       border: none; background: transparent; color: var(--secondary);
-      font-family: inherit; font-size: 12.5px; font-weight: 600;
-      padding: 8px 6px; border-radius: 10px; cursor: pointer; transition: all 0.2s;
+      font-family: inherit; font-size: 11.5px; font-weight: 600;
+      padding: 7px 3px; border-radius: 9px; cursor: pointer; transition: all 0.2s;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+    .cnt-dot {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 0 5px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 2px;
+    }
+    .cnt-dot.alert { background: #EF4444; color: #FFF; }
 
     .body-scroll {
       flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
-      padding: 14px 16px calc(32px + env(safe-area-inset-bottom)); scrollbar-width: none;
+      padding: 12px 14px calc(32px + env(safe-area-inset-bottom)); scrollbar-width: none;
     }
     .body-scroll::-webkit-scrollbar { display: none; }
 
@@ -83,12 +89,10 @@
 
     .dropzone {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px; padding: 20px 14px; border-radius: 18px;
+      gap: 6px; padding: 18px 14px; border-radius: 18px;
       border: 2px dashed var(--accent); background: var(--accent-soft);
       color: var(--accent); text-align: center; cursor: pointer;
-      transition: transform 0.16s ease, background 0.2s;
     }
-    .dropzone:active { transform: scale(0.98); }
     .dropzone strong { font-size: 14px; }
     .dropzone span { font-size: 11.5px; color: var(--secondary); }
 
@@ -119,7 +123,7 @@
     .btn-primary {
       width: 100%; border: none; background: var(--accent); color: #FFF;
       font-family: inherit; font-size: 13.5px; font-weight: 600;
-      height: 43px; border-radius: 13px; cursor: pointer;
+      height: 42px; border-radius: 13px; cursor: pointer;
     }
     .btn-primary:active { transform: scale(0.97); }
     .btn-soft {
@@ -127,26 +131,47 @@
       font-family: inherit; font-size: 12px; font-weight: 600;
       padding: 7px 11px; border-radius: 10px; cursor: pointer;
     }
-    .btn-soft.danger { background: rgba(239, 68, 68, 0.12); color: #DC2626; }
+    .btn-soft.ok { background: #10B981; color: #FFF; }
+    .btn-soft.danger { background: rgba(239, 68, 68, 0.14); color: #DC2626; }
 
     .preview-thumb {
-      width: 100%; max-height: 220px; object-fit: contain; background: #fff;
+      width: 100%; max-height: 200px; object-fit: contain; background: #fff;
       border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px;
     }
     .badge {
-      display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px;
-      border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-right: 4px;
+      display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-right: 3px;
     }
     .badge.red { background: rgba(239, 68, 68, 0.14); color: #DC2626; }
     .badge.amber { background: rgba(245, 158, 11, 0.16); color: #B45309; }
     .badge.green { background: rgba(16, 185, 129, 0.14); color: #059669; }
 
-    .reg-item {
-      padding: 11px 0; border-bottom: 0.5px solid var(--border);
+    /* Official Saraban Register Table */
+    .tbl-wrap {
+      width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border: 0.5px solid var(--border); border-radius: 14px;
     }
-    .reg-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .reg-title { font-size: 14px; font-weight: 700; margin: 4px 0 3px; line-height: 1.35; }
-    .reg-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    table.sar-tbl {
+      width: 100%; min-width: 680px; border-collapse: collapse; font-size: 12.5px;
+    }
+    table.sar-tbl th {
+      background: var(--bg); color: var(--secondary); font-weight: 700;
+      text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    table.sar-tbl td {
+      padding: 9px 8px; border-bottom: 0.5px solid var(--border); vertical-align: top; line-height: 1.4;
+    }
+    table.sar-tbl tr:last-child td { border-bottom: none; }
+    table.sar-tbl tr:hover td { background: rgba(79, 70, 229, 0.03); }
+
+    .res-card {
+      padding: 12px; border-radius: 15px; background: var(--bg);
+      border: 0.5px solid var(--border); margin-bottom: 9px;
+    }
+    .res-num-pill {
+      display: inline-block; font-size: 14px; font-weight: 800; color: #059669;
+      background: rgba(16, 185, 129, 0.14); padding: 3px 10px; border-radius: 9px; margin: 4px 0;
+    }
 
     .backdrop {
       position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.42);
@@ -167,7 +192,7 @@
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.92); color: #FFF; font-size: 13px; font-weight: 600;
-      padding: 10px 18px; border-radius: 999px; display: none; z-index: 95;
+      padding: 10px 18px; border-radius: 999px; display: none; z-index: 95; text-align: center; max-width: 92vw;
     }
     .toast.show { display: block; }
     .hidden { display: none !important; }
@@ -178,14 +203,16 @@
     <header class="topbar">
       <div class="top-row">
         <div>
-          <h1>📨 ระบบสารบรรณอัจฉริยะ</h1>
-          <div class="sub-line" id="userSub">อ่านหัวหนังสือ PDF/รูป อัตโนมัติ (ยังไม่ลง Drive)</div>
+          <h1>📨 ระบบสารบรรณโรงเรียนบ้านป่าไผ่</h1>
+          <div class="sub-line" id="userSub">ทะเบียนรับ • ทะเบียนส่ง • จองเลขหนังสือ</div>
         </div>
-        <button type="button" class="btn-soft" id="exportLedgerBtn">🖨️ ทะเบียนคุม A4</button>
+        <button type="button" class="btn-soft" id="exportPdfBtn">🖨️ พิมพ์ A4</button>
       </div>
       <div class="seg-bar">
-        <button type="button" class="seg-btn active" data-tab="scan">📥 รับหนังสือ (อ่านอัตโนมัติ)</button>
-        <button type="button" class="seg-btn" data-tab="register">📋 ทะเบียนคุม (<span id="regCount">0</span>)</button>
+        <button type="button" class="seg-btn active" data-tab="scan">📥 รับหนังสือ</button>
+        <button type="button" class="seg-btn" data-tab="received">📋 ทะเบียนรับ<span class="cnt-dot" id="cntRec">0</span></button>
+        <button type="button" class="seg-btn" data-tab="sent">📤 ทะเบียนส่ง<span class="cnt-dot" id="cntSent">0</span></button>
+        <button type="button" class="seg-btn" data-tab="reserve">🎫 จองเลข<span class="cnt-dot" id="cntRes">0</span></button>
       </div>
     </header>
     <main class="body-scroll" id="mainBody"></main>
@@ -205,7 +232,9 @@
   <script>
     document.documentElement.dataset.theme = localStorage.getItem("bpp_connect_theme_v1") || "light";
 
-    const STORAGE_KEY = "bpp_saraban_local_v1";
+    const STORAGE_KEY = "bpp_saraban_v2";
+    const LEGACY_KEY = "bpp_saraban_local_v1";
+    const SCHOOL_CODE_PREFIX = "ศธ 04065.39/";
     const DOC_TYPES = [
       "หนังสือภายนอก",
       "หนังสือภายใน (บันทึกข้อความ)",
@@ -216,21 +245,33 @@
       "หนังสือประทับตรา",
       "รายงานการประชุม"
     ];
+    const RESERVE_TYPES = [
+      { id: "sent_ext", label: "หนังสือส่งภายนอก (ศธ 04065.39/...)", prefix: SCHOOL_CODE_PREFIX, suffixYear: false },
+      { id: "command", label: "คำสั่งโรงเรียน (.../พ.ศ.)", prefix: "", suffixYear: true },
+      { id: "announce", label: "ประกาศโรงเรียน (.../พ.ศ.)", prefix: "", suffixYear: true },
+      { id: "cert", label: "หนังสือรับรอง (.../พ.ศ.)", prefix: "", suffixYear: true }
+    ];
 
     function getCurrentUser() {
       const uid = localStorage.getItem("bpp_connect_user_v1");
       const users = (window.SCHOOL_CONFIG && window.SCHOOL_CONFIG.users) || [];
-      return users.find((u) => u.id === uid) || users[0] || { id: "", name: "เจ้าหน้าที่ธุรการ", shortName: "ธุรการ", role: "teacher" };
+      return users.find((u) => u.id === uid) || users[0] || { id: "thanakarin", name: "นายธานครินทร์ สุเมธาลังการ", shortName: "ครูธานครินทร์", role: "admin" };
     }
     const currentUser = getCurrentUser();
+    // ธุรการ (คุณภัทรญา), แอดมิน (ครูธานครินทร์), และ ผอ.นภาพร สามารถอนุมัติเลขได้
+    const canApproveNumber = currentUser.id === "pattaraya" || currentUser.role === "admin" || currentUser.role === "director";
     const canEndorse = currentUser.role === "director" || currentUser.role === "admin";
-    document.getElementById("userSub").textContent = `${currentUser.shortName || currentUser.name} • โหมดเว็บ (ยังไม่ลง Drive)`;
+    document.getElementById("userSub").textContent = `${currentUser.shortName || currentUser.name} • ${canApproveNumber ? "สิทธิ์อนุมัติเลข/ธุรการ" : "สิทธิ์คุณครู (จองเลขได้)"}`;
+
+    function getNewsApiUrl() {
+      return (localStorage.getItem("bpp_connect_news_api_v1") || (window.SCHOOL_CONFIG && window.SCHOOL_CONFIG.newsBackendUrl) || "").trim();
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg; el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2700);
     }
 
     function openSheet(html) {
@@ -249,39 +290,27 @@
         document.head.appendChild(s);
       });
     }
-
     async function ensurePdfJs() {
       if (window.pdfjsLib) return window.pdfjsLib;
       await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
       return window.pdfjsLib;
     }
-
     async function ensureTesseract() {
       if (window.Tesseract) return window.Tesseract;
       await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
       return window.Tesseract;
     }
-
-    // จัดเรียงข้อความจาก pdf.js ตามพิกัด Y/X ให้คงคอลัมน์ซ้าย/ขวา (\t)
     function extractLinesFromPdfText(textContent) {
       const items = (textContent.items || [])
         .filter((it) => it.str && it.str.trim())
-        .map((it) => ({
-          str: it.str,
-          x: it.transform[4],
-          y: it.transform[5],
-          w: it.width || 0
-        }));
+        .map((it) => ({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width || 0 }));
       items.sort((a, b) => (Math.abs(b.y - a.y) > 4 ? b.y - a.y : a.x - b.x));
       const rows = [];
       items.forEach((it) => {
         const last = rows[rows.length - 1];
-        if (!last || Math.abs(last.y - it.y) > 6) {
-          rows.push({ y: it.y, parts: [it] });
-        } else {
-          last.parts.push(it);
-        }
+        if (!last || Math.abs(last.y - it.y) > 6) rows.push({ y: it.y, parts: [it] });
+        else last.parts.push(it);
       });
       return rows.map((row) => {
         row.parts.sort((a, b) => a.x - b.x);
@@ -299,29 +328,106 @@
       }).join("\n");
     }
 
+    // โหลดข้อมูลทะเบียนรับ + ทะเบียนส่ง + คำขอจองเลข (ย้ายของเก่าจาก bpp_saraban_local_v1 ให้อัตโนมัติ)
+    let db = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.received)) {
+            return { updatedAt: parsed.updatedAt || 0, received: parsed.received || [], sent: parsed.sent || [], reservations: parsed.reservations || [] };
+          }
+        }
+        const old = JSON.parse(localStorage.getItem(LEGACY_KEY) || "[]");
+        return { updatedAt: 0, received: Array.isArray(old) ? old : [], sent: [], reservations: [] };
+      } catch (_) {
+        return { updatedAt: 0, received: [], sent: [], reservations: [] };
+      }
+    })();
+
+    function saveDb() {
+      db.updatedAt = Date.now();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (_) {}
+      const apiUrl = getNewsApiUrl();
+      if (apiUrl) {
+        fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ action: "save_kv", key: STORAGE_KEY, value: db })
+        }).catch(() => {});
+      }
+      updateTabCounts();
+    }
+
+    function sendPushNotify(targetUserIds, title, body) {
+      const apiUrl = getNewsApiUrl();
+      if (!apiUrl || !targetUserIds || !targetUserIds.length) return;
+      fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ action: "saraban_notify", targetUserIds, title, body })
+      }).catch(() => {});
+    }
+
+    function pullCloud() {
+      const apiUrl = getNewsApiUrl();
+      if (!apiUrl) return;
+      fetch(`${apiUrl}?action=get_kv&key=${encodeURIComponent(STORAGE_KEY)}`, { cache: "no-store" })
+        .then((r) => r.json())
+        .then((json) => {
+          if (json && json.ok && json.value && (json.value.updatedAt || 0) > (db.updatedAt || 0)) {
+            db = {
+              updatedAt: json.value.updatedAt || Date.now(),
+              received: Array.isArray(json.value.received) ? json.value.received : [],
+              sent: Array.isArray(json.value.sent) ? json.value.sent : [],
+              reservations: Array.isArray(json.value.reservations) ? json.value.reservations : []
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            render();
+          }
+        })
+        .catch(() => {});
+    }
+
     const ui = {
       tab: "scan",
-      records: (() => {
-        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) { return []; }
-      })(),
       parsed: null,
       rawText: "",
       previewDataUrl: "",
       fileName: "",
       readMethod: "",
-      filterType: "ทั้งหมด",
-      query: ""
+      recQuery: "",
+      recType: "ทั้งหมด",
+      sentQuery: "",
+      resFilter: "all"
     };
 
-    function saveRecords() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ui.records)); } catch (_) {}
-      document.getElementById("regCount").textContent = ui.records.length;
+    function thaiYearNow() { return String(new Date().getFullYear() + 543); }
+    function thaiDateToday() {
+      const d = new Date();
+      const m = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+      return `${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear() + 543}`;
+    }
+    function nextReceiveNo() {
+      const y = thaiYearNow();
+      const n = db.received.filter((r) => String(r.receiveNo || "").endsWith("/" + y)).length + 1;
+      return `${String(n).padStart(3, "0")}/${y}`;
+    }
+    function nextSentNo(reserveTypeId = "sent_ext") {
+      const y = thaiYearNow();
+      const rt = RESERVE_TYPES.find((x) => x.id === reserveTypeId) || RESERVE_TYPES[0];
+      const existing = db.sent.filter((s) => (s.reserveTypeId || "sent_ext") === rt.id && String(s.year || y) === y).length;
+      const num = String(existing + 1).padStart(3, "0");
+      return rt.suffixYear ? `${num}/${y}` : `${rt.prefix}${num}`;
     }
 
-    function nextReceiveNo() {
-      const year = String(new Date().getFullYear() + 543);
-      const count = ui.records.filter((r) => String(r.receiveNo || "").endsWith("/" + year)).length + 1;
-      return `${String(count).padStart(3, "0")}/${year}`;
+    function updateTabCounts() {
+      document.getElementById("cntRec").textContent = db.received.length;
+      document.getElementById("cntSent").textContent = db.sent.length;
+      const pendingRes = db.reservations.filter((r) => r.status === "pending").length;
+      const resEl = document.getElementById("cntRes");
+      resEl.textContent = pendingRes > 0 ? pendingRes : db.reservations.length;
+      resEl.classList.toggle("alert", pendingRes > 0 && canApproveNumber);
     }
 
     function setProgress(show, label, pct) {
@@ -334,64 +440,41 @@
 
     async function handleFileUpload(file) {
       if (!file) return;
-      ui.fileName = file.name;
-      ui.previewDataUrl = "";
-      ui.rawText = "";
-      ui.readMethod = "";
+      ui.fileName = file.name; ui.previewDataUrl = ""; ui.rawText = ""; ui.readMethod = "";
       const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-
       try {
-        let extractedText = "";
-        let imageForOcr = null;
-
+        let extractedText = "", imageForOcr = null;
         if (isPdf) {
           setProgress(true, "กำลังเปิดและอ่านข้อความจากไฟล์ PDF...", 20);
           const pdfjs = await ensurePdfJs();
-          const buf = await file.arrayBuffer();
-          const pdf = await pdfjs.getDocument({ data: buf }).promise;
+          const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
           const page = await pdf.getPage(1);
-
-          // เรนเดอร์หน้าแรกเป็นภาพตัวอย่าง (และเผื่อใช้ OCR ถ้าเป็น PDF สแกน)
           const vp = page.getViewport({ scale: 1.8 });
           const canvas = document.createElement("canvas");
-          canvas.width = vp.width;
-          canvas.height = vp.height;
+          canvas.width = vp.width; canvas.height = vp.height;
           await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
           ui.previewDataUrl = canvas.toDataURL("image/jpeg", 0.78);
-
-          const textContent = await page.getTextContent();
-          extractedText = extractLinesFromPdfText(textContent);
+          extractedText = extractLinesFromPdfText(await page.getTextContent());
           setProgress(true, "วิเคราะห์หัวหนังสือราชการ...", 65);
-
-          if (extractedText.replace(/\s+/g, "").length >= 30) {
-            ui.readMethod = "อ่านข้อความจาก PDF โดยตรง (ความแม่นยำสูง)";
-          } else {
-            imageForOcr = canvas;
-          }
+          if (extractedText.replace(/\s+/g, "").length >= 30) ui.readMethod = "อ่านข้อความจาก PDF โดยตรง (แม่นยำสูง)";
+          else imageForOcr = canvas;
         } else {
-          // ไฟล์รูปภาพ (.jpg / .png)
-          ui.previewDataUrl = await new Promise((res) => {
-            const r = new FileReader();
-            r.onload = () => res(r.result);
-            r.readAsDataURL(file);
-          });
+          ui.previewDataUrl = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
           imageForOcr = ui.previewDataUrl;
         }
-
         if (imageForOcr) {
-          setProgress(true, "เอกสารเป็นภาพสแกน — กำลังอ่านภาษาไทยด้วย OCR (รอสักครู่)...", 35);
+          setProgress(true, "เอกสารเป็นภาพสแกน — กำลังอ่านภาษาไทยด้วย OCR...", 35);
           const Tesseract = await ensureTesseract();
           const result = await Tesseract.recognize(imageForOcr, "tha+eng", {
             logger: (m) => {
               if (m.status === "recognizing text" && typeof m.progress === "number") {
-                setProgress(true, `กำลังอ่านตัวหนังสือภาษาไทย (OCR)... ${Math.round(m.progress * 100)}%`, 35 + Math.round(m.progress * 60));
+                setProgress(true, `กำลังอ่านภาษาไทย (OCR)... ${Math.round(m.progress * 100)}%`, 35 + Math.round(m.progress * 60));
               }
             }
           });
           extractedText = (result && result.data && result.data.text) || "";
-          ui.readMethod = "อ่านจากภาพสแกนด้วย OCR ภาษาไทย (โปรดตรวจคำสะกดเล็กน้อย)";
+          ui.readMethod = "อ่านจากภาพสแกนด้วย OCR ภาษาไทย";
         }
-
         ui.rawText = extractedText;
         ui.parsed = window.BPP_SARABAN.parseThaiOfficialDoc(extractedText);
         setProgress(false);
@@ -412,55 +495,47 @@
         "เรื่อง ขอเชิญประชุมผู้บริหารสถานศึกษาและครูวิชาการ ประจำภาคเรียนที่ ๒",
         "เรียน ผู้อำนวยการโรงเรียนบ้านป่าไผ่",
         "สิ่งที่ส่งมาด้วย กำหนดการประชุม จำนวน ๑ ฉบับ",
-        "ด้วยสำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต ๔ จะจัดการประชุมชี้แจงแนวทางการพัฒนาคุณภาพการศึกษา",
         "ขอแสดงความนับถือ"
       ].join("\n");
       ui.fileName = "ตัวอย่าง_หนังสือราชการ_สพป.นม.4.pdf";
-      ui.previewDataUrl = "";
-      ui.rawText = sample;
-      ui.readMethod = "ตัวอย่างทดสอบการอ่านหัวหนังสือราชการ";
+      ui.previewDataUrl = ""; ui.rawText = sample;
+      ui.readMethod = "ตัวอย่างทดสอบการอ่านหัวหนังสือ";
       ui.parsed = window.BPP_SARABAN.parseThaiOfficialDoc(sample);
       showToast("ดึงข้อมูลตัวอย่างเรียบร้อย!");
       render();
     }
 
     function renderScanTab() {
-      const p = ui.parsed || { docType: "หนังสือภายนอก", fromAgency: "", docNo: "", docDate: "", subject: "", to: "", urgency: "", reference: "", enclosures: "", found: {} };
+      const p = ui.parsed || { docType: "หนังสือภายนอก", fromAgency: "", docNo: "", docDate: "", subject: "", to: "", urgency: "", found: {} };
       const tag = (k) => (p.found && p.found[k]) ? `<span class="auto-tag">✓ อ่านอัตโนมัติ</span>` : "";
-
+      const esc = (v) => String(v || "").replace(/"/g, "&quot;");
       return `
         <div class="card">
           <h2>📄 อัปโหลดหนังสือต้นเรื่อง (PDF หรือ รูปถ่าย)</h2>
-          <label class="dropzone" id="dropZone">
-            <div style="font-size:28px">📤</div>
+          <label class="dropzone">
+            <div style="font-size:26px">📤</div>
             <strong>แตะเพื่อเลือกไฟล์ PDF หรือรูปหนังสือราชการ</strong>
             <span>ระบบอ่านประเภทเอกสาร, หน่วยงาน, เลขที่, ชื่อเรื่อง และเรียนใครให้อัตโนมัติ</span>
             <input type="file" id="docFileIn" accept=".pdf,image/*" class="hidden" />
           </label>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px">
-            <span class="meta">${ui.fileName ? `ไฟล์ล่าสุด: ${ui.fileName}` : "ยังไม่บันทึกลง Google Drive (เก็บในเว็บก่อน)"}</span>
-            <button type="button" class="btn-soft" id="sampleBtn">✨ ทดลองอ่านตัวอย่าง</button>
+            <span class="meta">${ui.fileName ? `ไฟล์: ${ui.fileName}` : "ยังไม่บันทึกลง Google Drive"}</span>
+            <button type="button" class="btn-soft" id="sampleBtn">✨ ทดลองตัวอย่าง</button>
           </div>
           <div class="progress-box hidden" id="scanProgress">
             <div id="scanProgText">กำลังอ่านเอกสาร...</div>
             <div class="bar-track"><div class="bar-fill" id="scanProgBar"></div></div>
           </div>
         </div>
-
         <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-            <h2 style="margin:0">🔎 ผลการอ่านหัวหนังสือ (แก้ไขเพิ่มเติมได้)</h2>
-            ${p.isCircular ? `<span class="badge amber">หนังสือเวียน (/ว)</span>` : ""}
-          </div>
+          <h2>🔎 ผลการอ่านหัวหนังสือ (ตรวจแก้ก่อนลงทะเบียนรับ)</h2>
           ${ui.readMethod ? `<div class="meta" style="margin-bottom:8px">วิธีอ่าน: ${ui.readMethod}</div>` : ""}
-          ${ui.previewDataUrl ? `<img class="preview-thumb" src="${ui.previewDataUrl}" alt="ตัวอย่างเอกสารหน้าแรก" />` : ""}
-
+          ${ui.previewDataUrl ? `<img class="preview-thumb" src="${ui.previewDataUrl}" alt="" />` : ""}
           <div class="row-2">
             <div>
               <label class="lbl"><span>ประเภทเอกสาร</span>${tag("docType")}</label>
               <select class="select-field" id="fDocType">
                 ${DOC_TYPES.map((t) => `<option value="${t}" ${p.docType === t ? "selected" : ""}>${t}</option>`).join("")}
-                ${p.docType && !DOC_TYPES.includes(p.docType) ? `<option value="${p.docType}" selected>${p.docType}</option>` : ""}
               </select>
             </div>
             <div>
@@ -470,86 +545,279 @@
               </select>
             </div>
           </div>
-
           <label class="lbl"><span>จากหน่วยงาน</span>${tag("fromAgency")}</label>
-          <input class="field" id="fAgency" placeholder="เช่น สำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต 4" value="${(p.fromAgency || "").replace(/"/g, "&quot;")}" />
-
+          <input class="field" id="fAgency" placeholder="ชื่อหน่วยงานต้นเรื่อง" value="${esc(p.fromAgency)}" />
           <div class="row-2">
-            <div>
-              <label class="lbl"><span>เลขที่หนังสือ (ที่)</span>${tag("docNo")}</label>
-              <input class="field" id="fDocNo" placeholder="เช่น ศธ 04065/ว 1234" value="${(p.docNo || "").replace(/"/g, "&quot;")}" />
-            </div>
-            <div>
-              <label class="lbl"><span>ลงวันที่</span>${tag("docDate")}</label>
-              <input class="field" id="fDocDate" placeholder="เช่น 29 พฤศจิกายน 2569" value="${(p.docDate || "").replace(/"/g, "&quot;")}" />
-            </div>
+            <div><label class="lbl"><span>เลขที่หนังสือ</span>${tag("docNo")}</label><input class="field" id="fDocNo" placeholder="เช่น ศธ 04065/ว 1234" value="${esc(p.docNo)}" /></div>
+            <div><label class="lbl"><span>ลงวันที่</span>${tag("docDate")}</label><input class="field" id="fDocDate" placeholder="เช่น 29 พ.ย. 2569" value="${esc(p.docDate)}" /></div>
           </div>
-
           <label class="lbl"><span>ชื่อเรื่อง</span>${tag("subject")}</label>
           <textarea class="textarea-field" id="fSubject" rows="2" placeholder="ชื่อเรื่องหนังสือราชการ">${p.subject || ""}</textarea>
-
           <label class="lbl"><span>เรียน / ถึงใคร</span>${tag("to")}</label>
-          <input class="field" id="fTo" placeholder="เช่น ผู้อำนวยการโรงเรียนบ้านป่าไผ่" value="${(p.to || "").replace(/"/g, "&quot;")}" />
-
-          ${ui.rawText ? `
-            <details style="margin:6px 0 10px;font-size:12px;color:var(--secondary)">
-              <summary style="cursor:pointer;font-weight:600">ดูข้อความดิบที่ระบบอ่านได้จากไฟล์</summary>
-              <pre style="white-space:pre-wrap;background:var(--bg);padding:8px;border-radius:10px;max-height:140px;overflow:auto;font-family:inherit;font-size:11.5px">${ui.rawText.replace(/</g, "&lt;")}</pre>
-            </details>` : ""}
-
-          <button type="button" class="btn-primary" id="saveRegisterBtn">📥 บันทึกลงทะเบียนหนังสือรับ (เลขรับ ${nextReceiveNo()})</button>
-        </div>
-      `;
+          <input class="field" id="fTo" placeholder="เช่น ผู้อำนวยการโรงเรียนบ้านป่าไผ่" value="${esc(p.to)}" />
+          <button type="button" class="btn-primary" id="saveReceivedBtn">📥 ลงทะเบียนหนังสือรับ (เลขรับ ${nextReceiveNo()})</button>
+        </div>`;
     }
 
-    function renderRegisterTab() {
-      const types = ["ทั้งหมด", ...DOC_TYPES];
-      const q = ui.query.trim().toLowerCase();
-      const filtered = ui.records.filter((r) => {
-        if (ui.filterType !== "ทั้งหมด" && r.docType !== ui.filterType) return false;
+    function renderReceivedTableTab() {
+      const q = ui.recQuery.trim().toLowerCase();
+      const filtered = db.received.filter((r) => {
+        if (ui.recType !== "ทั้งหมด" && r.docType !== ui.recType) return false;
         if (!q) return true;
         return `${r.receiveNo} ${r.docNo} ${r.fromAgency} ${r.subject} ${r.to} ${r.endorseNote || ""}`.toLowerCase().includes(q);
       });
-
       return `
         <div class="card">
-          <input type="search" class="field" id="regSearchIn" placeholder="🔍 ค้นหาเลขรับ, เลขที่หนังสือ, หน่วยงาน, ชื่อเรื่อง..." value="${ui.query.replace(/"/g, "&quot;")}" />
-          <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">
-            ${types.map((t) => `<button type="button" class="btn-soft" style="flex-shrink:0;${ui.filterType === t ? "background:var(--accent);color:#FFF" : ""}" data-ftype="${t}">${t}</button>`).join("")}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+            <h2 style="margin:0">📋 ทะเบียนหนังสือรับ (${filtered.length} ฉบับ)</h2>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn-soft" id="exportRecCsvBtn">📊 Excel</button>
+              <button type="button" class="btn-soft" id="goScanBtn">+ รับหนังสือใหม่</button>
+            </div>
           </div>
+          <div class="row-2" style="margin-bottom:6px">
+            <input type="search" class="field" id="recSearchIn" placeholder="🔍 ค้นหาเลขรับ, เรื่อง, หน่วยงาน..." value="${ui.recQuery.replace(/"/g, "&quot;")}" style="margin:0" />
+            <select class="select-field" id="recTypeSel" style="margin:0">
+              <option value="ทั้งหมด">ทุกประเภทเอกสาร</option>
+              ${DOC_TYPES.map((t) => `<option value="${t}" ${ui.recType === t ? "selected" : ""}>${t}</option>`).join("")}
+            </select>
+          </div>
+          <div class="tbl-wrap">
+            <table class="sar-tbl">
+              <thead>
+                <tr>
+                  <th>เลขรับ</th>
+                  <th>วันที่รับ</th>
+                  <th>ที่หนังสือ / ลงวันที่</th>
+                  <th>จากหน่วยงาน</th>
+                  <th>เรื่อง / เรียน</th>
+                  <th>การปฏิบัติ (เกษียณ)</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.length ? filtered.map((r) => `
+                  <tr>
+                    <td><strong>${r.receiveNo}</strong><br><span class="badge">${r.docType}</span></td>
+                    <td style="white-space:nowrap">${r.receivedDate || "-"}</td>
+                    <td><strong>${r.docNo || "-"}</strong><br><span class="meta">${r.docDate || "-"}</span></td>
+                    <td>${r.fromAgency || "-"}</td>
+                    <td>
+                      ${r.urgency && r.urgency !== "ปกติ" ? `<span class="badge red">${r.urgency}</span>` : ""}
+                      <strong>${r.subject || "-"}</strong>
+                      <div class="meta">เรียน: ${r.to || "-"}</div>
+                    </td>
+                    <td>
+                      ${r.endorseNote ? `<div>${r.endorseNote}</div><div class="meta">มอบหมาย: ${r.assignedTo || "-"}</div>` : `<span class="badge amber">รอ ผอ.เกษียณ</span>`}
+                      ${r.status === "ack" ? `<div><span class="badge green">รับทราบแล้ว ✓</span></div>` : ""}
+                    </td>
+                    <td style="white-space:nowrap">
+                      ${canEndorse ? `<button type="button" class="btn-soft" data-endorse="${r.id}">✍️</button>` : ""}
+                      ${r.status === "endorsed" ? `<button type="button" class="btn-soft ok" data-ack="${r.id}">✓</button>` : ""}
+                      <button type="button" class="btn-soft danger" data-del-rec="${r.id}">ลบ</button>
+                    </td>
+                  </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--secondary)">ยังไม่มีรายการในทะเบียนรับ</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function renderSentTableTab() {
+      const q = ui.sentQuery.trim().toLowerCase();
+      const filtered = db.sent.filter((s) => {
+        if (!q) return true;
+        return `${s.sentNo} ${s.subject} ${s.to} ${s.requestedBy} ${s.docType}`.toLowerCase().includes(q);
+      });
+      return `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+            <h2 style="margin:0">📤 ทะเบียนหนังสือส่ง (${filtered.length} ฉบับ)</h2>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn-soft" id="exportSentCsvBtn">📊 Excel</button>
+              <button type="button" class="btn-soft ok" id="addSentDirectBtn">+ ออกเลขส่งใหม่</button>
+            </div>
+          </div>
+          <input type="search" class="field" id="sentSearchIn" placeholder="🔍 ค้นหาเลขส่ง, เรื่อง, หน่วยงานปลายทาง, ชื่อครู..." value="${ui.sentQuery.replace(/"/g, "&quot;")}" />
+          <div class="tbl-wrap">
+            <table class="sar-tbl">
+              <thead>
+                <tr>
+                  <th>เลขที่หนังสือส่ง</th>
+                  <th>ลงวันที่</th>
+                  <th>ประเภท</th>
+                  <th>จาก → ถึง</th>
+                  <th>เรื่อง</th>
+                  <th>ผู้ขอ/ผู้บันทึก</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.length ? filtered.map((s) => `
+                  <tr>
+                    <td><strong style="color:var(--accent)">${s.sentNo}</strong></td>
+                    <td style="white-space:nowrap">${s.docDate || "-"}</td>
+                    <td><span class="badge">${s.docType || "หนังสือส่ง"}</span></td>
+                    <td>โรงเรียนบ้านป่าไผ่<br><span class="meta">ถึง: ${s.to || "-"}</span></td>
+                    <td><strong>${s.subject || "-"}</strong></td>
+                    <td>${s.requestedBy || "-"}<br><span class="meta">อนุมัติ: ${s.approvedBy || "-"}</span></td>
+                    <td><button type="button" class="btn-soft danger" data-del-sent="${s.id}">ลบ</button></td>
+                  </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--secondary)">ยังไม่มีรายการในทะเบียนส่ง — กด "+ ออกเลขส่งใหม่" หรืออนุมัติจากแท็บ "จองเลข"</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function renderReserveTab() {
+      const pending = db.reservations.filter((r) => r.status === "pending");
+      const list = db.reservations.filter((r) => {
+        if (ui.resFilter === "pending") return r.status === "pending";
+        if (ui.resFilter === "mine") return r.requesterId === currentUser.id;
+        return true;
+      });
+      return `
+        <div class="card">
+          <h2>🎫 ขอจองเลขหนังสือ (สำหรับคุณครู)</h2>
+          <div class="meta" style="margin-bottom:8px">กรอกเรื่องและส่งคำขอ → ธุรการอนุมัติเลข → ระบบแจ้งเตือนเลขหนังสือกลับเข้ามือถือคุณครูทันที</div>
+          <div class="row-2">
+            <div>
+              <label class="lbl"><span>ประเภทเลขที่ต้องการจอง</span></label>
+              <select class="select-field" id="resTypeSel">
+                ${RESERVE_TYPES.map((rt) => `<option value="${rt.id}">${rt.label}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="lbl"><span>ลงวันที่</span></label>
+              <input class="field" id="resDateIn" value="${thaiDateToday()}" />
+            </div>
+          </div>
+          <label class="lbl"><span>ชื่อเรื่องหนังสือ</span></label>
+          <input class="field" id="resSubjectIn" placeholder="เช่น ขอส่งรายชื่อนักเรียนเข้าร่วมแข่งขันทักษะวิชาการ" />
+          <label class="lbl"><span>ถึง (หน่วยงาน / ผู้รับ)</span></label>
+          <input class="field" id="resToIn" placeholder="เช่น ผู้อำนวยการสำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต 4" />
+          <button type="button" class="btn-primary" id="submitReserveBtn">🎫 ส่งคำขอจองเลขให้ธุรการอนุมัติ</button>
         </div>
 
         <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-            <h2 style="margin:0">📋 ทะเบียนหนังสือรับ (${filtered.length} ฉบับ)</h2>
-            <button type="button" class="btn-soft" id="exportCsvBtn">📊 Excel (.csv)</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+            <h2 style="margin:0">📌 รายการจองเลข (${list.length}) ${pending.length ? `<span class="badge red">รออนุมัติ ${pending.length}</span>` : ""}</h2>
+            <div style="display:flex;gap:5px">
+              <button type="button" class="btn-soft" style="${ui.resFilter === "all" ? "background:var(--accent);color:#FFF" : ""}" data-rfilt="all">ทั้งหมด</button>
+              <button type="button" class="btn-soft" style="${ui.resFilter === "pending" ? "background:var(--accent);color:#FFF" : ""}" data-rfilt="pending">รออนุมัติ</button>
+              <button type="button" class="btn-soft" style="${ui.resFilter === "mine" ? "background:var(--accent);color:#FFF" : ""}" data-rfilt="mine">ของฉัน</button>
+            </div>
           </div>
-          ${filtered.length ? filtered.map((r) => {
-            const stBadge = r.status === "ack" ? `<span class="badge green">รับทราบแล้ว ✓</span>`
-              : r.status === "endorsed" ? `<span class="badge">ผอ.เกษียณแล้ว</span>`
-              : `<span class="badge amber">รอ ผอ.เกษียณ</span>`;
-            const urgBadge = r.urgency && r.urgency !== "ปกติ" ? `<span class="badge red">${r.urgency}</span>` : "";
+
+          ${list.length ? list.map((r) => {
+            const rt = RESERVE_TYPES.find((x) => x.id === r.reserveTypeId) || RESERVE_TYPES[0];
+            const stBadge = r.status === "approved" ? `<span class="badge green">อนุมัติแล้ว ✓</span>`
+              : r.status === "rejected" ? `<span class="badge red">ไม่อนุมัติ</span>`
+              : `<span class="badge amber">รอธุรการอนุมัติ</span>`;
             return `
-              <div class="reg-item">
-                <div>
-                  <span class="badge">รับที่ ${r.receiveNo}</span>
-                  <span class="badge">${r.docType}</span>
-                  ${urgBadge}
-                  ${stBadge}
-                </div>
-                <div class="reg-title">${r.subject || "(ไม่ระบุชื่อเรื่อง)"}</div>
-                <div class="meta">ที่: ${r.docNo || "-"} • ลงวันที่: ${r.docDate || "-"}</div>
-                <div class="meta">จาก: ${r.fromAgency || "-"} → เรียน: ${r.to || "-"}</div>
-                ${r.endorseNote ? `<div class="meta" style="color:var(--accent);margin-top:3px">✍️ เกษียณ: ${r.endorseNote} ${r.assignedTo ? `(มอบหมาย: ${r.assignedTo})` : ""}</div>` : ""}
-                <div class="reg-actions">
-                  ${canEndorse ? `<button type="button" class="btn-soft" data-endorse="${r.id}">✍️ เกษียณ / มอบหมาย</button>` : ""}
-                  ${r.status === "endorsed" ? `<button type="button" class="btn-soft" data-ack="${r.id}">✅ รับทราบ</button>` : ""}
-                  <button type="button" class="btn-soft danger" data-del="${r.id}">ลบ</button>
-                </div>
+              <div class="res-card">
+                <div>${stBadge}<span class="badge">${rt.label.split(" ")[0]}</span><span class="meta">ผู้จอง: <strong>${r.requesterName}</strong> • ${r.requestedAt}</span></div>
+                <div style="font-size:14px;font-weight:700;margin-top:4px">${r.subject}</div>
+                <div class="meta">ถึง: ${r.to || "-"} • ลงวันที่: ${r.docDate || "-"}</div>
+                ${r.assignedNo ? `<div class="res-num-pill">เลขที่ได้รับ: ${r.assignedNo}</div> <button type="button" class="btn-soft" data-copy-no="${r.assignedNo}">📋 คัดลอกเลข</button>` : ""}
+                ${r.rejectReason ? `<div class="meta" style="color:#DC2626;margin-top:4px">เหตุผล: ${r.rejectReason}</div>` : ""}
+                ${r.status === "pending" && canApproveNumber ? `
+                  <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">
+                    <button type="button" class="btn-soft ok" data-approve-res="${r.id}">✅ อนุมัติและออกเลข (${nextSentNo(r.reserveTypeId)})</button>
+                    <button type="button" class="btn-soft danger" data-reject-res="${r.id}">✕ ไม่อนุมัติ</button>
+                  </div>` : ""}
               </div>`;
-          }).join("") : `<div class="meta" style="text-align:center;padding:24px 0">ยังไม่มีรายการในทะเบียน — อัปโหลดหนังสือที่แท็บ "รับหนังสือ" เพื่อเริ่มต้น</div>`}
+          }).join("") : `<div class="meta" style="text-align:center;padding:20px 0">ยังไม่มีรายการจองเลข</div>`}
+        </div>`;
+    }
+
+    function openApproveReserveSheet(resItem) {
+      const suggestedNo = nextSentNo(resItem.reserveTypeId);
+      openSheet(`
+        <h3 style="margin:0 0 6px">✅ อนุมัติและออกเลขหนังสือ</h3>
+        <div class="meta" style="margin-bottom:10px">ผู้ขอจอง: <strong>${resItem.requesterName}</strong><br>เรื่อง: ${resItem.subject}</div>
+        <label class="lbl"><span>เลขที่หนังสือที่จะอนุมัติให้ (แก้ไขได้)</span></label>
+        <input class="field" id="appNoIn" value="${suggestedNo}" />
+        <button type="button" class="btn-primary" id="confirmApproveBtn">✅ ยืนยันออกเลข + บันทึกทะเบียนส่ง + แจ้งเตือนครู</button>
+        <button type="button" class="btn-soft" id="cancelApproveBtn" style="width:100%;margin-top:8px">ยกเลิก</button>
+      `);
+      document.getElementById("cancelApproveBtn").onclick = closeSheet;
+      document.getElementById("confirmApproveBtn").onclick = () => {
+        const assignedNo = document.getElementById("appNoIn").value.trim() || suggestedNo;
+        const rt = RESERVE_TYPES.find((x) => x.id === resItem.reserveTypeId) || RESERVE_TYPES[0];
+        resItem.status = "approved";
+        resItem.assignedNo = assignedNo;
+        resItem.approvedBy = currentUser.shortName || currentUser.name;
+        resItem.approvedAt = new Date().toLocaleString("th-TH");
+
+        // เพิ่มเข้าตารางทะเบียนส่งให้อัตโนมัติ!
+        db.sent.unshift({
+          id: "sent-" + Date.now(),
+          sentNo: assignedNo,
+          year: thaiYearNow(),
+          reserveTypeId: resItem.reserveTypeId,
+          docType: rt.label.split(" ")[0],
+          docDate: resItem.docDate || thaiDateToday(),
+          to: resItem.to || "-",
+          subject: resItem.subject,
+          requestedBy: resItem.requesterName,
+          approvedBy: currentUser.shortName || currentUser.name
+        });
+
+        saveDb();
+        // ส่ง Push Notification เจาะจงไปที่มือถือครูคนจองทันที!
+        if (resItem.requesterId) {
+          sendPushNotify(
+            [resItem.requesterId],
+            `✅ อนุมัติเลขหนังสือแล้ว: ${assignedNo}`,
+            `เรื่อง: ${resItem.subject} (อนุมัติโดย ${currentUser.shortName})`
+          );
+        }
+        closeSheet();
+        showToast(`ออกเลข ${assignedNo} ลงทะเบียนส่งและส่งแจ้งเตือนให้ ${resItem.requesterName} แล้ว!`);
+        render();
+      };
+    }
+
+    function openAddSentDirectSheet() {
+      openSheet(`
+        <h3 style="margin:0 0 8px">📤 ออกเลขหนังสือส่งใหม่</h3>
+        <label class="lbl"><span>ประเภท</span></label>
+        <select class="select-field" id="dsType">
+          ${RESERVE_TYPES.map((rt) => `<option value="${rt.id}">${rt.label}</option>`).join("")}
+        </select>
+        <div class="row-2">
+          <div><label class="lbl"><span>เลขที่หนังสือส่ง</span></label><input class="field" id="dsNo" value="${nextSentNo("sent_ext")}" /></div>
+          <div><label class="lbl"><span>ลงวันที่</span></label><input class="field" id="dsDate" value="${thaiDateToday()}" /></div>
         </div>
-      `;
+        <label class="lbl"><span>ถึง (หน่วยงาน / ผู้รับ)</span></label>
+        <input class="field" id="dsTo" placeholder="เช่น ผอ.สพป.นครราชสีมา เขต 4" />
+        <label class="lbl"><span>เรื่อง</span></label>
+        <input class="field" id="dsSubj" placeholder="ชื่อเรื่องหนังสือส่ง" />
+        <button type="button" class="btn-primary" id="dsSaveBtn">💾 บันทึกลงทะเบียนส่ง</button>
+        <button type="button" class="btn-soft" id="dsCloseBtn" style="width:100%;margin-top:8px">ยกเลิก</button>
+      `);
+      document.getElementById("dsType").onchange = (e) => { document.getElementById("dsNo").value = nextSentNo(e.target.value); };
+      document.getElementById("dsCloseBtn").onclick = closeSheet;
+      document.getElementById("dsSaveBtn").onclick = () => {
+        const subject = document.getElementById("dsSubj").value.trim();
+        if (!subject) { showToast("กรุณากรอกชื่อเรื่อง"); return; }
+        const tid = document.getElementById("dsType").value;
+        const rt = RESERVE_TYPES.find((x) => x.id === tid) || RESERVE_TYPES[0];
+        db.sent.unshift({
+          id: "sent-" + Date.now(),
+          sentNo: document.getElementById("dsNo").value.trim() || nextSentNo(tid),
+          year: thaiYearNow(),
+          reserveTypeId: tid,
+          docType: rt.label.split(" ")[0],
+          docDate: document.getElementById("dsDate").value.trim() || thaiDateToday(),
+          to: document.getElementById("dsTo").value.trim() || "-",
+          subject,
+          requestedBy: currentUser.shortName || currentUser.name,
+          approvedBy: currentUser.shortName || currentUser.name
+        });
+        saveDb(); closeSheet(); showToast("บันทึกลงทะเบียนส่งแล้ว"); render();
+      };
     }
 
     function openEndorseSheet(rec) {
@@ -558,7 +826,6 @@
       openSheet(`
         <h3 style="margin:0 0 6px">✍️ เกษียณหนังสือรับที่ ${rec.receiveNo}</h3>
         <div class="meta" style="margin-bottom:10px">${rec.subject}</div>
-        <label class="lbl"><span>คำสั่งเกษียณ</span></label>
         <select class="select-field" id="enPreset">
           <option value="ทราบ / มอบหมายดำเนินการ">ทราบ / มอบหมายดำเนินการ</option>
           <option value="แจ้งคณะครูและบุคลากรทุกคนทราบ">แจ้งคณะครูและบุคลากรทุกคนทราบ</option>
@@ -566,145 +833,173 @@
           <option value="เก็บเข้าแฟ้มเพื่อทราบ">เก็บเข้าแฟ้มเพื่อทราบ</option>
         </select>
         <input class="field" id="enNote" placeholder="หรือพิมพ์ข้อความเกษียณเพิ่มเติม..." value="${(rec.endorseNote || "").replace(/"/g, "&quot;")}" />
-        <label class="lbl"><span>มอบหมายผู้รับผิดชอบ</span></label>
         <select class="select-field" id="enAssign">
-          <option value="คณะครูและบุคลากรทุกคน">คณะครูและบุคลากรทุกคน</option>
-          ${staff.map((u) => `<option value="${u.shortName}" ${rec.assignedTo === u.shortName ? "selected" : ""}>${u.shortName} (${u.position})</option>`).join("")}
+          <option value="all|คณะครูและบุคลากรทุกคน">คณะครูและบุคลากรทุกคน</option>
+          ${staff.map((u) => `<option value="${u.id}|${u.shortName}" ${rec.assignedTo === u.shortName ? "selected" : ""}>${u.shortName} (${u.position})</option>`).join("")}
         </select>
-        <button type="button" class="btn-primary" id="enSaveBtn">บันทึกคำสั่งเกษียณ</button>
+        <button type="button" class="btn-primary" id="enSaveBtn">บันทึกคำสั่งเกษียณ + แจ้งเตือนครู</button>
         <button type="button" class="btn-soft" id="enCloseBtn" style="width:100%;margin-top:8px">ยกเลิก</button>
       `);
       document.getElementById("enCloseBtn").onclick = closeSheet;
       document.getElementById("enSaveBtn").onclick = () => {
         const note = document.getElementById("enNote").value.trim() || document.getElementById("enPreset").value;
-        rec.endorseNote = note;
-        rec.assignedTo = document.getElementById("enAssign").value;
-        rec.status = "endorsed";
-        rec.endorsedAt = new Date().toLocaleString("th-TH");
-        saveRecords(); closeSheet(); showToast("บันทึกคำสั่งเกษียณเรียบร้อย"); render();
+        const [assignId, assignName] = document.getElementById("enAssign").value.split("|");
+        rec.endorseNote = note; rec.assignedTo = assignName; rec.status = "endorsed";
+        saveDb();
+        const notifyIds = assignId === "all" ? staff.map((u) => u.id) : [assignId];
+        sendPushNotify(notifyIds, `✍️ ผอ.เกษียณหนังสือ (${rec.receiveNo})`, `${rec.subject} — ${note}`);
+        closeSheet(); showToast("บันทึกคำสั่งเกษียณและแจ้งเตือนแล้ว"); render();
       };
     }
 
-    function exportCsv() {
-      const rows = [["เลขรับ", "วันที่รับ", "ประเภท", "ความเร็ว", "ที่หนังสือ", "ลงวันที่", "จากหน่วยงาน", "เรียน", "เรื่อง", "คำสั่งเกษียณ", "มอบหมาย"]];
-      ui.records.forEach((r) => rows.push([r.receiveNo, r.receivedDate, r.docType, r.urgency, r.docNo, r.docDate, r.fromAgency, r.to, r.subject, r.endorseNote || "", r.assignedTo || ""]));
+    function exportCsvFile(rows, name) {
       const csv = "\uFEFF" + rows.map((row) => row.map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-      a.download = `ทะเบียนหนังสือรับ_โรงเรียนบ้านป่าไผ่_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
+      a.download = name; a.click();
       showToast("ดาวน์โหลดไฟล์ Excel (.csv) แล้ว");
     }
 
-    async function exportLedgerPdf() {
-      const year = new Date().getFullYear() + 543;
-      const html = `
-        <div style="font-family:'TH SarabunIT9',sans-serif;font-size:14.5pt;color:#000">
-          <div style="text-align:center;font-weight:700;font-size:18pt">ทะเบียนหนังสือรับ โรงเรียนบ้านป่าไผ่ ประจำปี พ.ศ. ${year}</div>
-          <div style="text-align:center;margin-bottom:10px">สำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต 4</div>
-          <table style="width:100%;border-collapse:collapse;font-size:13pt">
-            <tr style="background:#f3f4f6">
-              <th style="border:1px solid #000;padding:4px">เลขรับ</th>
-              <th style="border:1px solid #000;padding:4px">ที่หนังสือ / ลงวันที่</th>
-              <th style="border:1px solid #000;padding:4px">จากหน่วยงาน</th>
-              <th style="border:1px solid #000;padding:4px">เรื่อง / เรียน</th>
-              <th style="border:1px solid #000;padding:4px">การปฏิบัติ</th>
-            </tr>
-            ${ui.records.length ? ui.records.map((r) => `
-              <tr>
-                <td style="border:1px solid #000;padding:4px;text-align:center">${r.receiveNo}</td>
-                <td style="border:1px solid #000;padding:4px">${r.docNo || "-"}<br>${r.docDate || "-"}</td>
-                <td style="border:1px solid #000;padding:4px">${r.fromAgency || "-"}</td>
-                <td style="border:1px solid #000;padding:4px"><strong>${r.subject || "-"}</strong><br>เรียน: ${r.to || "-"}</td>
-                <td style="border:1px solid #000;padding:4px">${r.endorseNote || "-"} ${r.assignedTo ? `(${r.assignedTo})` : ""}</td>
-              </tr>`).join("") : `<tr><td colspan="5" style="border:1px solid #000;padding:12px;text-align:center">ยังไม่มีรายการในทะเบียน</td></tr>`}
+    async function exportCurrentPdf() {
+      const y = thaiYearNow();
+      const isSent = ui.tab === "sent";
+      const html = isSent ? `
+        <div style="font-family:'TH SarabunIT9',sans-serif;font-size:14pt;color:#000">
+          <div style="text-align:center;font-weight:700;font-size:18pt">ทะเบียนหนังสือส่ง โรงเรียนบ้านป่าไผ่ ประจำปี พ.ศ. ${y}</div>
+          <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13pt">
+            <tr style="background:#f3f4f6"><th style="border:1px solid #000;padding:4px">เลขส่ง</th><th style="border:1px solid #000;padding:4px">ลงวันที่</th><th style="border:1px solid #000;padding:4px">ถึง</th><th style="border:1px solid #000;padding:4px">เรื่อง</th><th style="border:1px solid #000;padding:4px">ผู้ขอ/อนุมัติ</th></tr>
+            ${db.sent.length ? db.sent.map((s) => `<tr><td style="border:1px solid #000;padding:4px">${s.sentNo}</td><td style="border:1px solid #000;padding:4px">${s.docDate}</td><td style="border:1px solid #000;padding:4px">${s.to}</td><td style="border:1px solid #000;padding:4px">${s.subject}</td><td style="border:1px solid #000;padding:4px">${s.requestedBy} / ${s.approvedBy}</td></tr>`).join("") : `<tr><td colspan="5" style="border:1px solid #000;padding:10px;text-align:center">ยังไม่มีรายการ</td></tr>`}
+          </table>
+        </div>` : `
+        <div style="font-family:'TH SarabunIT9',sans-serif;font-size:14pt;color:#000">
+          <div style="text-align:center;font-weight:700;font-size:18pt">ทะเบียนหนังสือรับ โรงเรียนบ้านป่าไผ่ ประจำปี พ.ศ. ${y}</div>
+          <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13pt">
+            <tr style="background:#f3f4f6"><th style="border:1px solid #000;padding:4px">เลขรับ</th><th style="border:1px solid #000;padding:4px">ที่/ลงวันที่</th><th style="border:1px solid #000;padding:4px">จาก</th><th style="border:1px solid #000;padding:4px">เรื่อง / เรียน</th><th style="border:1px solid #000;padding:4px">การปฏิบัติ</th></tr>
+            ${db.received.length ? db.received.map((r) => `<tr><td style="border:1px solid #000;padding:4px">${r.receiveNo}</td><td style="border:1px solid #000;padding:4px">${r.docNo || "-"}<br>${r.docDate || "-"}</td><td style="border:1px solid #000;padding:4px">${r.fromAgency || "-"}</td><td style="border:1px solid #000;padding:4px"><strong>${r.subject}</strong><br>เรียน: ${r.to || "-"}</td><td style="border:1px solid #000;padding:4px">${r.endorseNote || "-"} ${r.assignedTo ? `(${r.assignedTo})` : ""}</td></tr>`).join("") : `<tr><td colspan="5" style="border:1px solid #000;padding:10px;text-align:center">ยังไม่มีรายการ</td></tr>`}
           </table>
         </div>`;
       if (window.BPP_PDF && window.BPP_PDF.exportMultiPageA4) {
-        await window.BPP_PDF.exportMultiPageA4([html], `ทะเบียนหนังสือรับ_${year}.pdf`, { shareToAdmin: true, onStatus: showToast });
-      } else {
-        window.print();
-      }
+        await window.BPP_PDF.exportMultiPageA4([html], `${isSent ? "ทะเบียนหนังสือส่ง" : "ทะเบียนหนังสือรับ"}_${y}.pdf`, { shareToAdmin: true, onStatus: showToast });
+      } else window.print();
     }
 
     function render() {
-      document.getElementById("regCount").textContent = ui.records.length;
+      updateTabCounts();
       document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === ui.tab));
-      document.getElementById("mainBody").innerHTML = ui.tab === "scan" ? renderScanTab() : renderRegisterTab();
+      const body = document.getElementById("mainBody");
+      if (ui.tab === "scan") body.innerHTML = renderScanTab();
+      else if (ui.tab === "received") body.innerHTML = renderReceivedTableTab();
+      else if (ui.tab === "sent") body.innerHTML = renderSentTableTab();
+      else body.innerHTML = renderReserveTab();
       wireEvents();
     }
 
     function wireEvents() {
       const fIn = document.getElementById("docFileIn");
       if (fIn) fIn.onchange = (e) => { if (e.target.files && e.target.files[0]) handleFileUpload(e.target.files[0]); };
-
       const sampleBtn = document.getElementById("sampleBtn");
       if (sampleBtn) sampleBtn.onclick = runSampleDemo;
-
-      const saveBtn = document.getElementById("saveRegisterBtn");
-      if (saveBtn) saveBtn.onclick = () => {
+      const saveRecBtn = document.getElementById("saveReceivedBtn");
+      if (saveRecBtn) saveRecBtn.onclick = () => {
         const subject = document.getElementById("fSubject").value.trim();
         if (!subject) { showToast("กรุณากรอกหรืออัปโหลดไฟล์เพื่ออ่านชื่อเรื่องก่อน"); return; }
         const rec = {
-          id: "sar-" + Date.now(),
-          receiveNo: nextReceiveNo(),
-          receivedDate: new Date().toLocaleDateString("th-TH"),
-          docType: document.getElementById("fDocType").value,
-          urgency: document.getElementById("fUrgency").value,
-          fromAgency: document.getElementById("fAgency").value.trim(),
-          docNo: document.getElementById("fDocNo").value.trim(),
-          docDate: document.getElementById("fDocDate").value.trim(),
-          subject,
-          to: document.getElementById("fTo").value.trim(),
-          fileName: ui.fileName,
-          recordedBy: currentUser.shortName || currentUser.name,
-          status: "pending",
-          endorseNote: "",
-          assignedTo: ""
+          id: "rec-" + Date.now(), receiveNo: nextReceiveNo(), receivedDate: thaiDateToday(),
+          docType: document.getElementById("fDocType").value, urgency: document.getElementById("fUrgency").value,
+          fromAgency: document.getElementById("fAgency").value.trim(), docNo: document.getElementById("fDocNo").value.trim(),
+          docDate: document.getElementById("fDocDate").value.trim(), subject, to: document.getElementById("fTo").value.trim(),
+          status: "pending", endorseNote: "", assignedTo: ""
         };
-        ui.records.unshift(rec);
-        saveRecords();
+        db.received.unshift(rec); saveDb();
+        sendPushNotify(["napaporn"], `📥 หนังสือรับใหม่ (${rec.receiveNo})`, `${rec.subject} — รอ ผอ.เกษียณ`);
         ui.parsed = null; ui.rawText = ""; ui.previewDataUrl = ""; ui.fileName = ""; ui.readMethod = "";
-        ui.tab = "register";
-        showToast(`ลงทะเบียนรับที่ ${rec.receiveNo} เรียบร้อยแล้ว!`);
-        render();
+        ui.tab = "received"; showToast(`ลงทะเบียนรับที่ ${rec.receiveNo} แล้ว!`); render();
       };
 
-      const regSearch = document.getElementById("regSearchIn");
-      if (regSearch) regSearch.oninput = (e) => { ui.query = e.target.value; render(); };
-      document.querySelectorAll("[data-ftype]").forEach((b) => {
-        b.onclick = () => { ui.filterType = b.dataset.ftype; render(); };
-      });
-      const csvBtn = document.getElementById("exportCsvBtn");
-      if (csvBtn) csvBtn.onclick = exportCsv;
-
+      const goScan = document.getElementById("goScanBtn");
+      if (goScan) goScan.onclick = () => { ui.tab = "scan"; render(); };
+      const recSearch = document.getElementById("recSearchIn");
+      if (recSearch) recSearch.oninput = (e) => { ui.recQuery = e.target.value; render(); };
+      const recType = document.getElementById("recTypeSel");
+      if (recType) recType.onchange = (e) => { ui.recType = e.target.value; render(); };
+      const expRecCsv = document.getElementById("exportRecCsvBtn");
+      if (expRecCsv) expRecCsv.onclick = () => exportCsvFile(
+        [["เลขรับ","วันที่รับ","ประเภท","ความเร็ว","ที่หนังสือ","ลงวันที่","จาก","เรียน","เรื่อง","เกษียณ","มอบหมาย"],
+         ...db.received.map((r) => [r.receiveNo, r.receivedDate, r.docType, r.urgency, r.docNo, r.docDate, r.fromAgency, r.to, r.subject, r.endorseNote, r.assignedTo])],
+        `ทะเบียนหนังสือรับ_${thaiYearNow()}.csv`
+      );
       document.querySelectorAll("[data-endorse]").forEach((b) => {
-        b.onclick = () => {
-          const rec = ui.records.find((x) => x.id === b.dataset.endorse);
-          if (rec) openEndorseSheet(rec);
-        };
+        b.onclick = () => { const r = db.received.find((x) => x.id === b.dataset.endorse); if (r) openEndorseSheet(r); };
       });
       document.querySelectorAll("[data-ack]").forEach((b) => {
+        b.onclick = () => { const r = db.received.find((x) => x.id === b.dataset.ack); if (r) { r.status = "ack"; saveDb(); showToast("บันทึกการรับทราบแล้ว"); render(); } };
+      });
+      document.querySelectorAll("[data-del-rec]").forEach((b) => {
+        b.onclick = () => { if (!confirm("ลบรายการนี้ออกจากทะเบียนรับ?")) return; db.received = db.received.filter((x) => x.id !== b.dataset.delRec); saveDb(); render(); };
+      });
+
+      const sentSearch = document.getElementById("sentSearchIn");
+      if (sentSearch) sentSearch.oninput = (e) => { ui.sentQuery = e.target.value; render(); };
+      const addSentBtn = document.getElementById("addSentDirectBtn");
+      if (addSentBtn) addSentBtn.onclick = openAddSentDirectSheet;
+      const expSentCsv = document.getElementById("exportSentCsvBtn");
+      if (expSentCsv) expSentCsv.onclick = () => exportCsvFile(
+        [["เลขที่หนังสือส่ง","ลงวันที่","ประเภท","ถึง","เรื่อง","ผู้ขอ","ผู้อนุมัติ"],
+         ...db.sent.map((s) => [s.sentNo, s.docDate, s.docType, s.to, s.subject, s.requestedBy, s.approvedBy])],
+        `ทะเบียนหนังสือส่ง_${thaiYearNow()}.csv`
+      );
+      document.querySelectorAll("[data-del-sent]").forEach((b) => {
+        b.onclick = () => { if (!confirm("ลบรายการนี้ออกจากทะเบียนส่ง?")) return; db.sent = db.sent.filter((x) => x.id !== b.dataset.delSent); saveDb(); render(); };
+      });
+
+      const subResBtn = document.getElementById("submitReserveBtn");
+      if (subResBtn) subResBtn.onclick = () => {
+        const subject = document.getElementById("resSubjectIn").value.trim();
+        if (!subject) { showToast("กรุณากรอกชื่อเรื่องที่ต้องการจองเลข"); return; }
+        const item = {
+          id: "res-" + Date.now(),
+          reserveTypeId: document.getElementById("resTypeSel").value,
+          docDate: document.getElementById("resDateIn").value.trim() || thaiDateToday(),
+          subject,
+          to: document.getElementById("resToIn").value.trim() || "-",
+          requesterId: currentUser.id,
+          requesterName: currentUser.shortName || currentUser.name,
+          requestedAt: new Date().toLocaleString("th-TH"),
+          status: "pending",
+          assignedNo: ""
+        };
+        db.reservations.unshift(item); saveDb();
+        // แจ้งเตือนธุรการ (คุณภัทรญา) และแอดมินทันที!
+        sendPushNotify(["pattaraya", "thanakarin"], `🎫 คำขอจองเลขหนังสือใหม่ (${item.requesterName})`, `เรื่อง: ${item.subject}`);
+        showToast("ส่งคำขอจองเลขให้ธุรการอนุมัติแล้ว!");
+        render();
+      };
+      document.querySelectorAll("[data-rfilt]").forEach((b) => { b.onclick = () => { ui.resFilter = b.dataset.rfilt; render(); }; });
+      document.querySelectorAll("[data-approve-res]").forEach((b) => {
+        b.onclick = () => { const it = db.reservations.find((x) => x.id === b.dataset.approveRes); if (it) openApproveReserveSheet(it); };
+      });
+      document.querySelectorAll("[data-reject-res]").forEach((b) => {
         b.onclick = () => {
-          const rec = ui.records.find((x) => x.id === b.dataset.ack);
-          if (rec) { rec.status = "ack"; saveRecords(); showToast("บันทึกการรับทราบแล้ว"); render(); }
+          const it = db.reservations.find((x) => x.id === b.dataset.rejectRes);
+          if (!it) return;
+          const reason = prompt("ระบุเหตุผลที่ไม่อนุมัติ:", "ข้อมูลไม่ครบถ้วน");
+          if (reason === null) return;
+          it.status = "rejected"; it.rejectReason = reason.trim();
+          saveDb();
+          if (it.requesterId) sendPushNotify([it.requesterId], "✕ คำขอจองเลขไม่ได้รับการอนุมัติ", `เรื่อง: ${it.subject} (${it.rejectReason})`);
+          showToast("บันทึกไม่อนุมัติและแจ้งเตือนครูแล้ว"); render();
         };
       });
-      document.querySelectorAll("[data-del]").forEach((b) => {
-        b.onclick = () => {
-          if (!confirm("ต้องการลบรายการนี้ออกจากทะเบียนใช่หรือไม่?")) return;
-          ui.records = ui.records.filter((x) => x.id !== b.dataset.del);
-          saveRecords(); render();
-        };
+      document.querySelectorAll("[data-copy-no]").forEach((b) => {
+        b.onclick = () => { navigator.clipboard.writeText(b.dataset.copyNo).then(() => showToast(`คัดลอกเลข ${b.dataset.copyNo} แล้ว`)); };
       });
     }
 
-    document.querySelectorAll(".seg-btn").forEach((b) => {
-      b.onclick = () => { ui.tab = b.dataset.tab; render(); };
-    });
-    document.getElementById("exportLedgerBtn").onclick = exportLedgerPdf;
+    document.querySelectorAll(".seg-btn").forEach((b) => { b.onclick = () => { ui.tab = b.dataset.tab; render(); }; });
+    document.getElementById("exportPdfBtn").onclick = exportCurrentPdf;
 
     render();
+    pullCloud();
   </script>
 </body>
 </html>

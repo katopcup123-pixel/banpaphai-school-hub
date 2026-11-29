@@ -167,7 +167,7 @@
               return { ...s, url: nextUrl, color: nextColor, ...(upgrade ? { openExternal: false } : {}) };
             });
           const seen = new Set(cleaned.map((s) => s.id));
-          ["executive-brief", "academic-hub", "student-care", "doc-vault"].forEach((newId) => {
+          ["executive-brief", "academic-hub", "student-care", "doc-vault", "saraban"].forEach((newId) => {
             if (!seen.has(newId)) {
               const def = config.systems.find((x) => x.id === newId);
               if (def) cleaned.unshift(def);

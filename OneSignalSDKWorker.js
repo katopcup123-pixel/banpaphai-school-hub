@@ -2,13 +2,15 @@
 // Merging both prevents scope conflict on GitHub Pages (/banpaphai-school-hub/)
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
-const CACHE_NAME = "bpp-connect-v68";
+const CACHE_NAME = "bpp-connect-v69";
 const ASSETS = [
   "./",
   "./index.html",
   "./docs.html",
   "./docs-seed.js",
   "./doc-vault.html",
+  "./saraban.html",
+  "./saraban-parser.js",
   "./lunch/index.html",
   "./supervision.html",
   "./ebudget.html",

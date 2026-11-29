@@ -1,6 +1,6 @@
 // ตั้งค่าแอป BPP Connect — โรงเรียนบ้านป่าไผ่ (สพป.นครราชสีมา เขต 4)
 window.SCHOOL_CONFIG = {
-  appVersion: "3.6.0",
+  appVersion: "3.7.0",
   schoolName: "BPP Connect",
   schoolSubtitle: "โรงเรียนบ้านป่าไผ่ • สพป.นครราชสีมา เขต 4",
   logoUrl: "./icons/school-logo.png",
@@ -169,6 +169,18 @@ window.SCHOOL_CONFIG = {
       url: "./academic-hub.html",
       icon: "graduationCap",
       color: "sky",
+      pinned: true,
+      directorOnly: false
+    },
+    {
+      id: "saraban",
+      name: "ระบบสารบรรณอัจฉริยะ (อ่าน PDF อัตโนมัติ)",
+      shortName: "สารบรรณ AI",
+      description: "อัปโหลด PDF/รูปหนังสือต้นเรื่อง อ่านประเภท หน่วยงาน เลขที่ ชื่อเรื่อง เรียนใคร และลงทะเบียนคุมอัตโนมัติ",
+      division: "general",
+      url: "./saraban.html",
+      icon: "fileCheck",
+      color: "indigo",
       pinned: true,
       directorOnly: false
     },

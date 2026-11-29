@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>ระบบสารบรรณอัจฉริยะ — โรงเรียนบ้านป่าไผ่</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "TH SarabunIT9";
+      src: url("./fonts/THSarabunIT9.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "TH SarabunIT9";
+      src: url("./fonts/THSarabunIT9-Bold.ttf") format("truetype");
+      font-weight: 700;
+    }
+    :root {
+      --bg: #F4F6FB;
+      --surface: #FFFFFF;
+      --glass: rgba(255, 255, 255, 0.88);
+      --fill: rgba(118, 118, 128, 0.11);
+      --border: rgba(15, 23, 42, 0.08);
+      --text: #0F172A;
+      --secondary: #64748B;
+      --accent: #4F46E5;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --spring: cubic-bezier(0.32, 1.18, 0.56, 1);
+    }
+    [data-theme="dark"] {
+      --bg: #0B0D12;
+      --surface: #1C1C1E;
+      --glass: rgba(24, 24, 28, 0.88);
+      --fill: rgba(118, 118, 128, 0.24);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #F2F2F7;
+      --secondary: #AEAEB2;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100vw; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Noto Sans Thai", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden; overflow-x: hidden; touch-action: pan-y;
+    }
+    .app { max-width: 580px; width: 100%; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; }
+    .topbar {
+      flex-shrink: 0; background: var(--glass); backdrop-filter: saturate(180%) blur(24px);
+      border-bottom: 0.5px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px; z-index: 20;
+    }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .top-row h1 { margin: 0; font-size: 17.5px; font-weight: 700; letter-spacing: -0.02em; }
+    .sub-line { font-size: 11.5px; color: var(--secondary); margin-top: 2px; }
+    .seg-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+      background: var(--fill); padding: 4px; border-radius: 13px; margin-top: 10px;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--secondary);
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      padding: 8px 6px; border-radius: 10px; cursor: pointer; transition: all 0.2s;
+    }
+    .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+
+    .body-scroll {
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
+      padding: 14px 16px calc(32px + env(safe-area-inset-bottom)); scrollbar-width: none;
+    }
+    .body-scroll::-webkit-scrollbar { display: none; }
+
+    .card {
+      background: var(--surface); border: 0.5px solid var(--border);
+      border-radius: 20px; padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 14.5px; font-weight: 700; }
+    .meta { font-size: 11.5px; color: var(--secondary); }
+
+    .dropzone {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; padding: 20px 14px; border-radius: 18px;
+      border: 2px dashed var(--accent); background: var(--accent-soft);
+      color: var(--accent); text-align: center; cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s;
+    }
+    .dropzone:active { transform: scale(0.98); }
+    .dropzone strong { font-size: 14px; }
+    .dropzone span { font-size: 11.5px; color: var(--secondary); }
+
+    .progress-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      background: var(--bg); font-size: 12.5px; font-weight: 600; color: var(--accent);
+    }
+    .bar-track { height: 6px; border-radius: 999px; background: var(--fill); overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
+
+    .field, .select-field, .textarea-field {
+      width: 100%; max-width: 100%; min-width: 0;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      border-radius: 12px; padding: 9px 11px; font-family: inherit; font-size: 16px;
+      margin-bottom: 8px; outline: none;
+    }
+    .field:focus, .select-field:focus, .textarea-field:focus { border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+    .lbl {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 600; color: var(--secondary); margin: 4px 0 3px;
+    }
+    .auto-tag {
+      font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); color: #059669;
+    }
+
+    .btn-primary {
+      width: 100%; border: none; background: var(--accent); color: #FFF;
+      font-family: inherit; font-size: 13.5px; font-weight: 600;
+      height: 43px; border-radius: 13px; cursor: pointer;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-soft {
+      border: none; background: var(--fill); color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 7px 11px; border-radius: 10px; cursor: pointer;
+    }
+    .btn-soft.danger { background: rgba(239, 68, 68, 0.12); color: #DC2626; }
+
+    .preview-thumb {
+      width: 100%; max-height: 220px; object-fit: contain; background: #fff;
+      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-right: 4px;
+    }
+    .badge.red { background: rgba(239, 68, 68, 0.14); color: #DC2626; }
+    .badge.amber { background: rgba(245, 158, 11, 0.16); color: #B45309; }
+    .badge.green { background: rgba(16, 185, 129, 0.14); color: #059669; }
+
+    .reg-item {
+      padding: 11px 0; border-bottom: 0.5px solid var(--border);
+    }
+    .reg-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .reg-title { font-size: 14px; font-weight: 700; margin: 4px 0 3px; line-height: 1.35; }
+    .reg-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+    .backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .sheet {
+      width: 100%; max-width: 560px; max-height: 88dvh;
+      overflow-y: auto; overflow-x: hidden; touch-action: pan-y;
+      background: var(--surface); border-radius: 24px 24px 0 0;
+      padding: 12px 16px calc(24px + env(safe-area-inset-bottom));
+      transform: translateY(100%); transition: transform 0.32s var(--spring);
+    }
+    .backdrop.open .sheet { transform: translateY(0); }
+    .grabber { width: 38px; height: 5px; border-radius: 999px; background: var(--fill); margin: 0 auto 12px; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92); color: #FFF; font-size: 13px; font-weight: 600;
+      padding: 10px 18px; border-radius: 999px; display: none; z-index: 95;
+    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="top-row">
+        <div>
+          <h1>📨 ระบบสารบรรณอัจฉริยะ</h1>
+          <div class="sub-line" id="userSub">อ่านหัวหนังสือ PDF/รูป อัตโนมัติ (ยังไม่ลง Drive)</div>
+        </div>
+        <button type="button" class="btn-soft" id="exportLedgerBtn">🖨️ ทะเบียนคุม A4</button>
+      </div>
+      <div class="seg-bar">
+        <button type="button" class="seg-btn active" data-tab="scan">📥 รับหนังสือ (อ่านอัตโนมัติ)</button>
+        <button type="button" class="seg-btn" data-tab="register">📋 ทะเบียนคุม (<span id="regCount">0</span>)</button>
+      </div>
+    </header>
+    <main class="body-scroll" id="mainBody"></main>
+  </div>
+
+  <div class="backdrop" id="sheetBackdrop">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div id="sheetContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="./apps-config.js"></script>
+  <script src="./saraban-parser.js"></script>
+  <script src="./pdf-export.js"></script>
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("bpp_connect_theme_v1") || "light";
+
+    const STORAGE_KEY = "bpp_saraban_local_v1";
+    const DOC_TYPES = [
+      "หนังสือภายนอก",
+      "หนังสือภายใน (บันทึกข้อความ)",
+      "คำสั่ง",
+      "ประกาศ",
+      "ระเบียบ",
+      "หนังสือรับรอง",
+      "หนังสือประทับตรา",
+      "รายงานการประชุม"
+    ];
+
+    function getCurrentUser() {
+      const uid = localStorage.getItem("bpp_connect_user_v1");
+      const users = (window.SCHOOL_CONFIG && window.SCHOOL_CONFIG.users) || [];
+      return users.find((u) => u.id === uid) || users[0] || { id: "", name: "เจ้าหน้าที่ธุรการ", shortName: "ธุรการ", role: "teacher" };
+    }
+    const currentUser = getCurrentUser();
+    const canEndorse = currentUser.role === "director" || currentUser.role === "admin";
+    document.getElementById("userSub").textContent = `${currentUser.shortName || currentUser.name} • โหมดเว็บ (ยังไม่ลง Drive)`;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function openSheet(html) {
+      document.getElementById("sheetContent").innerHTML = html;
+      document.getElementById("sheetBackdrop").classList.add("open");
+    }
+    function closeSheet() { document.getElementById("sheetBackdrop").classList.remove("open"); }
+    document.getElementById("sheetBackdrop").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("sheetBackdrop")) closeSheet();
+    });
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src; s.onload = resolve; s.onerror = () => reject(new Error("โหลดไลบรารีไม่สำเร็จ"));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function ensurePdfJs() {
+      if (window.pdfjsLib) return window.pdfjsLib;
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      return window.pdfjsLib;
+    }
+
+    async function ensureTesseract() {
+      if (window.Tesseract) return window.Tesseract;
+      await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+      return window.Tesseract;
+    }
+
+    // จัดเรียงข้อความจาก pdf.js ตามพิกัด Y/X ให้คงคอลัมน์ซ้าย/ขวา (\t)
+    function extractLinesFromPdfText(textContent) {
+      const items = (textContent.items || [])
+        .filter((it) => it.str && it.str.trim())
+        .map((it) => ({
+          str: it.str,
+          x: it.transform[4],
+          y: it.transform[5],
+          w: it.width || 0
+        }));
+      items.sort((a, b) => (Math.abs(b.y - a.y) > 4 ? b.y - a.y : a.x - b.x));
+      const rows = [];
+      items.forEach((it) => {
+        const last = rows[rows.length - 1];
+        if (!last || Math.abs(last.y - it.y) > 6) {
+          rows.push({ y: it.y, parts: [it] });
+        } else {
+          last.parts.push(it);
+        }
+      });
+      return rows.map((row) => {
+        row.parts.sort((a, b) => a.x - b.x);
+        let line = "";
+        for (let i = 0; i < row.parts.length; i++) {
+          const cur = row.parts[i];
+          if (i > 0) {
+            const prev = row.parts[i - 1];
+            const gap = cur.x - (prev.x + prev.w);
+            line += gap > 40 ? "\t" : (gap > 3 ? " " : "");
+          }
+          line += cur.str;
+        }
+        return line;
+      }).join("\n");
+    }
+
+    const ui = {
+      tab: "scan",
+      records: (() => {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) { return []; }
+      })(),
+      parsed: null,
+      rawText: "",
+      previewDataUrl: "",
+      fileName: "",
+      readMethod: "",
+      filterType: "ทั้งหมด",
+      query: ""
+    };
+
+    function saveRecords() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ui.records)); } catch (_) {}
+      document.getElementById("regCount").textContent = ui.records.length;
+    }
+
+    function nextReceiveNo() {
+      const year = String(new Date().getFullYear() + 543);
+      const count = ui.records.filter((r) => String(r.receiveNo || "").endsWith("/" + year)).length + 1;
+      return `${String(count).padStart(3, "0")}/${year}`;
+    }
+
+    function setProgress(show, label, pct) {
+      const box = document.getElementById("scanProgress");
+      if (!box) return;
+      box.classList.toggle("hidden", !show);
+      if (label) document.getElementById("scanProgText").textContent = label;
+      if (typeof pct === "number") document.getElementById("scanProgBar").style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }
+
+    async function handleFileUpload(file) {
+      if (!file) return;
+      ui.fileName = file.name;
+      ui.previewDataUrl = "";
+      ui.rawText = "";
+      ui.readMethod = "";
+      const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+
+      try {
+        let extractedText = "";
+        let imageForOcr = null;
+
+        if (isPdf) {
+          setProgress(true, "กำลังเปิดและอ่านข้อความจากไฟล์ PDF...", 20);
+          const pdfjs = await ensurePdfJs();
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjs.getDocument({ data: buf }).promise;
+          const page = await pdf.getPage(1);
+
+          // เรนเดอร์หน้าแรกเป็นภาพตัวอย่าง (และเผื่อใช้ OCR ถ้าเป็น PDF สแกน)
+          const vp = page.getViewport({ scale: 1.8 });
+          const canvas = document.createElement("canvas");
+          canvas.width = vp.width;
+          canvas.height = vp.height;
+          await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+          ui.previewDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+
+          const textContent = await page.getTextContent();
+          extractedText = extractLinesFromPdfText(textContent);
+          setProgress(true, "วิเคราะห์หัวหนังสือราชการ...", 65);
+
+          if (extractedText.replace(/\s+/g, "").length >= 30) {
+            ui.readMethod = "อ่านข้อความจาก PDF โดยตรง (ความแม่นยำสูง)";
+          } else {
+            imageForOcr = canvas;
+          }
+        } else {
+          // ไฟล์รูปภาพ (.jpg / .png)
+          ui.previewDataUrl = await new Promise((res) => {
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            r.readAsDataURL(file);
+          });
+          imageForOcr = ui.previewDataUrl;
+        }
+
+        if (imageForOcr) {
+          setProgress(true, "เอกสารเป็นภาพสแกน — กำลังอ่านภาษาไทยด้วย OCR (รอสักครู่)...", 35);
+          const Tesseract = await ensureTesseract();
+          const result = await Tesseract.recognize(imageForOcr, "tha+eng", {
+            logger: (m) => {
+              if (m.status === "recognizing text" && typeof m.progress === "number") {
+                setProgress(true, `กำลังอ่านตัวหนังสือภาษาไทย (OCR)... ${Math.round(m.progress * 100)}%`, 35 + Math.round(m.progress * 60));
+              }
+            }
+          });
+          extractedText = (result && result.data && result.data.text) || "";
+          ui.readMethod = "อ่านจากภาพสแกนด้วย OCR ภาษาไทย (โปรดตรวจคำสะกดเล็กน้อย)";
+        }
+
+        ui.rawText = extractedText;
+        ui.parsed = window.BPP_SARABAN.parseThaiOfficialDoc(extractedText);
+        setProgress(false);
+        showToast("อ่านข้อมูลจากหนังสือต้นเรื่องเสร็จแล้ว!");
+        render();
+      } catch (err) {
+        setProgress(false);
+        showToast("อ่านไฟล์ไม่สำเร็จ: " + (err && err.message ? err.message : String(err)));
+      }
+    }
+
+    function runSampleDemo() {
+      const sample = [
+        "ด่วนที่สุด",
+        "ที่ ศธ ๐๔๐๖๕/ว ๑๒๓๔\tสำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต ๔",
+        "ถนนมิตรภาพ อำเภอสีคิ้ว จังหวัดนครราชสีมา ๓๐๑๔๐",
+        "๒๙ พฤศจิกายน ๒๕๖๙",
+        "เรื่อง ขอเชิญประชุมผู้บริหารสถานศึกษาและครูวิชาการ ประจำภาคเรียนที่ ๒",
+        "เรียน ผู้อำนวยการโรงเรียนบ้านป่าไผ่",
+        "สิ่งที่ส่งมาด้วย กำหนดการประชุม จำนวน ๑ ฉบับ",
+        "ด้วยสำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต ๔ จะจัดการประชุมชี้แจงแนวทางการพัฒนาคุณภาพการศึกษา",
+        "ขอแสดงความนับถือ"
+      ].join("\n");
+      ui.fileName = "ตัวอย่าง_หนังสือราชการ_สพป.นม.4.pdf";
+      ui.previewDataUrl = "";
+      ui.rawText = sample;
+      ui.readMethod = "ตัวอย่างทดสอบการอ่านหัวหนังสือราชการ";
+      ui.parsed = window.BPP_SARABAN.parseThaiOfficialDoc(sample);
+      showToast("ดึงข้อมูลตัวอย่างเรียบร้อย!");
+      render();
+    }
+
+    function renderScanTab() {
+      const p = ui.parsed || { docType: "หนังสือภายนอก", fromAgency: "", docNo: "", docDate: "", subject: "", to: "", urgency: "", reference: "", enclosures: "", found: {} };
+      const tag = (k) => (p.found && p.found[k]) ? `<span class="auto-tag">✓ อ่านอัตโนมัติ</span>` : "";
+
+      return `
+        <div class="card">
+          <h2>📄 อัปโหลดหนังสือต้นเรื่อง (PDF หรือ รูปถ่าย)</h2>
+          <label class="dropzone" id="dropZone">
+            <div style="font-size:28px">📤</div>
+            <strong>แตะเพื่อเลือกไฟล์ PDF หรือรูปหนังสือราชการ</strong>
+            <span>ระบบอ่านประเภทเอกสาร, หน่วยงาน, เลขที่, ชื่อเรื่อง และเรียนใครให้อัตโนมัติ</span>
+            <input type="file" id="docFileIn" accept=".pdf,image/*" class="hidden" />
+          </label>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px">
+            <span class="meta">${ui.fileName ? `ไฟล์ล่าสุด: ${ui.fileName}` : "ยังไม่บันทึกลง Google Drive (เก็บในเว็บก่อน)"}</span>
+            <button type="button" class="btn-soft" id="sampleBtn">✨ ทดลองอ่านตัวอย่าง</button>
+          </div>
+          <div class="progress-box hidden" id="scanProgress">
+            <div id="scanProgText">กำลังอ่านเอกสาร...</div>
+            <div class="bar-track"><div class="bar-fill" id="scanProgBar"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <h2 style="margin:0">🔎 ผลการอ่านหัวหนังสือ (แก้ไขเพิ่มเติมได้)</h2>
+            ${p.isCircular ? `<span class="badge amber">หนังสือเวียน (/ว)</span>` : ""}
+          </div>
+          ${ui.readMethod ? `<div class="meta" style="margin-bottom:8px">วิธีอ่าน: ${ui.readMethod}</div>` : ""}
+          ${ui.previewDataUrl ? `<img class="preview-thumb" src="${ui.previewDataUrl}" alt="ตัวอย่างเอกสารหน้าแรก" />` : ""}
+
+          <div class="row-2">
+            <div>
+              <label class="lbl"><span>ประเภทเอกสาร</span>${tag("docType")}</label>
+              <select class="select-field" id="fDocType">
+                ${DOC_TYPES.map((t) => `<option value="${t}" ${p.docType === t ? "selected" : ""}>${t}</option>`).join("")}
+                ${p.docType && !DOC_TYPES.includes(p.docType) ? `<option value="${p.docType}" selected>${p.docType}</option>` : ""}
+              </select>
+            </div>
+            <div>
+              <label class="lbl"><span>ชั้นความเร็ว</span>${tag("urgency")}</label>
+              <select class="select-field" id="fUrgency">
+                ${["ปกติ", "ด่วน", "ด่วนมาก", "ด่วนที่สุด"].map((u) => `<option value="${u}" ${(p.urgency || "ปกติ") === u ? "selected" : ""}>${u}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
+          <label class="lbl"><span>จากหน่วยงาน</span>${tag("fromAgency")}</label>
+          <input class="field" id="fAgency" placeholder="เช่น สำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต 4" value="${(p.fromAgency || "").replace(/"/g, "&quot;")}" />
+
+          <div class="row-2">
+            <div>
+              <label class="lbl"><span>เลขที่หนังสือ (ที่)</span>${tag("docNo")}</label>
+              <input class="field" id="fDocNo" placeholder="เช่น ศธ 04065/ว 1234" value="${(p.docNo || "").replace(/"/g, "&quot;")}" />
+            </div>
+            <div>
+              <label class="lbl"><span>ลงวันที่</span>${tag("docDate")}</label>
+              <input class="field" id="fDocDate" placeholder="เช่น 29 พฤศจิกายน 2569" value="${(p.docDate || "").replace(/"/g, "&quot;")}" />
+            </div>
+          </div>
+
+          <label class="lbl"><span>ชื่อเรื่อง</span>${tag("subject")}</label>
+          <textarea class="textarea-field" id="fSubject" rows="2" placeholder="ชื่อเรื่องหนังสือราชการ">${p.subject || ""}</textarea>
+
+          <label class="lbl"><span>เรียน / ถึงใคร</span>${tag("to")}</label>
+          <input class="field" id="fTo" placeholder="เช่น ผู้อำนวยการโรงเรียนบ้านป่าไผ่" value="${(p.to || "").replace(/"/g, "&quot;")}" />
+
+          ${ui.rawText ? `
+            <details style="margin:6px 0 10px;font-size:12px;color:var(--secondary)">
+              <summary style="cursor:pointer;font-weight:600">ดูข้อความดิบที่ระบบอ่านได้จากไฟล์</summary>
+              <pre style="white-space:pre-wrap;background:var(--bg);padding:8px;border-radius:10px;max-height:140px;overflow:auto;font-family:inherit;font-size:11.5px">${ui.rawText.replace(/</g, "&lt;")}</pre>
+            </details>` : ""}
+
+          <button type="button" class="btn-primary" id="saveRegisterBtn">📥 บันทึกลงทะเบียนหนังสือรับ (เลขรับ ${nextReceiveNo()})</button>
+        </div>
+      `;
+    }
+
+    function renderRegisterTab() {
+      const types = ["ทั้งหมด", ...DOC_TYPES];
+      const q = ui.query.trim().toLowerCase();
+      const filtered = ui.records.filter((r) => {
+        if (ui.filterType !== "ทั้งหมด" && r.docType !== ui.filterType) return false;
+        if (!q) return true;
+        return `${r.receiveNo} ${r.docNo} ${r.fromAgency} ${r.subject} ${r.to} ${r.endorseNote || ""}`.toLowerCase().includes(q);
+      });
+
+      return `
+        <div class="card">
+          <input type="search" class="field" id="regSearchIn" placeholder="🔍 ค้นหาเลขรับ, เลขที่หนังสือ, หน่วยงาน, ชื่อเรื่อง..." value="${ui.query.replace(/"/g, "&quot;")}" />
+          <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">
+            ${types.map((t) => `<button type="button" class="btn-soft" style="flex-shrink:0;${ui.filterType === t ? "background:var(--accent);color:#FFF" : ""}" data-ftype="${t}">${t}</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <h2 style="margin:0">📋 ทะเบียนหนังสือรับ (${filtered.length} ฉบับ)</h2>
+            <button type="button" class="btn-soft" id="exportCsvBtn">📊 Excel (.csv)</button>
+          </div>
+          ${filtered.length ? filtered.map((r) => {
+            const stBadge = r.status === "ack" ? `<span class="badge green">รับทราบแล้ว ✓</span>`
+              : r.status === "endorsed" ? `<span class="badge">ผอ.เกษียณแล้ว</span>`
+              : `<span class="badge amber">รอ ผอ.เกษียณ</span>`;
+            const urgBadge = r.urgency && r.urgency !== "ปกติ" ? `<span class="badge red">${r.urgency}</span>` : "";
+            return `
+              <div class="reg-item">
+                <div>
+                  <span class="badge">รับที่ ${r.receiveNo}</span>
+                  <span class="badge">${r.docType}</span>
+                  ${urgBadge}
+                  ${stBadge}
+                </div>
+                <div class="reg-title">${r.subject || "(ไม่ระบุชื่อเรื่อง)"}</div>
+                <div class="meta">ที่: ${r.docNo || "-"} • ลงวันที่: ${r.docDate || "-"}</div>
+                <div class="meta">จาก: ${r.fromAgency || "-"} → เรียน: ${r.to || "-"}</div>
+                ${r.endorseNote ? `<div class="meta" style="color:var(--accent);margin-top:3px">✍️ เกษียณ: ${r.endorseNote} ${r.assignedTo ? `(มอบหมาย: ${r.assignedTo})` : ""}</div>` : ""}
+                <div class="reg-actions">
+                  ${canEndorse ? `<button type="button" class="btn-soft" data-endorse="${r.id}">✍️ เกษียณ / มอบหมาย</button>` : ""}
+                  ${r.status === "endorsed" ? `<button type="button" class="btn-soft" data-ack="${r.id}">✅ รับทราบ</button>` : ""}
+                  <button type="button" class="btn-soft danger" data-del="${r.id}">ลบ</button>
+                </div>
+              </div>`;
+          }).join("") : `<div class="meta" style="text-align:center;padding:24px 0">ยังไม่มีรายการในทะเบียน — อัปโหลดหนังสือที่แท็บ "รับหนังสือ" เพื่อเริ่มต้น</div>`}
+        </div>
+      `;
+    }
+
+    function openEndorseSheet(rec) {
+      const users = (window.SCHOOL_CONFIG && window.SCHOOL_CONFIG.users) || [];
+      const staff = users.filter((u) => u.id !== "napaporn");
+      openSheet(`
+        <h3 style="margin:0 0 6px">✍️ เกษียณหนังสือรับที่ ${rec.receiveNo}</h3>
+        <div class="meta" style="margin-bottom:10px">${rec.subject}</div>
+        <label class="lbl"><span>คำสั่งเกษียณ</span></label>
+        <select class="select-field" id="enPreset">
+          <option value="ทราบ / มอบหมายดำเนินการ">ทราบ / มอบหมายดำเนินการ</option>
+          <option value="แจ้งคณะครูและบุคลากรทุกคนทราบ">แจ้งคณะครูและบุคลากรทุกคนทราบ</option>
+          <option value="พิจารณาดำเนินการตามระเบียบและรายงานผล">พิจารณาดำเนินการตามระเบียบและรายงานผล</option>
+          <option value="เก็บเข้าแฟ้มเพื่อทราบ">เก็บเข้าแฟ้มเพื่อทราบ</option>
+        </select>
+        <input class="field" id="enNote" placeholder="หรือพิมพ์ข้อความเกษียณเพิ่มเติม..." value="${(rec.endorseNote || "").replace(/"/g, "&quot;")}" />
+        <label class="lbl"><span>มอบหมายผู้รับผิดชอบ</span></label>
+        <select class="select-field" id="enAssign">
+          <option value="คณะครูและบุคลากรทุกคน">คณะครูและบุคลากรทุกคน</option>
+          ${staff.map((u) => `<option value="${u.shortName}" ${rec.assignedTo === u.shortName ? "selected" : ""}>${u.shortName} (${u.position})</option>`).join("")}
+        </select>
+        <button type="button" class="btn-primary" id="enSaveBtn">บันทึกคำสั่งเกษียณ</button>
+        <button type="button" class="btn-soft" id="enCloseBtn" style="width:100%;margin-top:8px">ยกเลิก</button>
+      `);
+      document.getElementById("enCloseBtn").onclick = closeSheet;
+      document.getElementById("enSaveBtn").onclick = () => {
+        const note = document.getElementById("enNote").value.trim() || document.getElementById("enPreset").value;
+        rec.endorseNote = note;
+        rec.assignedTo = document.getElementById("enAssign").value;
+        rec.status = "endorsed";
+        rec.endorsedAt = new Date().toLocaleString("th-TH");
+        saveRecords(); closeSheet(); showToast("บันทึกคำสั่งเกษียณเรียบร้อย"); render();
+      };
+    }
+
+    function exportCsv() {
+      const rows = [["เลขรับ", "วันที่รับ", "ประเภท", "ความเร็ว", "ที่หนังสือ", "ลงวันที่", "จากหน่วยงาน", "เรียน", "เรื่อง", "คำสั่งเกษียณ", "มอบหมาย"]];
+      ui.records.forEach((r) => rows.push([r.receiveNo, r.receivedDate, r.docType, r.urgency, r.docNo, r.docDate, r.fromAgency, r.to, r.subject, r.endorseNote || "", r.assignedTo || ""]));
+      const csv = "\uFEFF" + rows.map((row) => row.map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      a.download = `ทะเบียนหนังสือรับ_โรงเรียนบ้านป่าไผ่_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      showToast("ดาวน์โหลดไฟล์ Excel (.csv) แล้ว");
+    }
+
+    async function exportLedgerPdf() {
+      const year = new Date().getFullYear() + 543;
+      const html = `
+        <div style="font-family:'TH SarabunIT9',sans-serif;font-size:14.5pt;color:#000">
+          <div style="text-align:center;font-weight:700;font-size:18pt">ทะเบียนหนังสือรับ โรงเรียนบ้านป่าไผ่ ประจำปี พ.ศ. ${year}</div>
+          <div style="text-align:center;margin-bottom:10px">สำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต 4</div>
+          <table style="width:100%;border-collapse:collapse;font-size:13pt">
+            <tr style="background:#f3f4f6">
+              <th style="border:1px solid #000;padding:4px">เลขรับ</th>
+              <th style="border:1px solid #000;padding:4px">ที่หนังสือ / ลงวันที่</th>
+              <th style="border:1px solid #000;padding:4px">จากหน่วยงาน</th>
+              <th style="border:1px solid #000;padding:4px">เรื่อง / เรียน</th>
+              <th style="border:1px solid #000;padding:4px">การปฏิบัติ</th>
+            </tr>
+            ${ui.records.length ? ui.records.map((r) => `
+              <tr>
+                <td style="border:1px solid #000;padding:4px;text-align:center">${r.receiveNo}</td>
+                <td style="border:1px solid #000;padding:4px">${r.docNo || "-"}<br>${r.docDate || "-"}</td>
+                <td style="border:1px solid #000;padding:4px">${r.fromAgency || "-"}</td>
+                <td style="border:1px solid #000;padding:4px"><strong>${r.subject || "-"}</strong><br>เรียน: ${r.to || "-"}</td>
+                <td style="border:1px solid #000;padding:4px">${r.endorseNote || "-"} ${r.assignedTo ? `(${r.assignedTo})` : ""}</td>
+              </tr>`).join("") : `<tr><td colspan="5" style="border:1px solid #000;padding:12px;text-align:center">ยังไม่มีรายการในทะเบียน</td></tr>`}
+          </table>
+        </div>`;
+      if (window.BPP_PDF && window.BPP_PDF.exportMultiPageA4) {
+        await window.BPP_PDF.exportMultiPageA4([html], `ทะเบียนหนังสือรับ_${year}.pdf`, { shareToAdmin: true, onStatus: showToast });
+      } else {
+        window.print();
+      }
+    }
+
+    function render() {
+      document.getElementById("regCount").textContent = ui.records.length;
+      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === ui.tab));
+      document.getElementById("mainBody").innerHTML = ui.tab === "scan" ? renderScanTab() : renderRegisterTab();
+      wireEvents();
+    }
+
+    function wireEvents() {
+      const fIn = document.getElementById("docFileIn");
+      if (fIn) fIn.onchange = (e) => { if (e.target.files && e.target.files[0]) handleFileUpload(e.target.files[0]); };
+
+      const sampleBtn = document.getElementById("sampleBtn");
+      if (sampleBtn) sampleBtn.onclick = runSampleDemo;
+
+      const saveBtn = document.getElementById("saveRegisterBtn");
+      if (saveBtn) saveBtn.onclick = () => {
+        const subject = document.getElementById("fSubject").value.trim();
+        if (!subject) { showToast("กรุณากรอกหรืออัปโหลดไฟล์เพื่ออ่านชื่อเรื่องก่อน"); return; }
+        const rec = {
+          id: "sar-" + Date.now(),
+          receiveNo: nextReceiveNo(),
+          receivedDate: new Date().toLocaleDateString("th-TH"),
+          docType: document.getElementById("fDocType").value,
+          urgency: document.getElementById("fUrgency").value,
+          fromAgency: document.getElementById("fAgency").value.trim(),
+          docNo: document.getElementById("fDocNo").value.trim(),
+          docDate: document.getElementById("fDocDate").value.trim(),
+          subject,
+          to: document.getElementById("fTo").value.trim(),
+          fileName: ui.fileName,
+          recordedBy: currentUser.shortName || currentUser.name,
+          status: "pending",
+          endorseNote: "",
+          assignedTo: ""
+        };
+        ui.records.unshift(rec);
+        saveRecords();
+        ui.parsed = null; ui.rawText = ""; ui.previewDataUrl = ""; ui.fileName = ""; ui.readMethod = "";
+        ui.tab = "register";
+        showToast(`ลงทะเบียนรับที่ ${rec.receiveNo} เรียบร้อยแล้ว!`);
+        render();
+      };
+
+      const regSearch = document.getElementById("regSearchIn");
+      if (regSearch) regSearch.oninput = (e) => { ui.query = e.target.value; render(); };
+      document.querySelectorAll("[data-ftype]").forEach((b) => {
+        b.onclick = () => { ui.filterType = b.dataset.ftype; render(); };
+      });
+      const csvBtn = document.getElementById("exportCsvBtn");
+      if (csvBtn) csvBtn.onclick = exportCsv;
+
+      document.querySelectorAll("[data-endorse]").forEach((b) => {
+        b.onclick = () => {
+          const rec = ui.records.find((x) => x.id === b.dataset.endorse);
+          if (rec) openEndorseSheet(rec);
+        };
+      });
+      document.querySelectorAll("[data-ack]").forEach((b) => {
+        b.onclick = () => {
+          const rec = ui.records.find((x) => x.id === b.dataset.ack);
+          if (rec) { rec.status = "ack"; saveRecords(); showToast("บันทึกการรับทราบแล้ว"); render(); }
+        };
+      });
+      document.querySelectorAll("[data-del]").forEach((b) => {
+        b.onclick = () => {
+          if (!confirm("ต้องการลบรายการนี้ออกจากทะเบียนใช่หรือไม่?")) return;
+          ui.records = ui.records.filter((x) => x.id !== b.dataset.del);
+          saveRecords(); render();
+        };
+      });
+    }
+
+    document.querySelectorAll(".seg-btn").forEach((b) => {
+      b.onclick = () => { ui.tab = b.dataset.tab; render(); };
+    });
+    document.getElementById("exportLedgerBtn").onclick = exportLedgerPdf;
+
+    render();
+  </script>
+</body>
+</html>

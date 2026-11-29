@@ -1,6 +1,6 @@
 // ตั้งค่าแอป BPP Connect — โรงเรียนบ้านป่าไผ่ (สพป.นครราชสีมา เขต 4)
 window.SCHOOL_CONFIG = {
-  appVersion: "3.5.1",
+  appVersion: "3.6.0",
   schoolName: "BPP Connect",
   schoolSubtitle: "โรงเรียนบ้านป่าไผ่ • สพป.นครราชสีมา เขต 4",
   logoUrl: "./icons/school-logo.png",
@@ -296,14 +296,13 @@ window.SCHOOL_CONFIG = {
       id: "school-lunch",
       name: "ระบบอาหารกลางวัน",
       shortName: "อาหารกลางวัน",
-      description: "บันทึกเมนู รายงาน และบริหารจัดการโครงการอาหารกลางวัน",
+      description: "จัดทำเอกสารอาหารกลางวัน รายการอาหาร จัดซื้อ-ตรวจรับ และออกไฟล์ Word/PDF อัตโนมัติ",
       division: "general",
-      url: "https://script.google.com/macros/s/AKfycbzien_zQXulkWhOmpULBzZ-a4bQcTaGcYTnkcpDbPP-gqsdIVpVvxc9y3577WfWDY-rMg/exec",
+      url: "./lunch/index.html",
       icon: "utensils",
       color: "indigo",
-      pinned: false,
-      directorOnly: false,
-      openExternal: true
+      pinned: true,
+      directorOnly: false
     },
     {
       id: "e-leave",

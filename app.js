@@ -155,15 +155,16 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          // อัปเกรดลิงก์ e-Budget และนิเทศภายในมาใช้หน้าในแอป + คุมโทนสีตามฝ่าย + นำ 3 ระบบที่ปิดไว้ชั่วคราวออก + เติมระบบใหม่ v2.9 อัตโนมัติ
-          const builtInUrls = { "e-budget": "./ebudget.html", "supervision": "./supervision.html" };
+          // อัปเกรดลิงก์ e-Budget, นิเทศภายใน และอาหารกลางวันมาใช้หน้าในแอป + คุมโทนสีตามฝ่าย + นำ 3 ระบบที่ปิดไว้ชั่วคราวออก + เติมระบบใหม่
+          const builtInUrls = { "e-budget": "./ebudget.html", "supervision": "./supervision.html", "school-lunch": "./lunch/index.html" };
           const defaultColorById = Object.fromEntries((config.systems || []).map((x) => [x.id, x.color]));
           const cleaned = parsed
             .filter((s) => !removedIds.has(s.id))
             .map((s) => {
-              const nextUrl = (builtInUrls[s.id] && String(s.url || "").includes("script.google.com")) ? builtInUrls[s.id] : s.url;
+              const upgrade = Boolean(builtInUrls[s.id] && String(s.url || "").includes("script.google.com"));
+              const nextUrl = upgrade ? builtInUrls[s.id] : s.url;
               const nextColor = defaultColorById[s.id] || s.color;
-              return { ...s, url: nextUrl, color: nextColor };
+              return { ...s, url: nextUrl, color: nextColor, ...(upgrade ? { openExternal: false } : {}) };
             });
           const seen = new Set(cleaned.map((s) => s.id));
           ["executive-brief", "academic-hub", "student-care", "doc-vault"].forEach((newId) => {

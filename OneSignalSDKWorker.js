@@ -2,7 +2,7 @@
 // Merging both prevents scope conflict on GitHub Pages (/banpaphai-school-hub/)
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
-const CACHE_NAME = "bpp-connect-v71";
+const CACHE_NAME = "bpp-connect-v72";
 const ASSETS = [
   "./",
   "./index.html",
@@ -36,7 +36,9 @@ const ASSETS = [
   "./manifest.webmanifest",
   "./icons/school-logo.png",
   "./icons/garuda-official.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./icons/mascot-hero.png",
+  "./icons/mascot-peek.png"
 ];
 
 self.addEventListener("install", (event) => {

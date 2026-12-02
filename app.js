@@ -25,12 +25,12 @@
   const EVENT_COLOR_HEX = { blue: "#007AFF", emerald: "#10B981", amber: "#F59E0B", rose: "#EF4444", purple: "#8B5CF6" };
 
   const ACCENTS = [
-    { id: "blue", label: "ฟ้า iOS", hex: "#007AFF" },
-    { id: "gold", label: "ทองป่าไผ่", hex: "#C69214" },
+    { id: "blue", label: "ฟ้า Sky Pastel", hex: "#2F80ED" },
+    { id: "lavender", label: "ม่วงพาสเทล", hex: "#8B5CF6" },
     { id: "emerald", label: "เขียวมรกต", hex: "#10B981" },
-    { id: "purple", label: "ม่วง", hex: "#7C3AED" },
-    { id: "orange", label: "ส้ม", hex: "#EA580C" },
-    { id: "rose", label: "ชมพู", hex: "#E11D48" }
+    { id: "gold", label: "ส้มแอปริคอต", hex: "#F59E0B" },
+    { id: "rose", label: "ชมพูคอรัล", hex: "#FF5C5C" },
+    { id: "sky", label: "ฟ้าคราม", hex: "#0284C7" }
   ];
 
   const ICONS = {
@@ -249,7 +249,7 @@
     obecLoading: false,
     newsSubTab: "school",
     theme: localStorage.getItem(STORAGE_THEME) || "light",
-    accent: localStorage.getItem(STORAGE_ACCENT) || "#007AFF",
+    accent: localStorage.getItem(STORAGE_ACCENT) || "#2F80ED",
     soundEnabled: localStorage.getItem(STORAGE_SOUND) !== "off",
     jiggleMode: false,
     readNewsIds: (() => {
@@ -291,7 +291,10 @@
     unlockPosition: document.getElementById("unlockPosition"),
     appContainer: document.getElementById("appContainer"),
     appScroll: document.getElementById("appScroll"),
+    homeHeroSection: document.getElementById("homeHeroSection"),
+    searchBarWrap: document.getElementById("searchBarWrap"),
     iosTabBar: document.getElementById("iosTabBar"),
+    mascotDockBtn: document.getElementById("mascotDockBtn"),
     schoolLogo: document.getElementById("schoolLogo"),
     schoolName: document.getElementById("schoolName"),
     schoolSubtitle: document.getElementById("schoolSubtitle"),
@@ -319,13 +322,13 @@
 
   function applyTheme() {
     const isDark = state.theme === "dark";
-    const bgHex = isDark ? "#0B0D12" : "#F7F9FC";
+    const bgHex = isDark ? "#0B1220" : "#EAF5FF";
     document.documentElement.dataset.theme = state.theme;
     document.documentElement.style.setProperty("--ios-blue", state.accent);
     document.documentElement.style.backgroundColor = bgHex;
     if (document.body) document.body.style.backgroundColor = bgHex;
     if (els.metaThemeColor) {
-      els.metaThemeColor.content = isDark ? "#121216" : "#F7F9FC";
+      els.metaThemeColor.content = isDark ? "#0D1628" : "#D4EAFF";
     }
     try {
       localStorage.setItem(STORAGE_THEME, state.theme);
@@ -831,18 +834,64 @@
     );
   }
 
-  // --- Smart Greeting Card + Staff Live Status (GPS Green / Red / Gray) ---
-  function renderGreetingAndStaff() {
+  function getThaiGreeting(user) {
+    const fullName = (user && user.name) || "";
+    const isFemale = /^(นางสาว|นาง|ด\.ญ\.|เด็กหญิง)/.test(fullName);
+    return isFemale || !fullName ? "สวัสดีค่ะ" : "สวัสดีครับ";
+  }
+
+  // --- Sky Pastel TorraOS-Inspired Hero Banner (Rendered outside #mainContent so search stays focused) ---
+  function renderSkyHero() {
+    if (!els.homeHeroSection) return;
+    const showHero = state.tab === "home" && !state.query.trim();
+    els.homeHeroSection.classList.toggle("hidden", !showHero);
+    if (!showHero) return;
+
     const u = state.currentUser;
     const now = new Date();
-    const hr = now.getHours();
-    const greet = hr < 12 ? "อรุณสวัสดิ์" : hr < 17 ? "สวัสดีตอนบ่าย" : "สวัสดีตอนเย็น";
-    const emoji = hr < 12 ? "☀️" : hr < 17 ? "🌤️" : "🌙";
+    const greetWord = getThaiGreeting(u);
+    const shortName = u ? u.shortName : "";
     const thaiDate = `วัน${THAI_DAYS[now.getDay()]}ที่ ${now.getDate()} ${THAI_MONTHS[now.getMonth()]} ${now.getFullYear() + 543}`;
     const todayStr = formatDateYmd(now);
     const todayCount = state.events.filter((ev) => ev.date === todayStr).length;
-    const urgentCount = state.announcements.filter((a) => a.urgent).length;
+    const unreadCount = getUnreadAnnouncements().length;
+    const latestUrgent = state.announcements.find((a) => a.urgent) || state.announcements[0];
+    const todayHoliday = THAI_HOLIDAYS[todayStr] || "";
 
+    const pillTop = todayHoliday
+      ? `🏛️ วันหยุดราชการ • ${todayHoliday}`
+      : latestUrgent
+        ? `✨ ${latestUrgent.title}`
+        : `📅 ${thaiDate}`;
+    const pillSub = unreadCount > 0
+      ? `ประกาศใหม่ ${unreadCount} เรื่อง • กิจกรรมวันนี้ ${todayCount}`
+      : `กิจกรรมวันนี้ ${todayCount} รายการ • แตะดูประกาศ`;
+
+    els.homeHeroSection.innerHTML = `
+      <div class="sky-hero-inner">
+        <div class="sky-hero-copy">
+          <div class="sky-greeting-row">
+            <h2 class="sky-greeting-title">${greetWord}${shortName ? ` <span>${shortName}</span>` : ""}</h2>
+            <svg class="sky-heart-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </div>
+          <p class="sky-greeting-sub">วันนี้มีอะไรให้ BPP Connect ช่วยดูแลบ้างคะ?</p>
+          <button type="button" class="sky-status-pill" id="heroStatusPill">
+            <span class="sky-pill-main">${pillTop}</span>
+            <span class="sky-pill-sub">${pillSub}</span>
+          </button>
+        </div>
+        <div class="sky-hero-mascot-wrap" id="heroMascotWrap">
+          <div class="sky-speech-bubble">ดูแลงานโรงเรียนครบ<br>จบในที่เดียว <span class="bubble-heart">♡</span></div>
+          <img class="sky-mascot-hero" src="./icons/mascot-hero.png" alt="มาสคอต BPP Connect" onerror="this.closest('.sky-hero-mascot-wrap').classList.add('mascot-missing')" />
+        </div>
+      </div>`;
+  }
+
+  // --- Live Staff Status Strip (GPS Green / Red / Gray) ---
+  function renderGreetingAndStaff() {
+    const u = state.currentUser;
     let countGreen = 0, countRed = 0, countGray = 0;
     const staffHtml = state.users
       .map((usr) => {
@@ -863,24 +912,13 @@
       .join("");
 
     return `
-      <div class="greeting-card">
-        <div class="greeting-top">
-          ${renderAvatarHtml(u || {})}
-          <div class="greeting-text">
-            <h2>${greet} ${u ? u.shortName : ""} ${emoji}</h2>
-            <p>${thaiDate}</p>
-          </div>
-        </div>
-        <div class="greeting-chips">
-          <button type="button" class="greet-chip" id="jumpCalBtn">📅 กิจกรรมวันนี้ ${todayCount} รายการ</button>
-          <button type="button" class="greet-chip" id="jumpUrgentBtn">🔔 ประกาศด่วน ${urgentCount} เรื่อง</button>
-        </div>
-      </div>
       <div class="section-header">
-        <h2 class="section-title">สถานะบุคลากร (GPS)</h2>
+        <h2 class="section-title sky-section-title">สถานะบุคลากร (GPS)</h2>
         <span class="section-sub">🟢${countGreen} 🔴${countRed} ⚪${countGray}</span>
       </div>
-      <div class="staff-strip">${staffHtml}</div>`;
+      <div class="sky-staff-card">
+        <div class="staff-strip">${staffHtml}</div>
+      </div>`;
   }
 
   function openStaffSheet(userId) {
@@ -1994,13 +2032,13 @@
   function renderRadialMenu(visible, role) {
     const cx = 210, cy = 210;
     const catDefs = [
-      { id: "academic", label: "วิชาการ", color: "#007AFF", icon: "graduationCap" },
-      { id: "general", label: "ทั่วไป", color: "#7C3AED", icon: "folder" },
-      { id: "budget", label: "งบประมาณ", color: "#10B981", icon: "wallet" },
-      { id: "personnel", label: "บุคคล", color: "#0D9488", icon: "calendar" }
+      { id: "academic", label: "วิชาการ", color: "#2F80ED", icon: "graduationCap" },
+      { id: "general", label: "ทั่วไป", color: "#8B5CF6", icon: "folder" },
+      { id: "budget", label: "งบประมาณ", color: "#F59E0B", icon: "wallet" },
+      { id: "personnel", label: "บุคคล", color: "#0EA5E9", icon: "calendar" }
     ];
     if (canAccessExecutive(role) && visible.some((s) => s.directorOnly)) {
-      catDefs.push({ id: "executive", label: "ผู้บริหาร", color: "#C69214", icon: "barChart" });
+      catDefs.push({ id: "executive", label: "ผู้บริหาร", color: "#D97706", icon: "barChart" });
     }
 
     const catSystems = {};
@@ -2077,6 +2115,119 @@
       </div>`;
   }
 
+  function renderDivisionCards(role) {
+    const cards = [
+      { id: "general", title: "บริหารทั่วไป", tone: "tone-sky", icon: "folder" },
+      { id: "academic", title: "วิชาการ", tone: "tone-cyan", icon: "graduationCap" },
+      { id: "personnel", title: "บุคคล", tone: "tone-lavender", icon: "users" },
+      { id: "budget", title: "งบประมาณ", tone: "tone-apricot", icon: "wallet" }
+    ];
+    return `
+      <div class="section-header sky-div-head">
+        <h2 class="section-title sky-section-title">กลุ่มงานของฉัน</h2>
+        <button type="button" class="sky-see-all-btn" data-div="all">${state.division === "all" ? "ดูทั้งหมด" : "แสดงทั้งหมด"} <span>›</span></button>
+      </div>
+      <div class="pastel-cat-grid" role="tablist" aria-label="กลุ่มงานของฉัน">
+        ${cards
+          .map((c) => {
+            const cnt = filterSystems(state.systems, {
+              division: c.id,
+              query: "",
+              role,
+              favoritesOnly: false,
+              favoritesSet: state.favorites
+            }).length;
+            const isActive = state.division === c.id;
+            return `
+              <button type="button" class="pastel-cat-card ${c.tone} ${isActive ? "active" : ""}" data-div="${c.id}" role="tab" aria-selected="${isActive}">
+                <span class="pastel-cat-ico">${iconSvg(c.icon, 20)}</span>
+                <span class="pastel-cat-title">${c.title}</span>
+                <span class="pastel-cat-pill">${cnt} ระบบ</span>
+              </button>`;
+          })
+          .join("")}
+      </div>`;
+  }
+
+  function renderForYouCarousel(role) {
+    const allAllowed = filterSystems(state.systems, {
+      division: "all",
+      query: "",
+      role,
+      favoritesOnly: false,
+      favoritesSet: state.favorites
+    });
+    const byId = new Map(allAllowed.map((s) => [s.id, s]));
+    const dailyShortcuts = [
+      { id: "saraban", label: "สารบรรณอัจฉริยะ", icon: "fileCheck" },
+      { id: "bdms", label: "เอกสารธุรการ", icon: "folder" },
+      { id: "e-leave", label: "ใบลาออนไลน์", icon: "calendar" },
+      { id: "attendance", label: "บันทึกเข้าแถว", icon: "users" }
+    ].filter((x) => byId.has(x.id));
+
+    const secondaryShortcuts = [
+      { id: "doc-vault", label: "คลังเอกสาร PDF", icon: "fileCheck" },
+      { id: "supervision", label: "นิเทศภายใน", icon: "clipboardCheck" },
+      { id: "e-budget", label: "e-Budget", icon: "wallet" },
+      { id: "bpp-album", label: "คลังภาพกิจกรรม", icon: "image" }
+    ].filter((x) => byId.has(x.id));
+
+    if (!dailyShortcuts.length) return "";
+
+    return `
+      <div class="section-header sky-foryou-head">
+        <div>
+          <h2 class="section-title sky-section-title">สำหรับคุณ</h2>
+          <p class="sky-section-caption">ทางลัดงานประจำวัน • ปัดเพื่อดูเพิ่มเติม</p>
+        </div>
+      </div>
+      <div class="foryou-carousel">
+        <div class="foryou-card theme-sky">
+          <div class="foryou-card-top">
+            <span class="foryou-brand">BPP Connect ✦</span>
+            <span class="foryou-badge">ใช้บ่อยทุกวัน</span>
+          </div>
+          <h3 class="foryou-headline">ทางลัดระบบประจำวัน<br><span>ครบ จบในแตะเดียว</span></h3>
+          <div class="foryou-shortcuts">
+            ${dailyShortcuts
+              .map(
+                (item) => `
+                <button type="button" class="foryou-pill" data-open="${item.id}">
+                  <span class="foryou-pill-ico">${iconSvg(item.icon, 15)}</span>
+                  <span class="foryou-pill-label">${item.label}</span>
+                  <span class="foryou-pill-arr">›</span>
+                </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+        ${
+          secondaryShortcuts.length
+            ? `
+          <div class="foryou-card theme-lavender">
+            <div class="foryou-card-top">
+              <span class="foryou-brand">งานโรงเรียน ✦</span>
+              <span class="foryou-badge">แนะนำ</span>
+            </div>
+            <h3 class="foryou-headline">เอกสาร นิเทศ<br><span>&amp; บริหารงบประมาณ</span></h3>
+            <div class="foryou-shortcuts">
+              ${secondaryShortcuts
+                .map(
+                  (item) => `
+                  <button type="button" class="foryou-pill" data-open="${item.id}">
+                    <span class="foryou-pill-ico">${iconSvg(item.icon, 15)}</span>
+                    <span class="foryou-pill-label">${item.label}</span>
+                    <span class="foryou-pill-arr">›</span>
+                  </button>`
+                )
+                .join("")}
+            </div>
+          </div>`
+            : ""
+        }
+      </div>`;
+  }
+
   function renderHome() {
     const role = currentRole();
     const visible = filterSystems(state.systems, {
@@ -2095,13 +2246,17 @@
       favoritesSet: state.favorites
     }).slice(0, 4);
 
-    const showPinned = state.division === "all" && !state.query.trim() && pinnedList.length > 0;
-    const isListMode = state.division !== "all" || Boolean(state.query.trim());
+    const isSearching = Boolean(state.query.trim());
+    const showPinned = state.division === "all" && !isSearching && pinnedList.length > 0;
+    const isListMode = state.division !== "all" || isSearching;
+
+    const divisionCardsHtml = !isSearching ? renderDivisionCards(role) : "";
+    const forYouHtml = state.division === "all" && !isSearching ? renderForYouCarousel(role) : "";
 
     const pinnedHtml = showPinned
       ? `
         <div class="section-header">
-          <h2 class="section-title">เมนูลัดใช้บ่อย</h2>
+          <h2 class="section-title sky-section-title">เมนูลัดใช้บ่อย</h2>
           <span class="section-sub">แตะ 1 ครั้งเปิดทันที</span>
         </div>
         <div class="ios-widget-card pinned-dock-card">
@@ -2123,20 +2278,6 @@
       : "";
 
     const isRadial = (state.menuView || localStorage.getItem("bpp_connect_menu_view_v1") || "radial") === "radial" && !state.jiggleMode;
-    const filtersHtml = (isRadial && !isListMode) ? "" : `
-      <div class="filter-bar" role="tablist" aria-label="ฝ่ายบริหาร">
-        ${config.divisions
-          .map((d) => {
-            const cnt = filterSystems(state.systems, { division: d.id, query: "", role, favoritesOnly: false, favoritesSet: state.favorites }).length;
-            return `
-            <button class="filter-chip ${state.division === d.id ? "active" : ""}" data-div="${d.id}" role="tab">
-              <span>${d.label}</span>
-              <span class="chip-count">${cnt}</span>
-            </button>`;
-          })
-          .join("")}
-      </div>`;
-
     const currentDivLabel = config.divisions.find((d) => d.id === state.division)?.label || "ทั้งหมด";
     const sectionHeading = state.division === "all" ? "เมนูระบบงานทั้งหมด" : `ฝ่ายบริหารงาน${currentDivLabel}`;
 
@@ -2146,7 +2287,7 @@
     } else if (!isListMode) {
       bodyHtml = `
         <div class="section-header">
-          <h2 class="section-title">${sectionHeading} <span class="section-count-pill">${visible.length}</span></h2>
+          <h2 class="section-title sky-section-title">${sectionHeading} <span class="section-count-pill">${visible.length}</span></h2>
           <div style="display:flex;gap:6px;align-items:center">
             <button type="button" class="admin-mini-btn" id="toggleMenuViewBtn">${isRadial ? "⊞ ตาราง" : "🎡 วงแหวน"}</button>
             ${!isRadial ? `<button type="button" class="admin-mini-btn" id="toggleJiggleBtn">${state.jiggleMode ? "เสร็จสิ้น ✓" : "จัดหมุด"}</button>` : ""}
@@ -2174,7 +2315,7 @@
     } else {
       bodyHtml = `
         <div class="section-header">
-          <h2 class="section-title">${sectionHeading}</h2>
+          <h2 class="section-title sky-section-title">${sectionHeading}</h2>
           <span class="section-sub">${visible.length} ระบบ</span>
         </div>
         <div class="apps-list">
@@ -2202,17 +2343,18 @@
         </div>`;
     }
 
-    const greetingHtml = state.division === "all" && !state.query.trim() ? renderGreetingAndStaff() : "";
-    const calendarHtml = state.division === "all" && !state.query.trim() ? `<div id="calAnchor">${renderCalendarWidget()}</div>` : "";
+    const staffHtml = state.division === "all" && !isSearching ? renderGreetingAndStaff() : "";
+    const calendarHtml = state.division === "all" && !isSearching ? `<div id="calAnchor">${renderCalendarWidget()}</div>` : "";
 
     els.main.innerHTML = `
-      ${greetingHtml}
-      ${pinnedHtml}
-      ${calendarHtml}
-      ${filtersHtml}
+      ${divisionCardsHtml}
+      ${forYouHtml}
       ${bodyHtml}
+      ${staffHtml}
+      ${calendarHtml}
+      ${pinnedHtml}
       <div class="gas-badge">
-        <span>BPP Connect v${config.appVersion || "2.8.0"}</span>
+        <span>BPP Connect v${config.appVersion || "4.0.0"}</span>
         <span>•</span>
         <button type="button" class="footer-guide-link" id="openUserManualBtn">📖 คู่มือใช้งาน</button>
       </div>`;
@@ -2812,7 +2954,11 @@
   }
 
   function render() {
-    els.schoolName.textContent = config.schoolName;
+    if (config.schoolName === "BPP Connect") {
+      els.schoolName.innerHTML = '<span class="wm-navy">BPP</span><span class="wm-sky">Connect</span><span class="wm-sparkle" aria-hidden="true">✦</span>';
+    } else {
+      els.schoolName.textContent = config.schoolName;
+    }
     els.schoolSubtitle.textContent = config.schoolSubtitle;
     if (config.logoUrl && els.schoolLogo) els.schoolLogo.src = config.logoUrl;
 
@@ -2820,12 +2966,18 @@
     els.userChipLabel.textContent = u ? u.shortName : "เข้าสู่ระบบ";
     els.userChipBtn.classList.toggle("director", u && canAccessExecutive(u.role));
     els.searchClear.style.display = state.query ? "block" : "none";
+    if (els.searchBarWrap) {
+      const showSearch = state.tab === "home" || state.tab === "favorites";
+      els.searchBarWrap.classList.toggle("hidden", !showSearch);
+    }
     syncNotificationBadges();
     if (state.balloonOpen) renderNotifBalloon();
 
     els.tabItems.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tab === state.tab);
     });
+
+    renderSkyHero();
 
     if (state.tab === "home") renderHome();
     else if (state.tab === "favorites") renderFavorites();
@@ -2838,7 +2990,14 @@
     if (favBtn) { toggleFavorite(favBtn.dataset.fav, e); return; }
 
     const divBtn = e.target.closest("[data-div]");
-    if (divBtn) { haptic(); state.division = divBtn.dataset.div; render(); return; }
+    if (divBtn) {
+      haptic();
+      playSound("tap");
+      const nextDiv = divBtn.dataset.div;
+      state.division = (nextDiv !== "all" && state.division === nextDiv) ? "all" : nextDiv;
+      render();
+      return;
+    }
 
     const openEl = e.target.closest("[data-open]");
     if (openEl) {
@@ -3218,6 +3377,43 @@
       render();
     });
   });
+
+  if (els.homeHeroSection) {
+    els.homeHeroSection.addEventListener("click", (e) => {
+      if (e.target.closest("#heroStatusPill")) {
+        haptic();
+        playSound("tap");
+        state.tab = "announcements";
+        state.newsSubTab = "school";
+        render();
+        return;
+      }
+      if (e.target.closest("#heroMascotWrap")) {
+        haptic();
+        playSound("tap");
+        notifyIsland("BPP Connect พร้อมช่วยดูแลงานโรงเรียนค่ะ ♡");
+      }
+    });
+  }
+
+  if (els.mascotDockBtn) {
+    els.mascotDockBtn.addEventListener("click", () => {
+      haptic();
+      playSound("tap");
+      els.mascotDockBtn.classList.remove("mascot-bouncing");
+      void els.mascotDockBtn.offsetWidth;
+      els.mascotDockBtn.classList.add("mascot-bouncing");
+      state.tab = "home";
+      state.division = "all";
+      if (state.query) {
+        state.query = "";
+        els.searchInput.value = "";
+      }
+      render();
+      if (els.appScroll) els.appScroll.scrollTo({ top: 0, behavior: "smooth" });
+      notifyIsland("กลับสู่หน้าหลัก BPP Connect ♡");
+    });
+  }
 
   // กู้คืนข้อมูลจากไฟล์สำรอง (.json) สำหรับแอดมิน
   document.addEventListener("change", (e) => {

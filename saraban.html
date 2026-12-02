@@ -21,7 +21,7 @@
     :root {
       --bg: #F4F6FB;
       --surface: #FFFFFF;
-      --glass: rgba(255, 255, 255, 0.9);
+      --glass: rgba(255, 255, 255, 0.92);
       --fill: rgba(118, 118, 128, 0.11);
       --border: rgba(15, 23, 42, 0.09);
       --text: #0F172A;
@@ -33,7 +33,7 @@
     [data-theme="dark"] {
       --bg: #0B0D12;
       --surface: #1C1C1E;
-      --glass: rgba(24, 24, 28, 0.9);
+      --glass: rgba(24, 24, 28, 0.92);
       --fill: rgba(118, 118, 128, 0.24);
       --border: rgba(255, 255, 255, 0.1);
       --text: #F2F2F7;
@@ -47,35 +47,52 @@
       -webkit-font-smoothing: antialiased;
       overflow: hidden; overflow-x: hidden; touch-action: pan-y;
     }
-    .app { max-width: 960px; width: 100%; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; }
+    .app { max-width: 980px; width: 100%; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; }
     .topbar {
       flex-shrink: 0; background: var(--glass); backdrop-filter: saturate(180%) blur(24px);
       border-bottom: 0.5px solid var(--border);
-      padding: calc(10px + env(safe-area-inset-top)) 14px 10px; z-index: 20;
+      padding: calc(10px + env(safe-area-inset-top)) 12px 9px; z-index: 20;
     }
-    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .top-row h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .top-row h1 { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; }
     .sub-line { font-size: 11.5px; color: var(--secondary); margin-top: 2px; }
     .seg-bar {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-      background: var(--fill); padding: 4px; border-radius: 13px; margin-top: 9px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+      background: var(--fill); padding: 3px; border-radius: 13px; margin-top: 8px;
     }
     .seg-btn {
       border: none; background: transparent; color: var(--secondary);
-      font-family: inherit; font-size: 11.5px; font-weight: 600;
-      padding: 7px 3px; border-radius: 9px; cursor: pointer; transition: all 0.2s;
+      font-family: inherit; font-size: 11px; font-weight: 600;
+      padding: 7px 2px; border-radius: 9px; cursor: pointer; transition: all 0.18s;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
     .cnt-dot {
-      display: inline-block; font-size: 10px; font-weight: 700; padding: 0 5px;
+      display: inline-block; font-size: 9.5px; font-weight: 700; padding: 0 4px;
       border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 2px;
     }
     .cnt-dot.alert { background: #EF4444; color: #FFF; }
 
+    /* Global Year Pill Bar */
+    .year-bar {
+      display: flex; align-items: center; gap: 6px; margin-top: 8px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 1px;
+    }
+    .year-bar::-webkit-scrollbar { display: none; }
+    .yr-label { font-size: 11px; font-weight: 700; color: var(--secondary); white-space: nowrap; flex-shrink: 0; }
+    .yr-pill {
+      flex-shrink: 0; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 11.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: all 0.16s;
+    }
+    .yr-pill.active { background: var(--accent); border-color: var(--accent); color: #FFF; }
+    .yr-pill.add-yr {
+      border: 1.5px dashed var(--accent); background: var(--accent-soft); color: var(--accent);
+    }
+
     .body-scroll {
       flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
-      padding: 12px 14px calc(32px + env(safe-area-inset-bottom)); scrollbar-width: none;
+      padding: 12px 12px calc(32px + env(safe-area-inset-bottom)); scrollbar-width: none;
     }
     .body-scroll::-webkit-scrollbar { display: none; }
 
@@ -89,7 +106,7 @@
 
     .dropzone {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px; padding: 18px 14px; border-radius: 18px;
+      gap: 6px; padding: 16px 14px; border-radius: 18px;
       border: 2px dashed var(--accent); background: var(--accent-soft);
       color: var(--accent); text-align: center; cursor: pointer;
     }
@@ -126,17 +143,28 @@
       height: 42px; border-radius: 13px; cursor: pointer;
     }
     .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-soft {
       border: none; background: var(--fill); color: var(--text);
       font-family: inherit; font-size: 12px; font-weight: 600;
-      padding: 7px 11px; border-radius: 10px; cursor: pointer;
+      padding: 7px 10px; border-radius: 10px; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
     .btn-soft.ok { background: #10B981; color: #FFF; }
+    .btn-soft.ai-on { background: rgba(16, 185, 129, 0.16); color: #059669; }
     .btn-soft.danger { background: rgba(239, 68, 68, 0.14); color: #DC2626; }
 
     .preview-thumb {
       width: 100%; max-height: 200px; object-fit: contain; background: #fff;
       border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px;
+    }
+    .raw-box {
+      margin-top: 8px; font-size: 11.5px; color: var(--secondary);
+      background: var(--bg); border: 0.5px solid var(--border); border-radius: 10px; padding: 8px 10px;
+    }
+    .raw-box pre {
+      margin: 6px 0 0; white-space: pre-wrap; word-break: break-word;
+      font-family: inherit; font-size: 11.5px; max-height: 160px; overflow-y: auto;
     }
     .badge {
       display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px;
@@ -172,6 +200,7 @@
       display: inline-block; font-size: 14px; font-weight: 800; color: #059669;
       background: rgba(16, 185, 129, 0.14); padding: 3px 10px; border-radius: 9px; margin: 4px 0;
     }
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
 
     .backdrop {
       position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.42);
@@ -204,16 +233,18 @@
       <div class="top-row">
         <div>
           <h1>📨 ระบบสารบรรณโรงเรียนบ้านป่าไผ่</h1>
-          <div class="sub-line" id="userSub">ทะเบียนรับ • ทะเบียนส่ง • จองเลขหนังสือ</div>
+          <div class="sub-line" id="userSub">ทะเบียนรับ • ทะเบียนส่ง • จองเลข • เอกสารธุรการ</div>
         </div>
         <button type="button" class="btn-soft" id="exportPdfBtn">🖨️ พิมพ์ A4</button>
       </div>
       <div class="seg-bar">
-        <button type="button" class="seg-btn active" data-tab="scan">📥 รับหนังสือ</button>
-        <button type="button" class="seg-btn" data-tab="received">📋 ทะเบียนรับ<span class="cnt-dot" id="cntRec">0</span></button>
-        <button type="button" class="seg-btn" data-tab="sent">📤 ทะเบียนส่ง<span class="cnt-dot" id="cntSent">0</span></button>
-        <button type="button" class="seg-btn" data-tab="reserve">🎫 จองเลข<span class="cnt-dot" id="cntRes">0</span></button>
+        <button type="button" class="seg-btn active" data-tab="scan">📥 สแกน</button>
+        <button type="button" class="seg-btn" data-tab="received">📋 รับ<span class="cnt-dot" id="cntRec">0</span></button>
+        <button type="button" class="seg-btn" data-tab="sent">📤 ส่ง<span class="cnt-dot" id="cntSent">0</span></button>
+        <button type="button" class="seg-btn" data-tab="reserve">🎫 จอง<span class="cnt-dot" id="cntRes">0</span></button>
+        <button type="button" class="seg-btn" data-tab="docs">📁 ธุรการ<span class="cnt-dot" id="cntDocs">0</span></button>
       </div>
+      <div class="year-bar" id="yearBar"></div>
     </header>
     <main class="body-scroll" id="mainBody"></main>
   </div>
@@ -227,6 +258,7 @@
   <div class="toast" id="toast"></div>
 
   <script src="./apps-config.js"></script>
+  <script src="./docs-seed.js"></script>
   <script src="./saraban-parser.js"></script>
   <script src="./pdf-export.js"></script>
   <script>
@@ -234,6 +266,8 @@
 
     const STORAGE_KEY = "bpp_saraban_v2";
     const LEGACY_KEY = "bpp_saraban_local_v1";
+    const DOCS_CACHE_KEY = "bpp_docs_cache_v1";
+    const GEMINI_KEY_STORAGE = "bpp_gemini_key_v1";
     const SCHOOL_CODE_PREFIX = "ศธ 04065.39/";
     const DOC_TYPES = [
       "หนังสือภายนอก",
@@ -252,13 +286,20 @@
       { id: "cert", label: "หนังสือรับรอง (.../พ.ศ.)", prefix: "", suffixYear: true }
     ];
 
+    function escHtml(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function getCurrentUser() {
       const uid = localStorage.getItem("bpp_connect_user_v1");
       const users = (window.SCHOOL_CONFIG && window.SCHOOL_CONFIG.users) || [];
       return users.find((u) => u.id === uid) || users[0] || { id: "thanakarin", name: "นายธานครินทร์ สุเมธาลังการ", shortName: "ครูธานครินทร์", role: "admin" };
     }
     const currentUser = getCurrentUser();
-    // ธุรการ (คุณภัทรญา), แอดมิน (ครูธานครินทร์), และ ผอ.นภาพร สามารถอนุมัติเลขได้
     const canApproveNumber = currentUser.id === "pattaraya" || currentUser.role === "admin" || currentUser.role === "director";
     const canEndorse = currentUser.role === "director" || currentUser.role === "admin";
     document.getElementById("userSub").textContent = `${currentUser.shortName || currentUser.name} • ${canApproveNumber ? "สิทธิ์อนุมัติเลข/ธุรการ" : "สิทธิ์คุณครู (จองเลขได้)"}`;
@@ -266,12 +307,18 @@
     function getNewsApiUrl() {
       return (localStorage.getItem("bpp_connect_news_api_v1") || (window.SCHOOL_CONFIG && window.SCHOOL_CONFIG.newsBackendUrl) || "").trim();
     }
+    function getDocsApiUrl() {
+      return (localStorage.getItem("bpp_docs_api_url") || (window.SCHOOL_CONFIG && window.SCHOOL_CONFIG.docsApiUrl) || "").trim();
+    }
+    function getGeminiKey() {
+      return (localStorage.getItem(GEMINI_KEY_STORAGE) || "").trim();
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg; el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2700);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
     function openSheet(html) {
@@ -301,6 +348,7 @@
       await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
       return window.Tesseract;
     }
+
     function extractLinesFromPdfText(textContent) {
       const items = (textContent.items || [])
         .filter((it) => it.str && it.str.trim())
@@ -328,22 +376,276 @@
       }).join("\n");
     }
 
-    // โหลดข้อมูลทะเบียนรับ + ทะเบียนส่ง + คำขอจองเลข (ย้ายของเก่าจาก bpp_saraban_local_v1 ให้อัตโนมัติ)
+    // ตัดเฉพาะส่วนหัวหนังสือ + ปรับขาว-ดำเร่งคอนทราสต์ เพื่อให้ OCR อ่านสระ/วรรณยุกต์ไทยคมชัดและเร็วขึ้น 2 เท่า
+    function preprocessHeaderCanvas(srcCanvas, cropRatio = 0.64) {
+      const w = srcCanvas.width;
+      const h = Math.max(120, Math.round(srcCanvas.height * cropRatio));
+      const out = document.createElement("canvas");
+      out.width = w;
+      out.height = h;
+      const ctx = out.getContext("2d", { willReadFrequently: true });
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(srcCanvas, 0, 0, w, h, 0, 0, w, h);
+
+      const img = ctx.getImageData(0, 0, w, h);
+      const d = img.data;
+      const hist = new Uint32Array(256);
+      for (let i = 0; i < d.length; i += 4) {
+        const gray = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+        hist[gray]++;
+      }
+      const total = w * h;
+      let acc = 0, lo = 0, hi = 255;
+      for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= total * 0.015) { lo = v; break; } }
+      acc = 0;
+      for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc >= total * 0.02) { hi = v; break; } }
+      const span = Math.max(24, hi - lo);
+      for (let i = 0; i < d.length; i += 4) {
+        const gray = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+        let norm = Math.round(((gray - lo) * 255) / span);
+        if (norm < 0) norm = 0;
+        else if (norm > 255) norm = 255;
+        // เร่งความคมของตัวอักษรหมึกสีเทา-ดำบนกระดาษขาว
+        if (norm > 215) norm = 255;
+        else if (norm < 135) norm = Math.max(0, norm - 25);
+        d[i] = d[i + 1] = d[i + 2] = norm;
+      }
+      ctx.putImageData(img, 0, 0);
+      return out;
+    }
+
+    function canvasToScaledJpeg(srcCanvas, maxWidth = 1400, quality = 0.85) {
+      const scale = srcCanvas.width > maxWidth ? (maxWidth / srcCanvas.width) : 1;
+      const c = document.createElement("canvas");
+      c.width = Math.round(srcCanvas.width * scale);
+      c.height = Math.round(srcCanvas.height * scale);
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(srcCanvas, 0, 0, c.width, c.height);
+      return c.toDataURL("image/jpeg", quality);
+    }
+
+    function loadImageToCanvas(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          const maxSide = 2200;
+          const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+          c.width = Math.round(img.width * ratio);
+          c.height = Math.round(img.height * ratio);
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          resolve(c);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("ไม่สามารถเปิดไฟล์รูปภาพนี้ได้")); };
+        img.src = url;
+      });
+    }
+
+    // สกิล AI อ่านหนังสือราชการไทยด้วย Gemini 2.5 Flash Vision (ถ้าผู้ใช้ใส่ API Key ไว้ในเครื่อง)
+    async function callGeminiSarabanVision(jpegDataUrl, apiKey) {
+      const base64 = jpegDataUrl.split(",")[1];
+      const prompt = [
+        "คุณคือผู้เชี่ยวชาญงานสารบรรณราชการไทย (ตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ)",
+        "จงอ่านภาพหนังสือราชการไทยหน้าแรกนี้ แล้วส่งคืนเฉพาะ JSON object ตามคีย์ต่อไปนี้เท่านั้น:",
+        '- "docType": เลือก 1 ค่าจาก ["หนังสือภายนอก","หนังสือภายใน (บันทึกข้อความ)","คำสั่ง","ประกาศ","ระเบียบ","หนังสือรับรอง","หนังสือประทับตรา","รายงานการประชุม"]',
+        '- "urgency": เลือก 1 ค่าจาก ["ปกติ","ด่วน","ด่วนมาก","ด่วนที่สุด"]',
+        '- "fromAgency": ชื่อหน่วยงานเจ้าของเรื่อง (ตัดที่อยู่/ถนน/รหัสไปรษณีย์ออก)',
+        '- "docNo": เลขที่หนังสือ (แปลงเลขไทยเป็นเลขอารบิก เช่น ศธ 04065/ว 1234)',
+        '- "docDate": ลงวันที่ (แปลงเลขไทยเป็นเลขอารบิก เช่น 29 พฤศจิกายน 2569)',
+        '- "subject": ชื่อเรื่องเต็ม (รวมบรรทัดต่อของเรื่องให้ครบ)',
+        '- "to": เรียน / ถึงใคร (เช่น ผู้อำนวยการโรงเรียนบ้านป่าไผ่)',
+        '- "docYear": ปี พ.ศ. 4 หลักเป็นเลขอารบิก เช่น "2569" (ถ้าไม่พบให้เว้นว่าง "")',
+        "ถ้าช่องใดไม่ปรากฏในเอกสารให้คืนค่าสตริงว่าง \"\" ห้ามเดาข้อมูลที่ไม่มีอยู่จริง"
+      ].join("\n");
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: "image/jpeg", data: base64 } }
+            ]
+          }],
+          generationConfig: { responseMimeType: "application/json", temperature: 0 }
+        })
+      });
+      if (!res.ok) {
+        const errTxt = await res.text().catch(() => "");
+        throw new Error(`Gemini ตอบกลับ ${res.status}${errTxt ? " (ตรวจสอบ API Key)" : ""}`);
+      }
+      const data = await res.json();
+      const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+      if (!text) throw new Error("AI ไม่ได้ส่งข้อความกลับ");
+      const cleaned = text.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      const obj = JSON.parse(cleaned);
+      const validDocType = DOC_TYPES.includes(obj.docType) ? obj.docType : "หนังสือภายนอก";
+      const validUrg = ["ปกติ", "ด่วน", "ด่วนมาก", "ด่วนที่สุด"].includes(obj.urgency) ? obj.urgency : "ปกติ";
+      const docYear = window.BPP_SARABAN.extractThaiYear(obj.docYear || obj.docDate || obj.docNo);
+      return {
+        docType: validDocType,
+        urgency: validUrg,
+        fromAgency: String(obj.fromAgency || "").trim(),
+        docNo: String(obj.docNo || "").trim(),
+        docDate: String(obj.docDate || "").trim(),
+        subject: String(obj.subject || "").trim(),
+        to: String(obj.to || "").trim(),
+        docYear,
+        found: {
+          docType: !!validDocType,
+          urgency: validUrg !== "ปกติ",
+          fromAgency: !!obj.fromAgency,
+          docNo: !!obj.docNo,
+          docDate: !!obj.docDate,
+          subject: !!obj.subject,
+          to: !!obj.to
+        }
+      };
+    }
+
+    function thaiYearNow() { return String(new Date().getFullYear() + 543); }
+    function thaiDateToday() {
+      const d = new Date();
+      const m = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+      return `${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear() + 543}`;
+    }
+    function fixThaiYear(str) {
+      return String(str || "").replace(/\b(3\d{3})\b/g, (_, y) => String(Number(y) - 543));
+    }
+
+    // โหลดข้อมูลทะเบียนรับ + ทะเบียนส่ง + จองเลข + รายชื่อปี พ.ศ.
     let db = (() => {
+      const defaultYears = [thaiYearNow(), String(Number(thaiYearNow()) - 1), String(Number(thaiYearNow()) - 2)];
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.received)) {
-            return { updatedAt: parsed.updatedAt || 0, received: parsed.received || [], sent: parsed.sent || [], reservations: parsed.reservations || [] };
+            return {
+              updatedAt: parsed.updatedAt || 0,
+              years: Array.isArray(parsed.years) && parsed.years.length ? parsed.years : defaultYears,
+              docYearOverrides: parsed.docYearOverrides || {},
+              received: parsed.received || [],
+              sent: parsed.sent || [],
+              reservations: parsed.reservations || []
+            };
           }
         }
         const old = JSON.parse(localStorage.getItem(LEGACY_KEY) || "[]");
-        return { updatedAt: 0, received: Array.isArray(old) ? old : [], sent: [], reservations: [] };
+        return { updatedAt: 0, years: defaultYears, docYearOverrides: {}, received: Array.isArray(old) ? old : [], sent: [], reservations: [] };
       } catch (_) {
-        return { updatedAt: 0, received: [], sent: [], reservations: [] };
+        return { updatedAt: 0, years: defaultYears, docYearOverrides: {}, received: [], sent: [], reservations: [] };
       }
     })();
+
+    // ข้อมูลเอกสารธุรการ (โหลดทันทีจากแคช/Seed และซิงก์เบื้องหลังจาก Google Sheets)
+    const adminDocs = {
+      list: [],
+      categories: ["บริหารทั่วไป", "บริหารงานบุคคล", "บริหารงานงบประมาณ", "บริหารงานวิชาการ", "คำสั่งโรงเรียน", "เกรียติบัตร"],
+      syncText: ""
+    };
+
+    function hydrateAdminDocsFromCache() {
+      let cached = null;
+      try {
+        const raw = localStorage.getItem(DOCS_CACHE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && Array.isArray(p.docs) && p.docs.length) cached = p;
+        }
+      } catch (_) {}
+      if (!cached && window.BPP_DOCS_SEED && Array.isArray(window.BPP_DOCS_SEED.docs)) {
+        cached = window.BPP_DOCS_SEED;
+      }
+      if (cached) {
+        adminDocs.list = cached.docs || [];
+        if (Array.isArray(cached.categories) && cached.categories.length) adminDocs.categories = cached.categories;
+      }
+    }
+
+    function writeAdminDocsCache() {
+      try {
+        localStorage.setItem(DOCS_CACHE_KEY, JSON.stringify({
+          updatedAt: Date.now(),
+          categories: adminDocs.categories,
+          docs: adminDocs.list
+        }));
+      } catch (_) {}
+    }
+
+    async function syncAdminDocsFromServer(force = false) {
+      const apiUrl = getDocsApiUrl();
+      if (!apiUrl) return;
+      adminDocs.syncText = "กำลังซิงก์...";
+      if (ui.tab === "docs") render();
+      try {
+        const res = await fetch(`${apiUrl}?action=listDocs`, { cache: "no-store" });
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.docs)) {
+          adminDocs.list = json.docs;
+          if (Array.isArray(json.categories) && json.categories.length) adminDocs.categories = json.categories;
+          writeAdminDocsCache();
+          adminDocs.syncText = "ล่าสุด ✓";
+          if (force) showToast(`ซิงก์เอกสารธุรการ ${adminDocs.list.length} ฉบับแล้ว`);
+          render();
+        }
+      } catch (_) {
+        adminDocs.syncText = "ออฟไลน์ (แคช)";
+        if (ui.tab === "docs") render();
+      }
+    }
+
+    function docKeyOf(d) {
+      return `${d.rowIndex || ""}|${d.docNo || ""}|${d.title || ""}`;
+    }
+
+    function getRecordYear(item, kind) {
+      if (kind === "doc") {
+        const override = db.docYearOverrides && db.docYearOverrides[docKeyOf(item)];
+        if (override) return String(override);
+        return window.BPP_SARABAN.extractThaiYear(item.date) || thaiYearNow();
+      }
+      if (item.year && /^25\d{2}$/.test(String(item.year))) return String(item.year);
+      if (kind === "received") {
+        return window.BPP_SARABAN.extractThaiYear(item.receiveNo)
+          || window.BPP_SARABAN.extractThaiYear(item.receivedDate)
+          || window.BPP_SARABAN.extractThaiYear(item.docDate)
+          || thaiYearNow();
+      }
+      if (kind === "sent") {
+        return window.BPP_SARABAN.extractThaiYear(item.sentNo)
+          || window.BPP_SARABAN.extractThaiYear(item.docDate)
+          || thaiYearNow();
+      }
+      return window.BPP_SARABAN.extractThaiYear(item.docDate)
+        || window.BPP_SARABAN.extractThaiYear(item.requestedAt)
+        || thaiYearNow();
+    }
+
+    function getAvailableYears() {
+      const set = new Set([thaiYearNow(), ...(db.years || [])]);
+      db.received.forEach((r) => set.add(getRecordYear(r, "received")));
+      db.sent.forEach((s) => set.add(getRecordYear(s, "sent")));
+      db.reservations.forEach((r) => set.add(getRecordYear(r, "reserve")));
+      adminDocs.list.forEach((d) => set.add(getRecordYear(d, "doc")));
+      return Array.from(set).filter((y) => /^25\d{2}$/.test(String(y))).sort((a, b) => Number(b) - Number(a));
+    }
+
+    function ensureYearExists(y) {
+      if (!/^25\d{2}$/.test(String(y || ""))) return;
+      if (!Array.isArray(db.years)) db.years = [];
+      if (!db.years.includes(String(y))) db.years.push(String(y));
+    }
 
     function saveDb() {
       db.updatedAt = Date.now();
@@ -357,6 +659,7 @@
         }).catch(() => {});
       }
       updateTabCounts();
+      renderYearBar();
     }
 
     function sendPushNotify(targetUserIds, title, body) {
@@ -378,6 +681,8 @@
           if (json && json.ok && json.value && (json.value.updatedAt || 0) > (db.updatedAt || 0)) {
             db = {
               updatedAt: json.value.updatedAt || Date.now(),
+              years: Array.isArray(json.value.years) && json.value.years.length ? json.value.years : db.years,
+              docYearOverrides: json.value.docYearOverrides || {},
               received: Array.isArray(json.value.received) ? json.value.received : [],
               sent: Array.isArray(json.value.sent) ? json.value.sent : [],
               reservations: Array.isArray(json.value.reservations) ? json.value.reservations : []
@@ -391,6 +696,7 @@
 
     const ui = {
       tab: "scan",
+      activeYear: thaiYearNow(),
       parsed: null,
       rawText: "",
       previewDataUrl: "",
@@ -399,35 +705,137 @@
       recQuery: "",
       recType: "ทั้งหมด",
       sentQuery: "",
-      resFilter: "all"
+      resFilter: "all",
+      docGroup: "all",
+      docCategory: "all",
+      docQuery: "",
+      docPageSize: 40
     };
 
-    function thaiYearNow() { return String(new Date().getFullYear() + 543); }
-    function thaiDateToday() {
-      const d = new Date();
-      const m = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
-      return `${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear() + 543}`;
+    function targetYearForNew() {
+      return ui.activeYear === "all" ? thaiYearNow() : ui.activeYear;
     }
-    function nextReceiveNo() {
-      const y = thaiYearNow();
-      const n = db.received.filter((r) => String(r.receiveNo || "").endsWith("/" + y)).length + 1;
+
+    function matchesActiveYear(item, kind) {
+      if (ui.activeYear === "all") return true;
+      return getRecordYear(item, kind) === ui.activeYear;
+    }
+
+    function nextReceiveNo(year = targetYearForNew()) {
+      const y = String(year || thaiYearNow());
+      const n = db.received.filter((r) => getRecordYear(r, "received") === y).length + 1;
       return `${String(n).padStart(3, "0")}/${y}`;
     }
-    function nextSentNo(reserveTypeId = "sent_ext") {
-      const y = thaiYearNow();
+
+    function nextSentNo(reserveTypeId = "sent_ext", year = targetYearForNew()) {
+      const y = String(year || thaiYearNow());
       const rt = RESERVE_TYPES.find((x) => x.id === reserveTypeId) || RESERVE_TYPES[0];
-      const existing = db.sent.filter((s) => (s.reserveTypeId || "sent_ext") === rt.id && String(s.year || y) === y).length;
+      const existing = db.sent.filter((s) => (s.reserveTypeId || "sent_ext") === rt.id && getRecordYear(s, "sent") === y).length;
       const num = String(existing + 1).padStart(3, "0");
       return rt.suffixYear ? `${num}/${y}` : `${rt.prefix}${num}`;
     }
 
+    function renderYearBar() {
+      const years = getAvailableYears();
+      const bar = document.getElementById("yearBar");
+      if (!bar) return;
+      bar.innerHTML = `
+        <span class="yr-label">📅 ปี พ.ศ.:</span>
+        <button type="button" class="yr-pill ${ui.activeYear === "all" ? "active" : ""}" data-yr="all">ทุกปี</button>
+        ${years.map((y) => `<button type="button" class="yr-pill ${ui.activeYear === y ? "active" : ""}" data-yr="${y}">${y}</button>`).join("")}
+        <button type="button" class="yr-pill add-yr" id="addYearBtn">+ เพิ่มปี</button>
+      `;
+      bar.querySelectorAll("[data-yr]").forEach((b) => {
+        b.onclick = () => {
+          ui.activeYear = b.dataset.yr;
+          ui.docPageSize = 40;
+          render();
+        };
+      });
+      const addBtn = document.getElementById("addYearBtn");
+      if (addBtn) addBtn.onclick = openAddYearSheet;
+    }
+
+    function openAddYearSheet() {
+      const years = getAvailableYears();
+      const maxY = years.length ? Number(years[0]) : Number(thaiYearNow());
+      const suggested = String(maxY + 1);
+      openSheet(`
+        <h3 style="margin:0 0 6px">📅 เพิ่มปี พ.ศ. ใหม่ในงานสารบรรณ</h3>
+        <div class="meta" style="margin-bottom:10px">เพิ่มปี พ.ศ. เพื่อแยกแฟ้มทะเบียนรับ ทะเบียนส่ง จองเลข และเอกสารธุรการเป็นรายปี</div>
+        <label class="lbl"><span>ระบุปี พ.ศ. (4 หลัก เช่น ${suggested} หรือ 2566)</span></label>
+        <input type="number" inputmode="numeric" class="field" id="newYearIn" value="${suggested}" placeholder="เช่น 2570" />
+        <button type="button" class="btn-primary" id="saveYearBtn">+ เพิ่มปี พ.ศ. นี้</button>
+        <button type="button" class="btn-soft" id="cancelYearBtn" style="width:100%;margin-top:8px">ยกเลิก</button>
+      `);
+      document.getElementById("cancelYearBtn").onclick = closeSheet;
+      document.getElementById("saveYearBtn").onclick = () => {
+        const y = String(document.getElementById("newYearIn").value || "").trim();
+        if (!/^25\d{2}$/.test(y)) {
+          showToast("กรุณาระบุปี พ.ศ. 4 หลัก (เช่น 2570 หรือ 2566)");
+          return;
+        }
+        ensureYearExists(y);
+        ui.activeYear = y;
+        saveDb();
+        closeSheet();
+        showToast(`เพิ่มและเลือกปี พ.ศ. ${y} แล้ว!`);
+        render();
+      };
+    }
+
+    function openGeminiSettingsSheet() {
+      const hasKey = !!getGeminiKey();
+      openSheet(`
+        <h3 style="margin:0 0 6px">🤖 ตั้งค่า AI อ่านหนังสือราชการไทย (Gemini)</h3>
+        <div class="meta" style="margin-bottom:10px;line-height:1.5">
+          ระบบมี <strong>สกิลอ่าน PDF ฟอนต์ราชการไทย + OCR ตัดหัวหนังสือ</strong> ให้อยู่แล้วฟรี<br>
+          แต่ถ้าต้องการให้อ่านไฟล์สแกนเบลอๆ หรือรูปถ่ายมือถือแม่นยำ ~99% สามารถวาง <strong>Gemini API Key ฟรี</strong> ได้ที่นี่ (เก็บไว้เฉพาะในเครื่องนี้ ไม่แชร์ให้ใคร)
+        </div>
+        <label class="lbl"><span>Gemini API Key (${hasKey ? "บันทึกไว้แล้ว ✓" : "ยังไม่ได้ตั้งค่า"})</span></label>
+        <input type="password" class="field" id="gemKeyIn" placeholder="AIzaSy..." value="${escHtml(getGeminiKey())}" />
+        <div class="meta" style="margin-bottom:10px">ขอคีย์ฟรีได้ที่ <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent)">aistudio.google.com/apikey ↗</a></div>
+        <button type="button" class="btn-primary" id="saveGemBtn">💾 บันทึกคีย์ AI</button>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          ${hasKey ? `<button type="button" class="btn-soft danger" id="clearGemBtn" style="flex:1">ล้างคีย์</button>` : ""}
+          <button type="button" class="btn-soft" id="closeGemBtn" style="flex:1">ปิด</button>
+        </div>
+      `);
+      document.getElementById("closeGemBtn").onclick = closeSheet;
+      const clr = document.getElementById("clearGemBtn");
+      if (clr) clr.onclick = () => {
+        localStorage.removeItem(GEMINI_KEY_STORAGE);
+        closeSheet();
+        showToast("ล้างคีย์ AI แล้ว (กลับไปใช้ตัวอ่านในเครื่อง)");
+        render();
+      };
+      document.getElementById("saveGemBtn").onclick = () => {
+        const k = document.getElementById("gemKeyIn").value.trim();
+        if (!k) {
+          localStorage.removeItem(GEMINI_KEY_STORAGE);
+          showToast("ล้างคีย์ AI แล้ว");
+        } else {
+          localStorage.setItem(GEMINI_KEY_STORAGE, k);
+          showToast("บันทึกคีย์ AI แล้ว! ลองอัปโหลด PDF ได้เลย");
+        }
+        closeSheet();
+        render();
+      };
+    }
+
     function updateTabCounts() {
-      document.getElementById("cntRec").textContent = db.received.length;
-      document.getElementById("cntSent").textContent = db.sent.length;
-      const pendingRes = db.reservations.filter((r) => r.status === "pending").length;
+      const recCnt = db.received.filter((r) => matchesActiveYear(r, "received")).length;
+      const sentCnt = db.sent.filter((s) => matchesActiveYear(s, "sent")).length;
+      const yearRes = db.reservations.filter((r) => matchesActiveYear(r, "reserve"));
+      const pendingRes = yearRes.filter((r) => r.status === "pending").length;
+      const docsCnt = adminDocs.list.filter((d) => matchesActiveYear(d, "doc")).length;
+
+      document.getElementById("cntRec").textContent = recCnt;
+      document.getElementById("cntSent").textContent = sentCnt;
       const resEl = document.getElementById("cntRes");
-      resEl.textContent = pendingRes > 0 ? pendingRes : db.reservations.length;
+      resEl.textContent = pendingRes > 0 ? pendingRes : yearRes.length;
       resEl.classList.toggle("alert", pendingRes > 0 && canApproveNumber);
+      document.getElementById("cntDocs").textContent = docsCnt;
     }
 
     function setProgress(show, label, pct) {
@@ -443,40 +851,74 @@
       ui.fileName = file.name; ui.previewDataUrl = ""; ui.rawText = ""; ui.readMethod = "";
       const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
       try {
-        let extractedText = "", imageForOcr = null;
+        let fullCanvas = null;
+        let pdfExtractedText = "";
+
         if (isPdf) {
-          setProgress(true, "กำลังเปิดและอ่านข้อความจากไฟล์ PDF...", 20);
+          setProgress(true, "กำลังเปิดไฟล์ PDF ความละเอียดสูง...", 15);
           const pdfjs = await ensurePdfJs();
           const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
           const page = await pdf.getPage(1);
-          const vp = page.getViewport({ scale: 1.8 });
-          const canvas = document.createElement("canvas");
-          canvas.width = vp.width; canvas.height = vp.height;
-          await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
-          ui.previewDataUrl = canvas.toDataURL("image/jpeg", 0.78);
-          extractedText = extractLinesFromPdfText(await page.getTextContent());
-          setProgress(true, "วิเคราะห์หัวหนังสือราชการ...", 65);
-          if (extractedText.replace(/\s+/g, "").length >= 30) ui.readMethod = "อ่านข้อความจาก PDF โดยตรง (แม่นยำสูง)";
-          else imageForOcr = canvas;
+          const vp = page.getViewport({ scale: 2.6 });
+          fullCanvas = document.createElement("canvas");
+          fullCanvas.width = vp.width;
+          fullCanvas.height = vp.height;
+          await page.render({ canvasContext: fullCanvas.getContext("2d"), viewport: vp }).promise;
+          ui.previewDataUrl = canvasToScaledJpeg(fullCanvas, 760, 0.78);
+          pdfExtractedText = extractLinesFromPdfText(await page.getTextContent());
         } else {
-          ui.previewDataUrl = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
-          imageForOcr = ui.previewDataUrl;
+          setProgress(true, "กำลังเตรียมภาพเอกสาร...", 18);
+          fullCanvas = await loadImageToCanvas(file);
+          ui.previewDataUrl = canvasToScaledJpeg(fullCanvas, 760, 0.78);
         }
-        if (imageForOcr) {
-          setProgress(true, "เอกสารเป็นภาพสแกน — กำลังอ่านภาษาไทยด้วย OCR...", 35);
+
+        // ทางเลือกที่ 1: ถ้าผู้ใช้ใส่ Gemini API Key ไว้ ให้ AI วิเคราะห์ภาพหนังสือราชการโดยตรง (แม่นยำสูงสุด)
+        const geminiKey = getGeminiKey();
+        if (geminiKey && fullCanvas) {
+          try {
+            setProgress(true, "🤖 AI กำลังอ่านหัวหนังสือราชการไทย (Gemini Vision)...", 52);
+            const aiJpeg = canvasToScaledJpeg(fullCanvas, 1500, 0.86);
+            const aiParsed = await callGeminiSarabanVision(aiJpeg, geminiKey);
+            ui.parsed = aiParsed;
+            ui.rawText = pdfExtractedText || "(วิเคราะห์จากภาพโดยตรงด้วย Gemini 2.5 Flash)";
+            ui.readMethod = "🤖 AI อ่านหนังสือราชการไทย (Gemini 2.5 Flash)";
+            if (aiParsed.docYear) ensureYearExists(aiParsed.docYear);
+            setProgress(false);
+            showToast("AI อ่านหัวหนังสือราชการเสร็จแล้ว!");
+            render();
+            return;
+          } catch (aiErr) {
+            showToast("AI ขัดข้องชั่วคราว — สลับใช้ตัวอ่านในเครื่องอัตโนมัติ");
+          }
+        }
+
+        // ทางเลือกที่ 2: สกิลอ่าน PDF ฟอนต์ราชการไทยในเครื่อง (ตรวจจับฟอนต์เพี้ยน/PUA อัตโนมัติ)
+        let finalText = "";
+        if (isPdf && window.BPP_SARABAN.isTextReadableThai(pdfExtractedText)) {
+          setProgress(true, "วิเคราะห์หัวหนังสือจากข้อความ PDF + แก้ฟอนต์ไทย...", 75);
+          finalText = window.BPP_SARABAN.normalizeThaiPdfText(pdfExtractedText);
+          ui.readMethod = "สกิลอ่าน PDF ฟอนต์ราชการไทย (แปลงรหัส PUA อัตโนมัติ)";
+        } else {
+          // ไฟล์สแกนหรือ PDF ฟอนต์เก่าที่ไม่ใช่ Unicode -> ตัดเฉพาะหัวหนังสือ + เร่งคอนทราสต์ + OCR ภาษาไทย
+          setProgress(true, "ตัดเฉพาะหัวหนังสือ + ปรับภาพคมชัดเพื่อ OCR ภาษาไทย...", 30);
+          const enhancedHeader = preprocessHeaderCanvas(fullCanvas, isPdf ? 0.65 : 0.85);
           const Tesseract = await ensureTesseract();
-          const result = await Tesseract.recognize(imageForOcr, "tha+eng", {
+          const result = await Tesseract.recognize(enhancedHeader, "tha+eng", {
             logger: (m) => {
               if (m.status === "recognizing text" && typeof m.progress === "number") {
-                setProgress(true, `กำลังอ่านภาษาไทย (OCR)... ${Math.round(m.progress * 100)}%`, 35 + Math.round(m.progress * 60));
+                setProgress(true, `กำลังอ่านภาษาไทยความละเอียดสูง (OCR)... ${Math.round(m.progress * 100)}%`, 35 + Math.round(m.progress * 60));
               }
             }
           });
-          extractedText = (result && result.data && result.data.text) || "";
-          ui.readMethod = "อ่านจากภาพสแกนด้วย OCR ภาษาไทย";
+          finalText = window.BPP_SARABAN.normalizeThaiPdfText((result && result.data && result.data.text) || "");
+          ui.readMethod = isPdf
+            ? "PDF ภาพสแกน/ฟอนต์เก่า → ตัดหัวหนังสือคมชัด + OCR ภาษาไทย"
+            : "ภาพถ่ายเอกสาร → ปรับคมชัด + OCR ภาษาไทย";
         }
-        ui.rawText = extractedText;
-        ui.parsed = window.BPP_SARABAN.parseThaiOfficialDoc(extractedText);
+
+        ui.rawText = finalText;
+        ui.parsed = window.BPP_SARABAN.parseThaiOfficialDoc(finalText);
+        if (ui.parsed && ui.parsed.docYear) ensureYearExists(ui.parsed.docYear);
         setProgress(false);
         showToast("อ่านข้อมูลจากหนังสือต้นเรื่องเสร็จแล้ว!");
         render();
@@ -499,7 +941,7 @@
       ].join("\n");
       ui.fileName = "ตัวอย่าง_หนังสือราชการ_สพป.นม.4.pdf";
       ui.previewDataUrl = ""; ui.rawText = sample;
-      ui.readMethod = "ตัวอย่างทดสอบการอ่านหัวหนังสือ";
+      ui.readMethod = "ตัวอย่างทดสอบสกิลอ่านหัวหนังสือราชการไทย";
       ui.parsed = window.BPP_SARABAN.parseThaiOfficialDoc(sample);
       showToast("ดึงข้อมูลตัวอย่างเรียบร้อย!");
       render();
@@ -508,18 +950,22 @@
     function renderScanTab() {
       const p = ui.parsed || { docType: "หนังสือภายนอก", fromAgency: "", docNo: "", docDate: "", subject: "", to: "", urgency: "", found: {} };
       const tag = (k) => (p.found && p.found[k]) ? `<span class="auto-tag">✓ อ่านอัตโนมัติ</span>` : "";
-      const esc = (v) => String(v || "").replace(/"/g, "&quot;");
+      const hasAi = !!getGeminiKey();
+      const targetYear = (p.docYear && /^25\d{2}$/.test(p.docYear)) ? p.docYear : targetYearForNew();
       return `
         <div class="card">
-          <h2>📄 อัปโหลดหนังสือต้นเรื่อง (PDF หรือ รูปถ่าย)</h2>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+            <h2 style="margin:0">📄 อัปโหลดหนังสือต้นเรื่อง (PDF / รูปถ่าย)</h2>
+            <button type="button" class="btn-soft ${hasAi ? "ai-on" : ""}" id="aiSettingBtn">${hasAi ? "🤖 AI พร้อมใช้ ✓" : "🤖 ตั้งค่า AI อ่าน PDF"}</button>
+          </div>
           <label class="dropzone">
             <div style="font-size:26px">📤</div>
             <strong>แตะเพื่อเลือกไฟล์ PDF หรือรูปหนังสือราชการ</strong>
-            <span>ระบบอ่านประเภทเอกสาร, หน่วยงาน, เลขที่, ชื่อเรื่อง และเรียนใครให้อัตโนมัติ</span>
+            <span>รองรับสกิลแก้ฟอนต์ไทย PUA + OCR ตัดหัวหนังสือความละเอียดสูง${hasAi ? " + Gemini AI" : ""}</span>
             <input type="file" id="docFileIn" accept=".pdf,image/*" class="hidden" />
           </label>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px">
-            <span class="meta">${ui.fileName ? `ไฟล์: ${ui.fileName}` : "ยังไม่บันทึกลง Google Drive"}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;flex-wrap:wrap">
+            <span class="meta">${ui.fileName ? `ไฟล์: ${escHtml(ui.fileName)}` : "ยังไม่บันทึกลง Google Drive (บันทึกในทะเบียนสารบรรณ)"}</span>
             <button type="button" class="btn-soft" id="sampleBtn">✨ ทดลองตัวอย่าง</button>
           </div>
           <div class="progress-box hidden" id="scanProgress">
@@ -529,13 +975,13 @@
         </div>
         <div class="card">
           <h2>🔎 ผลการอ่านหัวหนังสือ (ตรวจแก้ก่อนลงทะเบียนรับ)</h2>
-          ${ui.readMethod ? `<div class="meta" style="margin-bottom:8px">วิธีอ่าน: ${ui.readMethod}</div>` : ""}
+          ${ui.readMethod ? `<div class="meta" style="margin-bottom:8px">วิธีอ่าน: <strong>${escHtml(ui.readMethod)}</strong></div>` : ""}
           ${ui.previewDataUrl ? `<img class="preview-thumb" src="${ui.previewDataUrl}" alt="" />` : ""}
           <div class="row-2">
             <div>
               <label class="lbl"><span>ประเภทเอกสาร</span>${tag("docType")}</label>
               <select class="select-field" id="fDocType">
-                ${DOC_TYPES.map((t) => `<option value="${t}" ${p.docType === t ? "selected" : ""}>${t}</option>`).join("")}
+                ${DOC_TYPES.map((t) => `<option value="${escHtml(t)}" ${p.docType === t ? "selected" : ""}>${escHtml(t)}</option>`).join("")}
               </select>
             </div>
             <div>
@@ -546,40 +992,47 @@
             </div>
           </div>
           <label class="lbl"><span>จากหน่วยงาน</span>${tag("fromAgency")}</label>
-          <input class="field" id="fAgency" placeholder="ชื่อหน่วยงานต้นเรื่อง" value="${esc(p.fromAgency)}" />
+          <input class="field" id="fAgency" placeholder="ชื่อหน่วยงานต้นเรื่อง" value="${escHtml(p.fromAgency)}" />
           <div class="row-2">
-            <div><label class="lbl"><span>เลขที่หนังสือ</span>${tag("docNo")}</label><input class="field" id="fDocNo" placeholder="เช่น ศธ 04065/ว 1234" value="${esc(p.docNo)}" /></div>
-            <div><label class="lbl"><span>ลงวันที่</span>${tag("docDate")}</label><input class="field" id="fDocDate" placeholder="เช่น 29 พ.ย. 2569" value="${esc(p.docDate)}" /></div>
+            <div><label class="lbl"><span>เลขที่หนังสือ</span>${tag("docNo")}</label><input class="field" id="fDocNo" placeholder="เช่น ศธ 04065/ว 1234" value="${escHtml(p.docNo)}" /></div>
+            <div><label class="lbl"><span>ลงวันที่</span>${tag("docDate")}</label><input class="field" id="fDocDate" placeholder="เช่น 29 พ.ย. 2569" value="${escHtml(p.docDate)}" /></div>
           </div>
           <label class="lbl"><span>ชื่อเรื่อง</span>${tag("subject")}</label>
-          <textarea class="textarea-field" id="fSubject" rows="2" placeholder="ชื่อเรื่องหนังสือราชการ">${p.subject || ""}</textarea>
+          <textarea class="textarea-field" id="fSubject" rows="2" placeholder="ชื่อเรื่องหนังสือราชการ">${escHtml(p.subject || "")}</textarea>
           <label class="lbl"><span>เรียน / ถึงใคร</span>${tag("to")}</label>
-          <input class="field" id="fTo" placeholder="เช่น ผู้อำนวยการโรงเรียนบ้านป่าไผ่" value="${esc(p.to)}" />
-          <button type="button" class="btn-primary" id="saveReceivedBtn">📥 ลงทะเบียนหนังสือรับ (เลขรับ ${nextReceiveNo()})</button>
+          <input class="field" id="fTo" placeholder="เช่น ผู้อำนวยการโรงเรียนบ้านป่าไผ่" value="${escHtml(p.to)}" />
+          <button type="button" class="btn-primary" id="saveReceivedBtn">📥 ลงทะเบียนรับ ปี ${targetYear} (เลขรับ ${nextReceiveNo(targetYear)})</button>
+          ${ui.rawText ? `
+            <details class="raw-box">
+              <summary style="cursor:pointer;font-weight:600">🔍 ดูข้อความดิบที่อ่านได้จากไฟล์</summary>
+              <pre>${escHtml(ui.rawText)}</pre>
+            </details>` : ""}
         </div>`;
     }
 
     function renderReceivedTableTab() {
       const q = ui.recQuery.trim().toLowerCase();
       const filtered = db.received.filter((r) => {
+        if (!matchesActiveYear(r, "received")) return false;
         if (ui.recType !== "ทั้งหมด" && r.docType !== ui.recType) return false;
         if (!q) return true;
         return `${r.receiveNo} ${r.docNo} ${r.fromAgency} ${r.subject} ${r.to} ${r.endorseNote || ""}`.toLowerCase().includes(q);
       });
+      const yrTitle = ui.activeYear === "all" ? "ทุกปี" : `ปี พ.ศ. ${ui.activeYear}`;
       return `
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-            <h2 style="margin:0">📋 ทะเบียนหนังสือรับ (${filtered.length} ฉบับ)</h2>
+            <h2 style="margin:0">📋 ทะเบียนหนังสือรับ ${yrTitle} (${filtered.length} ฉบับ)</h2>
             <div style="display:flex;gap:6px">
               <button type="button" class="btn-soft" id="exportRecCsvBtn">📊 Excel</button>
               <button type="button" class="btn-soft" id="goScanBtn">+ รับหนังสือใหม่</button>
             </div>
           </div>
           <div class="row-2" style="margin-bottom:6px">
-            <input type="search" class="field" id="recSearchIn" placeholder="🔍 ค้นหาเลขรับ, เรื่อง, หน่วยงาน..." value="${ui.recQuery.replace(/"/g, "&quot;")}" style="margin:0" />
+            <input type="search" class="field" id="recSearchIn" placeholder="🔍 ค้นหาเลขรับ, เรื่อง, หน่วยงาน..." value="${escHtml(ui.recQuery)}" style="margin:0" />
             <select class="select-field" id="recTypeSel" style="margin:0">
               <option value="ทั้งหมด">ทุกประเภทเอกสาร</option>
-              ${DOC_TYPES.map((t) => `<option value="${t}" ${ui.recType === t ? "selected" : ""}>${t}</option>`).join("")}
+              ${DOC_TYPES.map((t) => `<option value="${escHtml(t)}" ${ui.recType === t ? "selected" : ""}>${escHtml(t)}</option>`).join("")}
             </select>
           </div>
           <div class="tbl-wrap">
@@ -598,25 +1051,25 @@
               <tbody>
                 ${filtered.length ? filtered.map((r) => `
                   <tr>
-                    <td><strong>${r.receiveNo}</strong><br><span class="badge">${r.docType}</span></td>
-                    <td style="white-space:nowrap">${r.receivedDate || "-"}</td>
-                    <td><strong>${r.docNo || "-"}</strong><br><span class="meta">${r.docDate || "-"}</span></td>
-                    <td>${r.fromAgency || "-"}</td>
+                    <td><strong>${escHtml(r.receiveNo)}</strong><br><span class="badge">${escHtml(r.docType)}</span></td>
+                    <td style="white-space:nowrap">${escHtml(r.receivedDate || "-")}</td>
+                    <td><strong>${escHtml(r.docNo || "-")}</strong><br><span class="meta">${escHtml(r.docDate || "-")}</span></td>
+                    <td>${escHtml(r.fromAgency || "-")}</td>
                     <td>
-                      ${r.urgency && r.urgency !== "ปกติ" ? `<span class="badge red">${r.urgency}</span>` : ""}
-                      <strong>${r.subject || "-"}</strong>
-                      <div class="meta">เรียน: ${r.to || "-"}</div>
+                      ${r.urgency && r.urgency !== "ปกติ" ? `<span class="badge red">${escHtml(r.urgency)}</span>` : ""}
+                      <strong>${escHtml(r.subject || "-")}</strong>
+                      <div class="meta">เรียน: ${escHtml(r.to || "-")}</div>
                     </td>
                     <td>
-                      ${r.endorseNote ? `<div>${r.endorseNote}</div><div class="meta">มอบหมาย: ${r.assignedTo || "-"}</div>` : `<span class="badge amber">รอ ผอ.เกษียณ</span>`}
+                      ${r.endorseNote ? `<div>${escHtml(r.endorseNote)}</div><div class="meta">มอบหมาย: ${escHtml(r.assignedTo || "-")}</div>` : `<span class="badge amber">รอ ผอ.เกษียณ</span>`}
                       ${r.status === "ack" ? `<div><span class="badge green">รับทราบแล้ว ✓</span></div>` : ""}
                     </td>
                     <td style="white-space:nowrap">
-                      ${canEndorse ? `<button type="button" class="btn-soft" data-endorse="${r.id}">✍️</button>` : ""}
-                      ${r.status === "endorsed" ? `<button type="button" class="btn-soft ok" data-ack="${r.id}">✓</button>` : ""}
-                      <button type="button" class="btn-soft danger" data-del-rec="${r.id}">ลบ</button>
+                      ${canEndorse ? `<button type="button" class="btn-soft" data-endorse="${escHtml(r.id)}">✍️</button>` : ""}
+                      ${r.status === "endorsed" ? `<button type="button" class="btn-soft ok" data-ack="${escHtml(r.id)}">✓</button>` : ""}
+                      <button type="button" class="btn-soft danger" data-del-rec="${escHtml(r.id)}">ลบ</button>
                     </td>
-                  </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--secondary)">ยังไม่มีรายการในทะเบียนรับ</td></tr>`}
+                  </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--secondary)">ยังไม่มีรายการในทะเบียนรับ (${yrTitle})</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -626,19 +1079,21 @@
     function renderSentTableTab() {
       const q = ui.sentQuery.trim().toLowerCase();
       const filtered = db.sent.filter((s) => {
+        if (!matchesActiveYear(s, "sent")) return false;
         if (!q) return true;
         return `${s.sentNo} ${s.subject} ${s.to} ${s.requestedBy} ${s.docType}`.toLowerCase().includes(q);
       });
+      const yrTitle = ui.activeYear === "all" ? "ทุกปี" : `ปี พ.ศ. ${ui.activeYear}`;
       return `
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-            <h2 style="margin:0">📤 ทะเบียนหนังสือส่ง (${filtered.length} ฉบับ)</h2>
+            <h2 style="margin:0">📤 ทะเบียนหนังสือส่ง ${yrTitle} (${filtered.length} ฉบับ)</h2>
             <div style="display:flex;gap:6px">
               <button type="button" class="btn-soft" id="exportSentCsvBtn">📊 Excel</button>
               <button type="button" class="btn-soft ok" id="addSentDirectBtn">+ ออกเลขส่งใหม่</button>
             </div>
           </div>
-          <input type="search" class="field" id="sentSearchIn" placeholder="🔍 ค้นหาเลขส่ง, เรื่อง, หน่วยงานปลายทาง, ชื่อครู..." value="${ui.sentQuery.replace(/"/g, "&quot;")}" />
+          <input type="search" class="field" id="sentSearchIn" placeholder="🔍 ค้นหาเลขส่ง, เรื่อง, หน่วยงานปลายทาง, ชื่อครู..." value="${escHtml(ui.sentQuery)}" />
           <div class="tbl-wrap">
             <table class="sar-tbl">
               <thead>
@@ -655,14 +1110,14 @@
               <tbody>
                 ${filtered.length ? filtered.map((s) => `
                   <tr>
-                    <td><strong style="color:var(--accent)">${s.sentNo}</strong></td>
-                    <td style="white-space:nowrap">${s.docDate || "-"}</td>
-                    <td><span class="badge">${s.docType || "หนังสือส่ง"}</span></td>
-                    <td>โรงเรียนบ้านป่าไผ่<br><span class="meta">ถึง: ${s.to || "-"}</span></td>
-                    <td><strong>${s.subject || "-"}</strong></td>
-                    <td>${s.requestedBy || "-"}<br><span class="meta">อนุมัติ: ${s.approvedBy || "-"}</span></td>
-                    <td><button type="button" class="btn-soft danger" data-del-sent="${s.id}">ลบ</button></td>
-                  </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--secondary)">ยังไม่มีรายการในทะเบียนส่ง — กด "+ ออกเลขส่งใหม่" หรืออนุมัติจากแท็บ "จองเลข"</td></tr>`}
+                    <td><strong style="color:var(--accent)">${escHtml(s.sentNo)}</strong></td>
+                    <td style="white-space:nowrap">${escHtml(s.docDate || "-")}</td>
+                    <td><span class="badge">${escHtml(s.docType || "หนังสือส่ง")}</span></td>
+                    <td>โรงเรียนบ้านป่าไผ่<br><span class="meta">ถึง: ${escHtml(s.to || "-")}</span></td>
+                    <td><strong>${escHtml(s.subject || "-")}</strong></td>
+                    <td>${escHtml(s.requestedBy || "-")}<br><span class="meta">อนุมัติ: ${escHtml(s.approvedBy || "-")}</span></td>
+                    <td><button type="button" class="btn-soft danger" data-del-sent="${escHtml(s.id)}">ลบ</button></td>
+                  </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--secondary)">ยังไม่มีรายการในทะเบียนส่ง (${yrTitle})</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -670,21 +1125,23 @@
     }
 
     function renderReserveTab() {
-      const pending = db.reservations.filter((r) => r.status === "pending");
-      const list = db.reservations.filter((r) => {
+      const yearList = db.reservations.filter((r) => matchesActiveYear(r, "reserve"));
+      const pending = yearList.filter((r) => r.status === "pending");
+      const list = yearList.filter((r) => {
         if (ui.resFilter === "pending") return r.status === "pending";
         if (ui.resFilter === "mine") return r.requesterId === currentUser.id;
         return true;
       });
+      const targetYear = targetYearForNew();
       return `
         <div class="card">
-          <h2>🎫 ขอจองเลขหนังสือ (สำหรับคุณครู)</h2>
+          <h2>🎫 ขอจองเลขหนังสือ ปี พ.ศ. ${targetYear} (สำหรับคุณครู)</h2>
           <div class="meta" style="margin-bottom:8px">กรอกเรื่องและส่งคำขอ → ธุรการอนุมัติเลข → ระบบแจ้งเตือนเลขหนังสือกลับเข้ามือถือคุณครูทันที</div>
           <div class="row-2">
             <div>
               <label class="lbl"><span>ประเภทเลขที่ต้องการจอง</span></label>
               <select class="select-field" id="resTypeSel">
-                ${RESERVE_TYPES.map((rt) => `<option value="${rt.id}">${rt.label}</option>`).join("")}
+                ${RESERVE_TYPES.map((rt) => `<option value="${rt.id}">${escHtml(rt.label)}</option>`).join("")}
               </select>
             </div>
             <div>
@@ -714,30 +1171,228 @@
             const stBadge = r.status === "approved" ? `<span class="badge green">อนุมัติแล้ว ✓</span>`
               : r.status === "rejected" ? `<span class="badge red">ไม่อนุมัติ</span>`
               : `<span class="badge amber">รอธุรการอนุมัติ</span>`;
+            const itemYr = getRecordYear(r, "reserve");
             return `
               <div class="res-card">
-                <div>${stBadge}<span class="badge">${rt.label.split(" ")[0]}</span><span class="meta">ผู้จอง: <strong>${r.requesterName}</strong> • ${r.requestedAt}</span></div>
-                <div style="font-size:14px;font-weight:700;margin-top:4px">${r.subject}</div>
-                <div class="meta">ถึง: ${r.to || "-"} • ลงวันที่: ${r.docDate || "-"}</div>
-                ${r.assignedNo ? `<div class="res-num-pill">เลขที่ได้รับ: ${r.assignedNo}</div> <button type="button" class="btn-soft" data-copy-no="${r.assignedNo}">📋 คัดลอกเลข</button>` : ""}
-                ${r.rejectReason ? `<div class="meta" style="color:#DC2626;margin-top:4px">เหตุผล: ${r.rejectReason}</div>` : ""}
+                <div>${stBadge}<span class="badge">${escHtml(rt.label.split(" ")[0])}</span><span class="badge">ปี ${itemYr}</span><span class="meta">ผู้จอง: <strong>${escHtml(r.requesterName)}</strong> • ${escHtml(r.requestedAt)}</span></div>
+                <div style="font-size:14px;font-weight:700;margin-top:4px">${escHtml(r.subject)}</div>
+                <div class="meta">ถึง: ${escHtml(r.to || "-")} • ลงวันที่: ${escHtml(r.docDate || "-")}</div>
+                ${r.assignedNo ? `<div class="res-num-pill">เลขที่ได้รับ: ${escHtml(r.assignedNo)}</div> <button type="button" class="btn-soft" data-copy-no="${escHtml(r.assignedNo)}">📋 คัดลอกเลข</button>` : ""}
+                ${r.rejectReason ? `<div class="meta" style="color:#DC2626;margin-top:4px">เหตุผล: ${escHtml(r.rejectReason)}</div>` : ""}
                 ${r.status === "pending" && canApproveNumber ? `
                   <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">
-                    <button type="button" class="btn-soft ok" data-approve-res="${r.id}">✅ อนุมัติและออกเลข (${nextSentNo(r.reserveTypeId)})</button>
-                    <button type="button" class="btn-soft danger" data-reject-res="${r.id}">✕ ไม่อนุมัติ</button>
+                    <button type="button" class="btn-soft ok" data-approve-res="${escHtml(r.id)}">✅ อนุมัติและออกเลข (${nextSentNo(r.reserveTypeId, itemYr)})</button>
+                    <button type="button" class="btn-soft danger" data-reject-res="${escHtml(r.id)}">✕ ไม่อนุมัติ</button>
                   </div>` : ""}
               </div>`;
-          }).join("") : `<div class="meta" style="text-align:center;padding:20px 0">ยังไม่มีรายการจองเลข</div>`}
+          }).join("") : `<div class="meta" style="text-align:center;padding:20px 0">ยังไม่มีรายการจองเลขในปีนี้</div>`}
         </div>`;
     }
 
-    function openApproveReserveSheet(resItem) {
-      const suggestedNo = nextSentNo(resItem.reserveTypeId);
+    // แท็บที่ 5: เอกสารธุรการรวมอยู่ในงานสารบรรณ แยกตามปี พ.ศ. พร้อมเพิ่มเอกสารและซิงก์ Drive สด
+    function getFilteredAdminDocs() {
+      const q = ui.docQuery.trim().toLowerCase();
+      return adminDocs.list.filter((d) => {
+        if (!matchesActiveYear(d, "doc")) return false;
+        if (ui.docGroup !== "all" && d.group !== ui.docGroup) return false;
+        if (ui.docCategory !== "all" && d.category !== ui.docCategory) return false;
+        if (!q) return true;
+        return `${d.docNo || ""} ${d.title || ""} ${d.author || ""} ${d.category || ""} ${d.group || ""}`.toLowerCase().includes(q);
+      });
+    }
+
+    function renderAdminDocsTab() {
+      const filtered = getFilteredAdminDocs();
+      const shown = filtered.slice(0, ui.docPageSize);
+      const yrTitle = ui.activeYear === "all" ? "ทุกปี" : `ปี พ.ศ. ${ui.activeYear}`;
+      const inCount = filtered.filter((d) => d.group === "ภายใน").length;
+      const outCount = filtered.filter((d) => d.group === "ภายนอก").length;
+
+      return `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+            <div>
+              <h2 style="margin:0">📁 เอกสารธุรการ ${yrTitle} (${filtered.length} ฉบับ)</h2>
+              <div class="meta">ภายใน ${inCount} • ภายนอก ${outCount}${adminDocs.syncText ? ` • ${adminDocs.syncText}` : ""}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn-soft" id="syncDocsBtn">🔄 ซิงก์</button>
+              <button type="button" class="btn-soft ok" id="addAdminDocBtn">+ เพิ่มเอกสาร</button>
+            </div>
+          </div>
+
+          <div class="pill-row">
+            ${[["all", "ทั้งหมด"], ["ภายใน", "เอกสารภายใน"], ["ภายนอก", "เอกสารภายนอก"]].map(([val, lbl]) => `
+              <button type="button" class="btn-soft" style="${ui.docGroup === val ? "background:var(--accent);color:#FFF" : ""}" data-doc-grp="${val}">${lbl}</button>
+            `).join("")}
+          </div>
+
+          <div class="row-2" style="margin-bottom:8px">
+            <input type="search" class="field" id="docSearchIn" placeholder="🔍 ค้นหาเรื่อง, ฉบับที่, ผู้บันทึก..." value="${escHtml(ui.docQuery)}" style="margin:0" />
+            <select class="select-field" id="docCatSel" style="margin:0">
+              <option value="all">ทุกหมวดหมู่</option>
+              ${adminDocs.categories.map((c) => `<option value="${escHtml(c)}" ${ui.docCategory === c ? "selected" : ""}>${escHtml(c)}</option>`).join("")}
+            </select>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="sar-tbl">
+              <thead>
+                <tr>
+                  <th>ฉบับที่</th>
+                  <th>ปี / วันที่เพิ่ม</th>
+                  <th>กลุ่ม / หมวดหมู่</th>
+                  <th>ชื่อเรื่องเอกสาร</th>
+                  <th>ผู้บันทึก</th>
+                  <th>ไฟล์แนบ</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${shown.length ? shown.map((d) => {
+                  const dy = getRecordYear(d, "doc");
+                  return `
+                    <tr>
+                      <td><strong>${escHtml(d.docNo || "-")}</strong></td>
+                      <td style="white-space:nowrap"><span class="badge">ปี ${dy}</span><br><span class="meta">${escHtml(fixThaiYear(d.date || "-"))}</span></td>
+                      <td>
+                        <span class="badge ${d.group === "ภายใน" ? "green" : "amber"}">${escHtml(d.group || "-")}</span>
+                        ${d.category ? `<div class="meta" style="margin-top:3px">${escHtml(d.category)}</div>` : ""}
+                      </td>
+                      <td><strong>${escHtml(d.title || "-")}</strong></td>
+                      <td>${escHtml(d.author || "-")}</td>
+                      <td style="white-space:nowrap">
+                        ${d.fileUrl ? `<a class="btn-soft" href="${escHtml(d.fileUrl)}" target="_blank" rel="noopener">เปิดไฟล์ ↗</a>` : `<span class="meta">-</span>`}
+                      </td>
+                    </tr>`;
+                }).join("") : `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--secondary)">ยังไม่มีเอกสารธุรการใน ${yrTitle} — กด "+ เพิ่มเอกสาร" หรือเลือกปีอื่นด้านบน</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+          ${filtered.length > shown.length ? `<button type="button" class="btn-soft" id="loadMoreDocsBtn" style="width:100%;margin-top:10px">แสดงเพิ่มเติมอีก (${filtered.length - shown.length} ฉบับ)</button>` : ""}
+        </div>`;
+    }
+
+    function readFileBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => resolve(String(reader.result).split(",")[1]);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openAddAdminDocSheet() {
+      let chosenFile = null;
+      const years = getAvailableYears();
+      const defYear = targetYearForNew();
       openSheet(`
-        <h3 style="margin:0 0 6px">✅ อนุมัติและออกเลขหนังสือ</h3>
-        <div class="meta" style="margin-bottom:10px">ผู้ขอจอง: <strong>${resItem.requesterName}</strong><br>เรื่อง: ${resItem.subject}</div>
+        <h3 style="margin:0 0 6px">📁 เพิ่มเอกสารธุรการใหม่</h3>
+        <div class="meta" style="margin-bottom:10px">ผู้บันทึก: <strong>${escHtml(currentUser.name)}</strong> • อัปโหลดตรงเข้า Google Drive เอกสารธุรการ</div>
+        <div class="row-2">
+          <div>
+            <label class="lbl"><span>ประเภทเอกสาร</span></label>
+            <select class="select-field" id="adGroup">
+              <option value="ภายใน">เอกสารภายใน</option>
+              <option value="ภายนอก">เอกสารภายนอก</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl"><span>จัดเก็บในปี พ.ศ.</span></label>
+            <select class="select-field" id="adYear">
+              ${years.map((y) => `<option value="${y}" ${y === defYear ? "selected" : ""}>ปี พ.ศ. ${y}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+        <label class="lbl"><span>หมวดหมู่</span></label>
+        <select class="select-field" id="adCat">
+          ${adminDocs.categories.map((c) => `<option value="${escHtml(c)}">${escHtml(c)}</option>`).join("")}
+        </select>
+        <label class="lbl"><span>ชื่อเรื่องเอกสาร</span></label>
+        <input class="field" id="adTitle" placeholder="ระบุชื่อเรื่องเอกสารธุรการ" />
+        <label class="dropzone" style="padding:12px;margin-bottom:8px">
+          <strong id="adFileLabel">📎 แตะเพื่อแนบไฟล์ (PDF, Word, Excel, รูปภาพ)</strong>
+          <input type="file" id="adFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,image/*" class="hidden" />
+        </label>
+        <input class="field" id="adUrl" placeholder="หรือวางลิงก์ Google Drive ที่มีอยู่แล้ว" />
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:10px"><input type="checkbox" id="adNotify" checked /> แจ้งเตือนเข้าแอป BPP Connect ด้วย</label>
+        <button type="button" class="btn-primary" id="adSaveBtn">💾 อัปโหลดและบันทึกเอกสาร</button>
+        <button type="button" class="btn-soft" id="adCancelBtn" style="width:100%;margin-top:8px">ยกเลิก</button>
+      `);
+      document.getElementById("adFile").onchange = (e) => {
+        chosenFile = e.target.files && e.target.files[0];
+        if (chosenFile) {
+          const mb = (chosenFile.size / (1024 * 1024)).toFixed(2);
+          document.getElementById("adFileLabel").textContent = `เลือกแล้ว: ${chosenFile.name} (${mb} MB)`;
+        }
+      };
+      document.getElementById("adCancelBtn").onclick = closeSheet;
+      document.getElementById("adSaveBtn").onclick = async () => {
+        const title = document.getElementById("adTitle").value.trim();
+        const group = document.getElementById("adGroup").value;
+        const category = document.getElementById("adCat").value;
+        const selectedYear = document.getElementById("adYear").value;
+        const fileUrl = document.getElementById("adUrl").value.trim();
+        if (!title) { showToast("กรุณากรอกชื่อเรื่องเอกสาร"); return; }
+        const apiUrl = getDocsApiUrl();
+        if (!apiUrl) { showToast("ยังไม่ได้เชื่อมต่อลิงก์เอกสารธุรการ"); return; }
+        if (chosenFile && chosenFile.size > 20 * 1024 * 1024) {
+          showToast("ไฟล์ใหญ่เกิน 20MB กรุณาอัปขึ้น Drive แล้ววางลิงก์แทน");
+          return;
+        }
+        const btn = document.getElementById("adSaveBtn");
+        btn.disabled = true;
+        btn.textContent = chosenFile ? "กำลังอัปโหลดไฟล์ขึ้น Google Drive..." : "กำลังบันทึกข้อมูล...";
+        try {
+          const payload = {
+            action: "addDoc",
+            group,
+            category,
+            title,
+            author: currentUser.name,
+            fileUrl,
+            notify: document.getElementById("adNotify").checked
+          };
+          if (chosenFile) {
+            payload.fileName = chosenFile.name;
+            payload.mimeType = chosenFile.type || "application/octet-stream";
+            payload.base64Data = await readFileBase64(chosenFile);
+          }
+          const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify(payload)
+          });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || "บันทึกไม่สำเร็จ");
+          if (json.doc) {
+            adminDocs.list = [json.doc, ...adminDocs.list];
+            writeAdminDocsCache();
+            if (selectedYear && selectedYear !== window.BPP_SARABAN.extractThaiYear(json.doc.date)) {
+              db.docYearOverrides = db.docYearOverrides || {};
+              db.docYearOverrides[docKeyOf(json.doc)] = selectedYear;
+              ensureYearExists(selectedYear);
+              saveDb();
+            }
+          }
+          closeSheet();
+          showToast(`บันทึกเอกสารฉบับที่ ${json.doc ? json.doc.docNo : ""} สำเร็จ!`);
+          render();
+        } catch (err) {
+          showToast("บันทึกไม่สำเร็จ: " + (err && err.message ? err.message : String(err)));
+          btn.disabled = false;
+          btn.textContent = "💾 อัปโหลดและบันทึกเอกสาร";
+        }
+      };
+    }
+
+    function openApproveReserveSheet(resItem) {
+      const itemYr = getRecordYear(resItem, "reserve");
+      const suggestedNo = nextSentNo(resItem.reserveTypeId, itemYr);
+      openSheet(`
+        <h3 style="margin:0 0 6px">✅ อนุมัติและออกเลขหนังสือ (ปี พ.ศ. ${itemYr})</h3>
+        <div class="meta" style="margin-bottom:10px">ผู้ขอจอง: <strong>${escHtml(resItem.requesterName)}</strong><br>เรื่อง: ${escHtml(resItem.subject)}</div>
         <label class="lbl"><span>เลขที่หนังสือที่จะอนุมัติให้ (แก้ไขได้)</span></label>
-        <input class="field" id="appNoIn" value="${suggestedNo}" />
+        <input class="field" id="appNoIn" value="${escHtml(suggestedNo)}" />
         <button type="button" class="btn-primary" id="confirmApproveBtn">✅ ยืนยันออกเลข + บันทึกทะเบียนส่ง + แจ้งเตือนครู</button>
         <button type="button" class="btn-soft" id="cancelApproveBtn" style="width:100%;margin-top:8px">ยกเลิก</button>
       `);
@@ -750,11 +1405,10 @@
         resItem.approvedBy = currentUser.shortName || currentUser.name;
         resItem.approvedAt = new Date().toLocaleString("th-TH");
 
-        // เพิ่มเข้าตารางทะเบียนส่งให้อัตโนมัติ!
         db.sent.unshift({
           id: "sent-" + Date.now(),
           sentNo: assignedNo,
-          year: thaiYearNow(),
+          year: itemYr,
           reserveTypeId: resItem.reserveTypeId,
           docType: rt.label.split(" ")[0],
           docDate: resItem.docDate || thaiDateToday(),
@@ -765,7 +1419,6 @@
         });
 
         saveDb();
-        // ส่ง Push Notification เจาะจงไปที่มือถือครูคนจองทันที!
         if (resItem.requesterId) {
           sendPushNotify(
             [resItem.requesterId],
@@ -780,14 +1433,15 @@
     }
 
     function openAddSentDirectSheet() {
+      const yr = targetYearForNew();
       openSheet(`
-        <h3 style="margin:0 0 8px">📤 ออกเลขหนังสือส่งใหม่</h3>
+        <h3 style="margin:0 0 8px">📤 ออกเลขหนังสือส่งใหม่ (ปี พ.ศ. ${yr})</h3>
         <label class="lbl"><span>ประเภท</span></label>
         <select class="select-field" id="dsType">
-          ${RESERVE_TYPES.map((rt) => `<option value="${rt.id}">${rt.label}</option>`).join("")}
+          ${RESERVE_TYPES.map((rt) => `<option value="${rt.id}">${escHtml(rt.label)}</option>`).join("")}
         </select>
         <div class="row-2">
-          <div><label class="lbl"><span>เลขที่หนังสือส่ง</span></label><input class="field" id="dsNo" value="${nextSentNo("sent_ext")}" /></div>
+          <div><label class="lbl"><span>เลขที่หนังสือส่ง</span></label><input class="field" id="dsNo" value="${nextSentNo("sent_ext", yr)}" /></div>
           <div><label class="lbl"><span>ลงวันที่</span></label><input class="field" id="dsDate" value="${thaiDateToday()}" /></div>
         </div>
         <label class="lbl"><span>ถึง (หน่วยงาน / ผู้รับ)</span></label>
@@ -797,7 +1451,7 @@
         <button type="button" class="btn-primary" id="dsSaveBtn">💾 บันทึกลงทะเบียนส่ง</button>
         <button type="button" class="btn-soft" id="dsCloseBtn" style="width:100%;margin-top:8px">ยกเลิก</button>
       `);
-      document.getElementById("dsType").onchange = (e) => { document.getElementById("dsNo").value = nextSentNo(e.target.value); };
+      document.getElementById("dsType").onchange = (e) => { document.getElementById("dsNo").value = nextSentNo(e.target.value, yr); };
       document.getElementById("dsCloseBtn").onclick = closeSheet;
       document.getElementById("dsSaveBtn").onclick = () => {
         const subject = document.getElementById("dsSubj").value.trim();
@@ -806,8 +1460,8 @@
         const rt = RESERVE_TYPES.find((x) => x.id === tid) || RESERVE_TYPES[0];
         db.sent.unshift({
           id: "sent-" + Date.now(),
-          sentNo: document.getElementById("dsNo").value.trim() || nextSentNo(tid),
-          year: thaiYearNow(),
+          sentNo: document.getElementById("dsNo").value.trim() || nextSentNo(tid, yr),
+          year: yr,
           reserveTypeId: tid,
           docType: rt.label.split(" ")[0],
           docDate: document.getElementById("dsDate").value.trim() || thaiDateToday(),
@@ -816,6 +1470,7 @@
           requestedBy: currentUser.shortName || currentUser.name,
           approvedBy: currentUser.shortName || currentUser.name
         });
+        ensureYearExists(yr);
         saveDb(); closeSheet(); showToast("บันทึกลงทะเบียนส่งแล้ว"); render();
       };
     }
@@ -824,18 +1479,18 @@
       const users = (window.SCHOOL_CONFIG && window.SCHOOL_CONFIG.users) || [];
       const staff = users.filter((u) => u.id !== "napaporn");
       openSheet(`
-        <h3 style="margin:0 0 6px">✍️ เกษียณหนังสือรับที่ ${rec.receiveNo}</h3>
-        <div class="meta" style="margin-bottom:10px">${rec.subject}</div>
+        <h3 style="margin:0 0 6px">✍️ เกษียณหนังสือรับที่ ${escHtml(rec.receiveNo)}</h3>
+        <div class="meta" style="margin-bottom:10px">${escHtml(rec.subject)}</div>
         <select class="select-field" id="enPreset">
           <option value="ทราบ / มอบหมายดำเนินการ">ทราบ / มอบหมายดำเนินการ</option>
           <option value="แจ้งคณะครูและบุคลากรทุกคนทราบ">แจ้งคณะครูและบุคลากรทุกคนทราบ</option>
           <option value="พิจารณาดำเนินการตามระเบียบและรายงานผล">พิจารณาดำเนินการตามระเบียบและรายงานผล</option>
           <option value="เก็บเข้าแฟ้มเพื่อทราบ">เก็บเข้าแฟ้มเพื่อทราบ</option>
         </select>
-        <input class="field" id="enNote" placeholder="หรือพิมพ์ข้อความเกษียณเพิ่มเติม..." value="${(rec.endorseNote || "").replace(/"/g, "&quot;")}" />
+        <input class="field" id="enNote" placeholder="หรือพิมพ์ข้อความเกษียณเพิ่มเติม..." value="${escHtml(rec.endorseNote || "")}" />
         <select class="select-field" id="enAssign">
           <option value="all|คณะครูและบุคลากรทุกคน">คณะครูและบุคลากรทุกคน</option>
-          ${staff.map((u) => `<option value="${u.id}|${u.shortName}" ${rec.assignedTo === u.shortName ? "selected" : ""}>${u.shortName} (${u.position})</option>`).join("")}
+          ${staff.map((u) => `<option value="${escHtml(u.id)}|${escHtml(u.shortName)}" ${rec.assignedTo === u.shortName ? "selected" : ""}>${escHtml(u.shortName)} (${escHtml(u.position)})</option>`).join("")}
         </select>
         <button type="button" class="btn-primary" id="enSaveBtn">บันทึกคำสั่งเกษียณ + แจ้งเตือนครู</button>
         <button type="button" class="btn-soft" id="enCloseBtn" style="width:100%;margin-top:8px">ยกเลิก</button>
@@ -861,37 +1516,70 @@
     }
 
     async function exportCurrentPdf() {
-      const y = thaiYearNow();
-      const isSent = ui.tab === "sent";
-      const html = isSent ? `
-        <div style="font-family:'TH SarabunIT9',sans-serif;font-size:14pt;color:#000">
-          <div style="text-align:center;font-weight:700;font-size:18pt">ทะเบียนหนังสือส่ง โรงเรียนบ้านป่าไผ่ ประจำปี พ.ศ. ${y}</div>
-          <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13pt">
-            <tr style="background:#f3f4f6"><th style="border:1px solid #000;padding:4px">เลขส่ง</th><th style="border:1px solid #000;padding:4px">ลงวันที่</th><th style="border:1px solid #000;padding:4px">ถึง</th><th style="border:1px solid #000;padding:4px">เรื่อง</th><th style="border:1px solid #000;padding:4px">ผู้ขอ/อนุมัติ</th></tr>
-            ${db.sent.length ? db.sent.map((s) => `<tr><td style="border:1px solid #000;padding:4px">${s.sentNo}</td><td style="border:1px solid #000;padding:4px">${s.docDate}</td><td style="border:1px solid #000;padding:4px">${s.to}</td><td style="border:1px solid #000;padding:4px">${s.subject}</td><td style="border:1px solid #000;padding:4px">${s.requestedBy} / ${s.approvedBy}</td></tr>`).join("") : `<tr><td colspan="5" style="border:1px solid #000;padding:10px;text-align:center">ยังไม่มีรายการ</td></tr>`}
-          </table>
-        </div>` : `
-        <div style="font-family:'TH SarabunIT9',sans-serif;font-size:14pt;color:#000">
-          <div style="text-align:center;font-weight:700;font-size:18pt">ทะเบียนหนังสือรับ โรงเรียนบ้านป่าไผ่ ประจำปี พ.ศ. ${y}</div>
-          <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13pt">
-            <tr style="background:#f3f4f6"><th style="border:1px solid #000;padding:4px">เลขรับ</th><th style="border:1px solid #000;padding:4px">ที่/ลงวันที่</th><th style="border:1px solid #000;padding:4px">จาก</th><th style="border:1px solid #000;padding:4px">เรื่อง / เรียน</th><th style="border:1px solid #000;padding:4px">การปฏิบัติ</th></tr>
-            ${db.received.length ? db.received.map((r) => `<tr><td style="border:1px solid #000;padding:4px">${r.receiveNo}</td><td style="border:1px solid #000;padding:4px">${r.docNo || "-"}<br>${r.docDate || "-"}</td><td style="border:1px solid #000;padding:4px">${r.fromAgency || "-"}</td><td style="border:1px solid #000;padding:4px"><strong>${r.subject}</strong><br>เรียน: ${r.to || "-"}</td><td style="border:1px solid #000;padding:4px">${r.endorseNote || "-"} ${r.assignedTo ? `(${r.assignedTo})` : ""}</td></tr>`).join("") : `<tr><td colspan="5" style="border:1px solid #000;padding:10px;text-align:center">ยังไม่มีรายการ</td></tr>`}
-          </table>
-        </div>`;
+      const yrLabel = ui.activeYear === "all" ? "ทุกปี" : `ประจำปี พ.ศ. ${ui.activeYear}`;
+      const yrFile = ui.activeYear === "all" ? "ทุกปี" : ui.activeYear;
+      let html = "";
+      let fileName = `ทะเบียนหนังสือรับ_${yrFile}.pdf`;
+
+      if (ui.tab === "sent") {
+        const rows = db.sent.filter((s) => matchesActiveYear(s, "sent"));
+        fileName = `ทะเบียนหนังสือส่ง_${yrFile}.pdf`;
+        html = `
+          <div style="font-family:'TH SarabunIT9',sans-serif;font-size:14pt;color:#000">
+            <div style="text-align:center;font-weight:700;font-size:18pt">ทะเบียนหนังสือส่ง โรงเรียนบ้านป่าไผ่ ${yrLabel}</div>
+            <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13pt">
+              <tr style="background:#f3f4f6"><th style="border:1px solid #000;padding:4px">เลขส่ง</th><th style="border:1px solid #000;padding:4px">ลงวันที่</th><th style="border:1px solid #000;padding:4px">ถึง</th><th style="border:1px solid #000;padding:4px">เรื่อง</th><th style="border:1px solid #000;padding:4px">ผู้ขอ/อนุมัติ</th></tr>
+              ${rows.length ? rows.map((s) => `<tr><td style="border:1px solid #000;padding:4px">${escHtml(s.sentNo)}</td><td style="border:1px solid #000;padding:4px">${escHtml(s.docDate)}</td><td style="border:1px solid #000;padding:4px">${escHtml(s.to)}</td><td style="border:1px solid #000;padding:4px">${escHtml(s.subject)}</td><td style="border:1px solid #000;padding:4px">${escHtml(s.requestedBy)} / ${escHtml(s.approvedBy)}</td></tr>`).join("") : `<tr><td colspan="5" style="border:1px solid #000;padding:10px;text-align:center">ยังไม่มีรายการ</td></tr>`}
+            </table>
+          </div>`;
+      } else if (ui.tab === "docs") {
+        const rows = getFilteredAdminDocs();
+        fileName = `เอกสารธุรการ_${yrFile}.pdf`;
+        html = `
+          <div style="font-family:'TH SarabunIT9',sans-serif;font-size:14pt;color:#000">
+            <div style="text-align:center;font-weight:700;font-size:18pt">ทะเบียนเอกสารธุรการ โรงเรียนบ้านป่าไผ่ ${yrLabel}</div>
+            <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13pt">
+              <tr style="background:#f3f4f6"><th style="border:1px solid #000;padding:4px">ฉบับที่</th><th style="border:1px solid #000;padding:4px">วันที่</th><th style="border:1px solid #000;padding:4px">กลุ่ม/หมวดหมู่</th><th style="border:1px solid #000;padding:4px">เรื่อง</th><th style="border:1px solid #000;padding:4px">ผู้บันทึก</th></tr>
+              ${rows.length ? rows.map((d) => `<tr><td style="border:1px solid #000;padding:4px">${escHtml(d.docNo || "-")}</td><td style="border:1px solid #000;padding:4px">${escHtml(fixThaiYear(d.date || "-"))}</td><td style="border:1px solid #000;padding:4px">${escHtml(d.group || "-")} / ${escHtml(d.category || "-")}</td><td style="border:1px solid #000;padding:4px">${escHtml(d.title || "-")}</td><td style="border:1px solid #000;padding:4px">${escHtml(d.author || "-")}</td></tr>`).join("") : `<tr><td colspan="5" style="border:1px solid #000;padding:10px;text-align:center">ยังไม่มีรายการ</td></tr>`}
+            </table>
+          </div>`;
+      } else {
+        const rows = db.received.filter((r) => matchesActiveYear(r, "received"));
+        html = `
+          <div style="font-family:'TH SarabunIT9',sans-serif;font-size:14pt;color:#000">
+            <div style="text-align:center;font-weight:700;font-size:18pt">ทะเบียนหนังสือรับ โรงเรียนบ้านป่าไผ่ ${yrLabel}</div>
+            <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:13pt">
+              <tr style="background:#f3f4f6"><th style="border:1px solid #000;padding:4px">เลขรับ</th><th style="border:1px solid #000;padding:4px">ที่/ลงวันที่</th><th style="border:1px solid #000;padding:4px">จาก</th><th style="border:1px solid #000;padding:4px">เรื่อง / เรียน</th><th style="border:1px solid #000;padding:4px">การปฏิบัติ</th></tr>
+              ${rows.length ? rows.map((r) => `<tr><td style="border:1px solid #000;padding:4px">${escHtml(r.receiveNo)}</td><td style="border:1px solid #000;padding:4px">${escHtml(r.docNo || "-")}<br>${escHtml(r.docDate || "-")}</td><td style="border:1px solid #000;padding:4px">${escHtml(r.fromAgency || "-")}</td><td style="border:1px solid #000;padding:4px"><strong>${escHtml(r.subject)}</strong><br>เรียน: ${escHtml(r.to || "-")}</td><td style="border:1px solid #000;padding:4px">${escHtml(r.endorseNote || "-")} ${r.assignedTo ? `(${escHtml(r.assignedTo)})` : ""}</td></tr>`).join("") : `<tr><td colspan="5" style="border:1px solid #000;padding:10px;text-align:center">ยังไม่มีรายการ</td></tr>`}
+            </table>
+          </div>`;
+      }
       if (window.BPP_PDF && window.BPP_PDF.exportMultiPageA4) {
-        await window.BPP_PDF.exportMultiPageA4([html], `${isSent ? "ทะเบียนหนังสือส่ง" : "ทะเบียนหนังสือรับ"}_${y}.pdf`, { shareToAdmin: true, onStatus: showToast });
+        await window.BPP_PDF.exportMultiPageA4([html], fileName, { shareToAdmin: true, onStatus: showToast });
       } else window.print();
     }
 
     function render() {
+      const activeEl = document.activeElement;
+      const focusId = activeEl && /^(recSearchIn|sentSearchIn|docSearchIn)$/.test(activeEl.id) ? activeEl.id : "";
+      const selPos = focusId && typeof activeEl.selectionStart === "number" ? activeEl.selectionStart : null;
       updateTabCounts();
+      renderYearBar();
       document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === ui.tab));
       const body = document.getElementById("mainBody");
       if (ui.tab === "scan") body.innerHTML = renderScanTab();
       else if (ui.tab === "received") body.innerHTML = renderReceivedTableTab();
       else if (ui.tab === "sent") body.innerHTML = renderSentTableTab();
-      else body.innerHTML = renderReserveTab();
+      else if (ui.tab === "reserve") body.innerHTML = renderReserveTab();
+      else body.innerHTML = renderAdminDocsTab();
       wireEvents();
+      if (focusId) {
+        const nextEl = document.getElementById(focusId);
+        if (nextEl) {
+          nextEl.focus();
+          if (selPos !== null && nextEl.setSelectionRange) nextEl.setSelectionRange(selPos, selPos);
+        }
+      }
     }
 
     function wireEvents() {
@@ -899,18 +1587,35 @@
       if (fIn) fIn.onchange = (e) => { if (e.target.files && e.target.files[0]) handleFileUpload(e.target.files[0]); };
       const sampleBtn = document.getElementById("sampleBtn");
       if (sampleBtn) sampleBtn.onclick = runSampleDemo;
+      const aiBtn = document.getElementById("aiSettingBtn");
+      if (aiBtn) aiBtn.onclick = openGeminiSettingsSheet;
+
       const saveRecBtn = document.getElementById("saveReceivedBtn");
       if (saveRecBtn) saveRecBtn.onclick = () => {
         const subject = document.getElementById("fSubject").value.trim();
         if (!subject) { showToast("กรุณากรอกหรืออัปโหลดไฟล์เพื่ออ่านชื่อเรื่องก่อน"); return; }
+        const docDateVal = document.getElementById("fDocDate").value.trim();
+        const yearVal = window.BPP_SARABAN.extractThaiYear(docDateVal) || targetYearForNew();
+        ensureYearExists(yearVal);
         const rec = {
-          id: "rec-" + Date.now(), receiveNo: nextReceiveNo(), receivedDate: thaiDateToday(),
-          docType: document.getElementById("fDocType").value, urgency: document.getElementById("fUrgency").value,
-          fromAgency: document.getElementById("fAgency").value.trim(), docNo: document.getElementById("fDocNo").value.trim(),
-          docDate: document.getElementById("fDocDate").value.trim(), subject, to: document.getElementById("fTo").value.trim(),
-          status: "pending", endorseNote: "", assignedTo: ""
+          id: "rec-" + Date.now(),
+          year: yearVal,
+          receiveNo: nextReceiveNo(yearVal),
+          receivedDate: thaiDateToday(),
+          docType: document.getElementById("fDocType").value,
+          urgency: document.getElementById("fUrgency").value,
+          fromAgency: document.getElementById("fAgency").value.trim(),
+          docNo: document.getElementById("fDocNo").value.trim(),
+          docDate: docDateVal,
+          subject,
+          to: document.getElementById("fTo").value.trim(),
+          status: "pending",
+          endorseNote: "",
+          assignedTo: ""
         };
-        db.received.unshift(rec); saveDb();
+        db.received.unshift(rec);
+        ui.activeYear = yearVal;
+        saveDb();
         sendPushNotify(["napaporn"], `📥 หนังสือรับใหม่ (${rec.receiveNo})`, `${rec.subject} — รอ ผอ.เกษียณ`);
         ui.parsed = null; ui.rawText = ""; ui.previewDataUrl = ""; ui.fileName = ""; ui.readMethod = "";
         ui.tab = "received"; showToast(`ลงทะเบียนรับที่ ${rec.receiveNo} แล้ว!`); render();
@@ -923,11 +1628,14 @@
       const recType = document.getElementById("recTypeSel");
       if (recType) recType.onchange = (e) => { ui.recType = e.target.value; render(); };
       const expRecCsv = document.getElementById("exportRecCsvBtn");
-      if (expRecCsv) expRecCsv.onclick = () => exportCsvFile(
-        [["เลขรับ","วันที่รับ","ประเภท","ความเร็ว","ที่หนังสือ","ลงวันที่","จาก","เรียน","เรื่อง","เกษียณ","มอบหมาย"],
-         ...db.received.map((r) => [r.receiveNo, r.receivedDate, r.docType, r.urgency, r.docNo, r.docDate, r.fromAgency, r.to, r.subject, r.endorseNote, r.assignedTo])],
-        `ทะเบียนหนังสือรับ_${thaiYearNow()}.csv`
-      );
+      if (expRecCsv) expRecCsv.onclick = () => {
+        const rows = db.received.filter((r) => matchesActiveYear(r, "received"));
+        exportCsvFile(
+          [["เลขรับ","วันที่รับ","ประเภท","ความเร็ว","ที่หนังสือ","ลงวันที่","จาก","เรียน","เรื่อง","เกษียณ","มอบหมาย"],
+           ...rows.map((r) => [r.receiveNo, r.receivedDate, r.docType, r.urgency, r.docNo, r.docDate, r.fromAgency, r.to, r.subject, r.endorseNote, r.assignedTo])],
+          `ทะเบียนหนังสือรับ_${ui.activeYear === "all" ? "ทุกปี" : ui.activeYear}.csv`
+        );
+      };
       document.querySelectorAll("[data-endorse]").forEach((b) => {
         b.onclick = () => { const r = db.received.find((x) => x.id === b.dataset.endorse); if (r) openEndorseSheet(r); };
       });
@@ -943,11 +1651,14 @@
       const addSentBtn = document.getElementById("addSentDirectBtn");
       if (addSentBtn) addSentBtn.onclick = openAddSentDirectSheet;
       const expSentCsv = document.getElementById("exportSentCsvBtn");
-      if (expSentCsv) expSentCsv.onclick = () => exportCsvFile(
-        [["เลขที่หนังสือส่ง","ลงวันที่","ประเภท","ถึง","เรื่อง","ผู้ขอ","ผู้อนุมัติ"],
-         ...db.sent.map((s) => [s.sentNo, s.docDate, s.docType, s.to, s.subject, s.requestedBy, s.approvedBy])],
-        `ทะเบียนหนังสือส่ง_${thaiYearNow()}.csv`
-      );
+      if (expSentCsv) expSentCsv.onclick = () => {
+        const rows = db.sent.filter((s) => matchesActiveYear(s, "sent"));
+        exportCsvFile(
+          [["เลขที่หนังสือส่ง","ลงวันที่","ประเภท","ถึง","เรื่อง","ผู้ขอ","ผู้อนุมัติ"],
+           ...rows.map((s) => [s.sentNo, s.docDate, s.docType, s.to, s.subject, s.requestedBy, s.approvedBy])],
+          `ทะเบียนหนังสือส่ง_${ui.activeYear === "all" ? "ทุกปี" : ui.activeYear}.csv`
+        );
+      };
       document.querySelectorAll("[data-del-sent]").forEach((b) => {
         b.onclick = () => { if (!confirm("ลบรายการนี้ออกจากทะเบียนส่ง?")) return; db.sent = db.sent.filter((x) => x.id !== b.dataset.delSent); saveDb(); render(); };
       });
@@ -956,8 +1667,11 @@
       if (subResBtn) subResBtn.onclick = () => {
         const subject = document.getElementById("resSubjectIn").value.trim();
         if (!subject) { showToast("กรุณากรอกชื่อเรื่องที่ต้องการจองเลข"); return; }
+        const yr = targetYearForNew();
+        ensureYearExists(yr);
         const item = {
           id: "res-" + Date.now(),
+          year: yr,
           reserveTypeId: document.getElementById("resTypeSel").value,
           docDate: document.getElementById("resDateIn").value.trim() || thaiDateToday(),
           subject,
@@ -969,7 +1683,6 @@
           assignedNo: ""
         };
         db.reservations.unshift(item); saveDb();
-        // แจ้งเตือนธุรการ (คุณภัทรญา) และแอดมินทันที!
         sendPushNotify(["pattaraya", "thanakarin"], `🎫 คำขอจองเลขหนังสือใหม่ (${item.requesterName})`, `เรื่อง: ${item.subject}`);
         showToast("ส่งคำขอจองเลขให้ธุรการอนุมัติแล้ว!");
         render();
@@ -993,13 +1706,30 @@
       document.querySelectorAll("[data-copy-no]").forEach((b) => {
         b.onclick = () => { navigator.clipboard.writeText(b.dataset.copyNo).then(() => showToast(`คัดลอกเลข ${b.dataset.copyNo} แล้ว`)); };
       });
+
+      // Events สำหรับแท็บเอกสารธุรการ
+      const syncDocsBtn = document.getElementById("syncDocsBtn");
+      if (syncDocsBtn) syncDocsBtn.onclick = () => syncAdminDocsFromServer(true);
+      const addAdminDocBtn = document.getElementById("addAdminDocBtn");
+      if (addAdminDocBtn) addAdminDocBtn.onclick = openAddAdminDocSheet;
+      document.querySelectorAll("[data-doc-grp]").forEach((b) => {
+        b.onclick = () => { ui.docGroup = b.dataset.docGrp; ui.docPageSize = 40; render(); };
+      });
+      const docSearch = document.getElementById("docSearchIn");
+      if (docSearch) docSearch.oninput = (e) => { ui.docQuery = e.target.value; ui.docPageSize = 40; render(); };
+      const docCat = document.getElementById("docCatSel");
+      if (docCat) docCat.onchange = (e) => { ui.docCategory = e.target.value; ui.docPageSize = 40; render(); };
+      const loadMoreDocs = document.getElementById("loadMoreDocsBtn");
+      if (loadMoreDocs) loadMoreDocs.onclick = () => { ui.docPageSize += 40; render(); };
     }
 
     document.querySelectorAll(".seg-btn").forEach((b) => { b.onclick = () => { ui.tab = b.dataset.tab; render(); }; });
     document.getElementById("exportPdfBtn").onclick = exportCurrentPdf;
 
+    hydrateAdminDocsFromCache();
     render();
     pullCloud();
+    syncAdminDocsFromServer(false);
   </script>
 </body>
 </html>

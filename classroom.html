@@ -146,6 +146,59 @@
     @keyframes popIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
     @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   </style>
+  <link rel="stylesheet" href="./sky-pastel-theme.css" />
+  <style id="bpp-sky-override">
+    html, body { overflow-x: hidden; }
+    .hub-banner {
+      background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 56%, #8B5CF6 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--sky-radius);
+      box-shadow: 0 10px 28px rgba(47, 128, 237, 0.24);
+    }
+    [data-theme="dark"] .hub-banner {
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 54%, #6D28D9 100%);
+      border-color: rgba(148, 197, 255, 0.28);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.48);
+    }
+    .menu-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--sky-shadow-lg);
+    }
+    .tile-badge {
+      background: var(--fill);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .c-blue { background: rgba(47, 128, 237, 0.14); }
+    .c-green { background: rgba(16, 185, 129, 0.16); }
+    .c-amber { background: rgba(245, 158, 11, 0.16); }
+    .c-purple { background: rgba(139, 92, 246, 0.16); }
+    .c-teal { background: rgba(14, 165, 164, 0.16); }
+    .c-rose { background: rgba(255, 92, 92, 0.15); }
+    .c-indigo { background: rgba(99, 102, 241, 0.16); }
+    .btn-green {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.24);
+    }
+    .field, .select-field, .textarea-field {
+      background: var(--surface-strong);
+      border-color: var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      font-size: 16px;
+    }
+    .toast {
+      background: rgba(15, 39, 71, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(147, 197, 253, 0.24);
+    }
+    .pdf-doc { background: #FFFFFF !important; color: #000000 !important; }
+    .pdf-doc, .pdf-doc * { color: #000000 !important; }
+  </style>
 </head>
 <body>
   <div class="app">

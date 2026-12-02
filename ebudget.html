@@ -806,6 +806,92 @@ body.ios-dark .ios-dock-btn.dock-active {
 }
 
 </style>
+    <link rel="stylesheet" href="./sky-pastel-theme.css" />
+    <style id="bpp-sky-override">
+      :root {
+        --bg-canvas: var(--bg);
+        --bg-glass: var(--glass);
+        --bg-glass-strong: var(--surface-strong);
+        --border-glass: var(--border);
+        --border-hairline: var(--sep);
+        --text-primary: var(--text);
+        --text-secondary: var(--secondary);
+        --text-muted: var(--muted);
+        --ios-blue: var(--sky-blue);
+      }
+      html, body { overflow-x: hidden; }
+      .macos-app-bg {
+        background: var(--sky-bg-gradient) !important;
+      }
+      .macos-sidebar {
+        background: var(--glass) !important;
+        border-right: 1px solid var(--border) !important;
+      }
+      .macos-toolbar {
+        background: var(--glass) !important;
+        border-bottom: 1px solid var(--border) !important;
+        box-shadow: 0 4px 18px rgba(59, 130, 246, 0.06);
+      }
+      .ios-card {
+        background: var(--surface) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: var(--sky-radius) !important;
+        box-shadow: var(--sky-shadow) !important;
+      }
+      .mac-nav-active,
+      .ios-btn-primary {
+        background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
+        color: #FFFFFF !important;
+        border-radius: 13px !important;
+        box-shadow: var(--sky-btn-shadow) !important;
+      }
+      .ios-btn-secondary {
+        background: var(--fill) !important;
+        color: var(--accent) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 13px !important;
+      }
+      .ios-input {
+        background: var(--surface-strong) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 13px !important;
+        color: var(--text) !important;
+      }
+      .ios-segmented {
+        background: var(--fill) !important;
+        border: 1px solid var(--border);
+        border-radius: 999px !important;
+        padding: 4px !important;
+      }
+      .ios-seg-btn { border-radius: 999px !important; }
+      .ios-seg-active {
+        background: var(--surface-strong) !important;
+        color: var(--accent) !important;
+        box-shadow: 0 4px 12px rgba(47, 128, 237, 0.14) !important;
+      }
+      .ios-bottom-dock,
+      .ios-control-center {
+        background: var(--glass) !important;
+        border-color: var(--border) !important;
+      }
+      [data-theme="dark"] .mac-nav-idle,
+      body.ios-dark .mac-nav-idle { color: var(--secondary) !important; }
+      [data-theme="dark"] .mac-nav-idle:hover,
+      body.ios-dark .mac-nav-idle:hover { background: var(--fill) !important; color: var(--text) !important; }
+      [data-theme="dark"] .ios-seg-active,
+      body.ios-dark .ios-seg-active { background: rgba(37, 99, 235, 0.28) !important; color: #93C5FD !important; }
+      @media print {
+        .no-print { display: none !important; }
+        body, .macos-app-bg { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; }
+        .ios-card { background: #FFFFFF !important; box-shadow: none !important; border: 1px solid #D1D5DB !important; }
+      }
+    </style>
+    <script>
+      try {
+        var t = localStorage.getItem("bpp_connect_theme_v1") || "light";
+        document.documentElement.dataset.theme = t;
+      } catch (_) {}
+    </script>
   </head>
   <body class="antialiased m-0 p-0">
     <div id="app" style="width:100%;min-height:100vh;">

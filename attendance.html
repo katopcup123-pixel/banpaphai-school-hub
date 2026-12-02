@@ -274,6 +274,63 @@
       .report-paper { box-shadow: none; border: none; padding: 0; border-radius: 0; }
     }
   </style>
+  <link rel="stylesheet" href="./sky-pastel-theme.css" />
+  <style id="bpp-sky-override">
+    html, body { overflow-x: hidden; }
+    .date-pill { flex-shrink: 0; max-width: 158px; padding: 5px 10px; }
+    .date-pill input[type="date"] { font-size: 13px !important; min-width: 0; max-width: 118px; }
+    .stu-card, .card-box {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--sky-shadow);
+    }
+    .homeroom-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      color: var(--text);
+    }
+    .stu-num { background: var(--accent-soft); color: var(--accent); border-radius: 10px; }
+    .st-btn {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--secondary);
+      transition: transform 0.14s var(--spring), background 0.16s ease;
+    }
+    .st-btn:active { transform: scale(0.94); }
+    .field, .select-field, .textarea-field, .period-controls select {
+      background: var(--surface-strong);
+      border-color: var(--border);
+      border-radius: 13px;
+      color: var(--text);
+    }
+    .bar-track { background: var(--fill); }
+    .bar-fill { background: linear-gradient(90deg, #3B82F6, #38BDF8); }
+    table.stat-table thead th { background: var(--fill); color: var(--text); }
+    table.stat-table tfoot td { background: var(--accent-soft); }
+    .toast {
+      background: rgba(15, 39, 71, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .report-paper,
+    [data-theme="dark"] .report-paper {
+      background: #FFFFFF !important;
+      color: #111827 !important;
+      border: 1px solid #E5E7EB;
+    }
+    .report-paper *, [data-theme="dark"] .report-paper * { color: #111827 !important; }
+    @media print {
+      .topbar, .no-print, .toast, #viewCheckin, #viewDuty, #viewStats { display: none !important; }
+      #viewReport { display: block !important; }
+      .stu-card, .card-box { background: #FFFFFF !important; box-shadow: none !important; }
+      .report-paper { border: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+    }
+  </style>
 </head>
 <body>
   <div class="app">

@@ -35,12 +35,12 @@
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Noto Sans Thai", sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow: hidden;
+      overflow: hidden; overflow-x: hidden;
     }
     .app { max-width: 560px; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; }
     .topbar {
       flex-shrink: 0; background: var(--glass); backdrop-filter: saturate(180%) blur(24px);
-      border-bottom: 0.5px solid var(--border);
+      border-bottom: 1px solid var(--border);
       padding: calc(10px + env(safe-area-inset-top)) 16px 10px; z-index: 20;
     }
     .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -48,80 +48,88 @@
     .sub-line { font-size: 11.5px; color: var(--secondary); margin-top: 2px; }
     .seg-bar {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
-      background: var(--fill); padding: 4px; border-radius: 13px; margin-top: 10px;
+      background: var(--fill); padding: 4px; border-radius: 999px; margin-top: 10px;
     }
     .seg-btn {
       border: none; background: transparent; color: var(--secondary);
       font-family: inherit; font-size: 12px; font-weight: 600;
-      padding: 7px 4px; border-radius: 10px; cursor: pointer; transition: all 0.2s;
+      padding: 7px 4px; border-radius: 999px; cursor: pointer; transition: all 0.2s;
     }
-    .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+    .seg-btn.active { background: var(--surface-strong); color: var(--accent); box-shadow: 0 4px 12px rgba(47, 128, 237, 0.14); }
 
     .body-scroll {
-      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
       padding: 14px 16px calc(32px + env(safe-area-inset-bottom));
       scrollbar-width: none;
     }
     .body-scroll::-webkit-scrollbar { display: none; }
 
     .card {
-      background: var(--surface); border: 0.5px solid var(--border);
-      border-radius: 20px; padding: 14px; margin-bottom: 12px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 14px; margin-bottom: 12px;
+      box-shadow: var(--sky-shadow);
     }
     .card h2 { margin: 0 0 8px; font-size: 14.5px; font-weight: 700; }
     .meta { font-size: 11.5px; color: var(--secondary); }
     .field, .select-field, .textarea-field {
-      width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 14.5px;
+      width: 100%; border: 1px solid var(--border); background: var(--surface-strong); color: var(--text);
+      border-radius: 14px; padding: 10px 12px; font-family: inherit; font-size: 16px;
       margin-bottom: 8px; outline: none;
     }
     .field:focus, .select-field:focus, .textarea-field:focus { border-color: var(--accent); }
     .btn-primary {
       width: 100%; border: none; background: var(--accent); color: #FFF;
       font-family: inherit; font-size: 13.5px; font-weight: 600;
-      height: 42px; border-radius: 13px; cursor: pointer;
+      height: 42px; border-radius: 14px; cursor: pointer;
     }
     .btn-primary:active { transform: scale(0.97); }
     .btn-soft {
-      border: none; background: var(--fill); color: var(--text);
+      border: 1px solid var(--border); background: var(--fill); color: var(--accent);
       font-family: inherit; font-size: 12.5px; font-weight: 600;
-      padding: 8px 12px; border-radius: 11px; cursor: pointer; text-decoration: none; display: inline-block;
+      padding: 8px 12px; border-radius: 12px; cursor: pointer; text-decoration: none; display: inline-block;
     }
-    .btn-soft.danger { color: #DC2626; background: rgba(239, 68, 68, 0.12); }
+    .btn-soft.danger { color: var(--danger); background: var(--danger-soft); border-color: rgba(255, 92, 92, 0.22); }
 
-    .tt-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    .tt-table th, .tt-table td { border: 0.5px solid var(--border); padding: 6px 4px; text-align: center; }
-    .tt-table th { background: var(--bg); font-weight: 700; color: var(--secondary); }
-    .tt-cell { cursor: pointer; border-radius: 6px; padding: 4px 2px; min-height: 36px; display: flex; flex-direction: column; justify-content: center; }
-    .tt-cell:active { background: var(--accent-soft); }
+    .tt-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11.5px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .tt-table th, .tt-table td { border-right: 1px solid var(--sep); border-bottom: 1px solid var(--sep); padding: 6px 4px; text-align: center; }
+    .tt-table th:last-child, .tt-table td:last-child { border-right: none; }
+    .tt-table tr:last-child td { border-bottom: none; }
+    .tt-table th { background: var(--fill); font-weight: 700; color: var(--text); }
+    .tt-cell { cursor: pointer; border-radius: 8px; padding: 4px 2px; min-height: 36px; display: flex; flex-direction: column; justify-content: center; transition: background 0.16s; }
+    .tt-cell:hover { background: var(--accent-soft); }
+    .tt-cell:active { background: var(--accent-soft); transform: scale(0.96); }
     .tt-subj { font-weight: 600; color: var(--text); font-size: 11px; }
     .tt-tchr { font-size: 9.5px; color: var(--secondary); }
 
     .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi-box { background: var(--surface); border: 0.5px solid var(--border); border-radius: 16px; padding: 10px 8px; text-align: center; }
+    .kpi-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 11px 8px; text-align: center; }
     .kpi-num { font-size: 20px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
     .kpi-lbl { font-size: 10.5px; color: var(--secondary); margin-top: 2px; }
 
     .item-row {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-      padding: 10px 0; border-bottom: 0.5px solid var(--border);
+      padding: 10px 0; border-bottom: 1px solid var(--sep);
     }
     .item-row:last-child { border-bottom: none; padding-bottom: 0; }
     .badge {
-      display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent); margin-right: 4px;
     }
-    .badge.red { background: rgba(239, 68, 68, 0.14); color: #DC2626; }
+    .badge.red { background: rgba(255, 92, 92, 0.14); color: #DC2626; }
     .badge.amber { background: rgba(245, 158, 11, 0.16); color: #B45309; }
-    .badge.green { background: rgba(16, 185, 129, 0.14); color: #059669; }
+    .badge.green { background: rgba(16, 185, 129, 0.15); color: #047857; }
+    [data-theme="dark"] .badge.red { background: rgba(255, 92, 92, 0.22); color: #FCA5A5; }
+    [data-theme="dark"] .badge.amber { background: rgba(245, 158, 11, 0.22); color: #FDE68A; }
+    [data-theme="dark"] .badge.green { background: rgba(16, 185, 129, 0.22); color: #6EE7B7; }
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.92); color: #FFF; font-size: 13px; font-weight: 600;
+      background: rgba(15, 39, 71, 0.92); backdrop-filter: blur(12px); color: #FFF; font-size: 13px; font-weight: 600;
       padding: 10px 18px; border-radius: 999px; display: none; z-index: 90;
+      box-shadow: 0 8px 24px rgba(15, 39, 71, 0.24);
     }
     .toast.show { display: block; }
   </style>
+  <link rel="stylesheet" href="./sky-pastel-theme.css" />
 </head>
 <body>
   <div class="app">
@@ -148,7 +156,8 @@
   <script src="./pdf-export.js"></script>
   <script>
     document.documentElement.dataset.theme = localStorage.getItem("bpp_connect_theme_v1") || "light";
-    document.documentElement.style.setProperty("--accent", localStorage.getItem("bpp_connect_accent_v1") || "#007AFF");
+    const _savedAccent = localStorage.getItem("bpp_connect_accent_v1");
+    if (_savedAccent) document.documentElement.style.setProperty("--accent", _savedAccent);
 
     const STORAGE_KEY = "bpp_academic_hub_v1";
     const DAYS = ["จันทร์", "อังคาร", "พุธ", "พฤหัส", "ศุกร์"];

@@ -884,7 +884,7 @@
         </div>
         <div class="sky-hero-mascot-wrap" id="heroMascotWrap">
           <div class="sky-speech-bubble">ดูแลงานโรงเรียนครบ<br>จบในที่เดียว <span class="bubble-heart">♡</span></div>
-          <img class="sky-mascot-hero" src="./icons/mascot-hero.png" alt="มาสคอต BPP Connect" onerror="this.closest('.sky-hero-mascot-wrap').classList.add('mascot-missing')" />
+          <img class="sky-mascot-hero" src="./icons/mascot-hero.png?v=410" alt="มาสคอตคุณครูโรงเรียนบ้านป่าไผ่" onerror="this.closest('.sky-hero-mascot-wrap').classList.add('mascot-missing')" />
         </div>
       </div>`;
   }

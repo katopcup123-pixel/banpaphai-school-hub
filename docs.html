@@ -49,6 +49,7 @@
       touch-action: manipulation;
       overscroll-behavior: none;
       overflow: hidden;
+      overflow-x: hidden;
     }
 
     .app {
@@ -57,7 +58,7 @@
       height: 100dvh;
       display: flex;
       flex-direction: column;
-      background: var(--bg);
+      background: transparent;
     }
 
     /* Locked Frosted-Glass Header */
@@ -174,12 +175,15 @@
     .body-scroll {
       flex: 1;
       overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
       padding: 14px 16px calc(32px + env(safe-area-inset-bottom));
       scrollbar-width: none;
     }
     .body-scroll::-webkit-scrollbar { display: none; }
+
+    .topbar .btn-primary { border-radius: 999px; }
 
     /* Animated KPI Summary Strip */
     .stats-grid {
@@ -190,16 +194,22 @@
     }
     .stat-card {
       background: var(--surface);
-      border: 0.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 12px 12px 10px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--sky-shadow);
       animation: popIn 0.36s var(--spring) both;
       cursor: pointer;
-      transition: transform 0.18s var(--spring), border-color 0.2s;
+      transition: transform 0.18s var(--spring), border-color 0.2s, box-shadow 0.2s;
     }
+    .stat-card[data-grp="all"] { background: linear-gradient(155deg, rgba(224, 242, 254, 0.85), rgba(255, 255, 255, 0.92)); }
+    .stat-card[data-grp="ภายใน"] { background: linear-gradient(155deg, rgba(237, 233, 254, 0.78), rgba(255, 255, 255, 0.92)); }
+    .stat-card[data-grp="ภายนอก"] { background: linear-gradient(155deg, rgba(209, 250, 229, 0.72), rgba(255, 255, 255, 0.92)); }
+    [data-theme="dark"] .stat-card[data-grp="all"] { background: linear-gradient(155deg, rgba(30, 58, 110, 0.72), rgba(22, 32, 50, 0.88)); }
+    [data-theme="dark"] .stat-card[data-grp="ภายใน"] { background: linear-gradient(155deg, rgba(58, 38, 108, 0.68), rgba(22, 32, 50, 0.88)); }
+    [data-theme="dark"] .stat-card[data-grp="ภายนอก"] { background: linear-gradient(155deg, rgba(16, 78, 68, 0.68), rgba(22, 32, 50, 0.88)); }
     .stat-card:active { transform: scale(0.95); }
-    .stat-card.active { border-color: var(--accent); box-shadow: 0 4px 14px var(--accent-soft); }
+    .stat-card.active { border-color: var(--accent); box-shadow: 0 6px 18px var(--accent-soft); }
     .stat-label { font-size: 11.5px; color: var(--secondary); font-weight: 500; }
     .stat-num {
       font-size: 22px;
@@ -289,14 +299,15 @@
       width: 36px;
       height: 36px;
       border-radius: 999px;
-      border: 0.5px solid var(--border);
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
       display: inline-grid;
       place-items: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.18s var(--spring);
+      transition: transform 0.18s var(--spring), background 0.18s;
     }
     .btn-icon:active { transform: scale(0.92); }
     .btn-icon.spinning svg { animation: spin 0.8s linear infinite; }
@@ -406,9 +417,9 @@
       width: 100%;
       height: 44px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-strong);
       color: var(--text);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 0 13px;
       font-family: inherit;
       font-size: 16px;
@@ -425,9 +436,9 @@
     }
     .seg-opt {
       height: 40px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1.5px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-strong);
       color: var(--secondary);
       font-family: inherit;
       font-size: 13.5px;
@@ -442,9 +453,9 @@
 
     .upload-drop {
       border: 1.5px dashed var(--accent);
-      background: var(--accent-soft);
-      border-radius: 14px;
-      padding: 14px;
+      background: linear-gradient(145deg, rgba(219, 234, 254, 0.58), rgba(237, 233, 254, 0.45));
+      border-radius: 16px;
+      padding: 16px 14px;
       text-align: center;
       color: var(--accent);
       font-size: 13.5px;
@@ -452,6 +463,9 @@
       cursor: pointer;
       margin-bottom: 10px;
       display: block;
+    }
+    [data-theme="dark"] .upload-drop {
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.2), rgba(139, 92, 246, 0.16));
     }
     .upload-progress {
       height: 6px;
@@ -464,7 +478,7 @@
       display: block;
       height: 100%;
       width: 45%;
-      background: var(--accent);
+      background: linear-gradient(90deg, #3B82F6, #2563EB);
       border-radius: 999px;
       animation: indeterminate 1.1s ease-in-out infinite;
     }
@@ -474,8 +488,9 @@
     }
 
     .detail-box {
-      background: var(--bg);
-      border-radius: 14px;
+      background: var(--fill);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 12px 14px;
       font-size: 13px;
       line-height: 1.6;
@@ -497,7 +512,8 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 80;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 39, 71, 0.92);
+      backdrop-filter: blur(12px);
       color: #FFFFFF;
       font-size: 13px;
       font-weight: 600;
@@ -506,6 +522,7 @@
       display: none;
       max-width: 90vw;
       text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 39, 71, 0.24);
     }
     .toast.show { display: block; }
     .hidden { display: none !important; }
@@ -519,6 +536,7 @@
       to   { opacity: 1; transform: translateY(0); }
     }
   </style>
+  <link rel="stylesheet" href="./sky-pastel-theme.css" />
 </head>
 <body>
   <div class="app">
@@ -581,7 +599,8 @@
   <script>
     // Inherit Dark Mode & Accent Color from BPP Connect automatically
     document.documentElement.dataset.theme = localStorage.getItem("bpp_connect_theme_v1") || "light";
-    document.documentElement.style.setProperty("--accent", localStorage.getItem("bpp_connect_accent_v1") || "#007AFF");
+    const _savedAccent = localStorage.getItem("bpp_connect_accent_v1");
+    if (_savedAccent) document.documentElement.style.setProperty("--accent", _savedAccent);
 
     // Automatically read logged-in teacher from BPP Connect (NO separate login!)
     function getLoggedInTeacher() {

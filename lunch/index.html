@@ -12,6 +12,7 @@
     <script>
     (function () {
       try {
+        document.documentElement.dataset.theme = localStorage.getItem("bpp_connect_theme_v1") || "light";
         var uid = localStorage.getItem("bpp_connect_user_v1") || "";
         if (uid && !sessionStorage.getItem("banpapai_role")) {
           sessionStorage.setItem("banpapai_role", uid === "napaporn" ? "director" : "teacher");
@@ -21,6 +22,115 @@
   </script>
   <script type="module" crossorigin src="./assets/index-CjE-IUiV.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-gBCv3lUL.css">
+  <link rel="stylesheet" href="../sky-pastel-theme.css" />
+  <style id="bpp-sky-override">
+    :root {
+      --sky: #DCEEFF;
+      --sky-soft: #EEF6FF;
+      --paper: #F7FAFF;
+      --ink: var(--text);
+      --ink-sec: var(--secondary);
+      --ink-muted: var(--muted);
+      --line: var(--border);
+    }
+    html, body {
+      overflow-x: hidden;
+      background-color: var(--bg) !important;
+      background-image: var(--sky-bg-gradient) !important;
+      color: var(--text) !important;
+    }
+    .voxel-canvas {
+      background: var(--surface) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--border-strong) !important;
+      box-shadow: var(--sky-shadow-lg) !important;
+    }
+    .voxel-nav {
+      background: var(--glass) !important;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border) !important;
+    }
+    .voxel-hero { background: transparent !important; }
+    .voxel-hero-fade {
+      background: linear-gradient(90deg, var(--surface) 0%, var(--surface-soft) 32%, transparent 78%) !important;
+    }
+    .vnav-btn.active {
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+    }
+    .vnav-badge { background: linear-gradient(135deg, #3B82F6, #2563EB) !important; }
+    .voxel-tabs {
+      background: var(--fill) !important;
+      border-color: var(--border) !important;
+    }
+    .vtab-btn.active {
+      background: linear-gradient(135deg, #3B82F6, #2563EB) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24) !important;
+    }
+    .voxel-search, .year-input, .year-select {
+      background: var(--surface-strong) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+    }
+    .cal-strip, .student-bar, .ledger-summary {
+      background: var(--fill) !important;
+      border-color: var(--border) !important;
+    }
+    .cal-strip-title, .basket-title, .data-table th { color: var(--text) !important; }
+    .cal-chip, .menu-card, .basket-panel, .period-block, .pin-card, .toast {
+      background: var(--surface-strong) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+      box-shadow: var(--sky-shadow) !important;
+    }
+    .cal-chip.selected, .btn-primary {
+      background: linear-gradient(135deg, #3B82F6, #2563EB) !important;
+      border-color: transparent !important;
+      color: #FFFFFF !important;
+      box-shadow: var(--sky-btn-shadow) !important;
+    }
+    .btn-secondary {
+      background: var(--fill) !important;
+      border-color: var(--border) !important;
+      color: var(--accent) !important;
+    }
+    .menu-card.selected {
+      border-color: var(--accent) !important;
+      box-shadow: 0 10px 24px rgba(47, 128, 237, 0.22), 0 0 0 2px var(--accent-soft) !important;
+    }
+    .data-table th { background: var(--fill) !important; }
+    .data-table td { border-bottom-color: var(--sep) !important; color: var(--text) !important; }
+    [data-theme="dark"] .item-row,
+    [data-theme="dark"] .field input,
+    [data-theme="dark"] .field select,
+    [data-theme="dark"] .price-input,
+    [data-theme="dark"] .qty-btn,
+    [data-theme="dark"] .pin-input,
+    [data-theme="dark"] .chef-speech,
+    [data-theme="dark"] .actor-tag {
+      background: rgba(18, 29, 48, 0.92) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+    }
+    [data-theme="dark"] .voxel-hero-fade {
+      background: linear-gradient(90deg, rgba(16, 25, 42, 0.94) 0%, rgba(16, 25, 42, 0.72) 38%, transparent 82%) !important;
+    }
+    [data-theme="dark"] .quest-pill.sky,
+    [data-theme="dark"] .quest-pill.cream,
+    [data-theme="dark"] .quest-pill.grass,
+    [data-theme="dark"] .drive-pill,
+    [data-theme="dark"] .doc-stamp {
+      background: var(--fill) !important;
+      color: #93C5FD !important;
+      border-color: var(--border) !important;
+    }
+    @media print {
+      html, body, .voxel-canvas { background: #FFFFFF !important; background-image: none !important; color: #000000 !important; box-shadow: none !important; }
+    }
+  </style>
 </head>
 <body>
   <div id="app"></div>

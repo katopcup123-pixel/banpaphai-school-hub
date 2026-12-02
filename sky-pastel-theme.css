@@ -1,0 +1,508 @@
+/* ==========================================================================
+   BPP Connect — Shared Sky Pastel Daylight + Midnight Twilight Theme (v4.1)
+   Designed to harmonize all 15 BPP Connect sub-system pages with Home v4.0
+   ========================================================================== */
+
+:root {
+  /* Core Sky Pastel Daylight Palette */
+  --sky-blue: #2F80ED;
+  --sky-blue-deep: #2563EB;
+  --sky-blue-bright: #3B82F6;
+  --sky-lavender: #8B5CF6;
+  --sky-apricot: #F59E0B;
+  --sky-mint: #10B981;
+  --sky-coral: #FF5C5C;
+
+  /* Shared Page Tokens (matches sub-pages & Home v4.0) */
+  --bg: #EEF6FF;
+  --sky-bg-gradient:
+    radial-gradient(62% 46% at 12% 8%, rgba(186, 224, 255, 0.72) 0%, transparent 72%),
+    radial-gradient(54% 44% at 88% 12%, rgba(226, 217, 255, 0.56) 0%, transparent 70%),
+    radial-gradient(52% 46% at 84% 88%, rgba(255, 237, 213, 0.58) 0%, transparent 72%),
+    radial-gradient(50% 42% at 10% 82%, rgba(209, 250, 229, 0.36) 0%, transparent 70%),
+    linear-gradient(165deg, #D8ECFF 0%, #EEF6FF 38%, #F7FAFF 74%, #FFF9F2 100%);
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --surface-soft: rgba(244, 249, 255, 0.84);
+  --glass: rgba(244, 249, 255, 0.82);
+  --fill: rgba(219, 234, 254, 0.62);
+  --border: rgba(147, 197, 253, 0.35);
+  --border-strong: rgba(147, 197, 253, 0.55);
+  --sep: rgba(59, 130, 246, 0.14);
+
+  /* Typography & Ink */
+  --text: #0F2747;
+  --secondary: #5B708B;
+  --muted: #7C92AE;
+
+  /* Accent & Semantic Tokens */
+  --accent: #2F80ED;
+  --accent-soft: rgba(47, 128, 237, 0.12);
+  --blue: #2F80ED;
+  --purple: #8B5CF6;
+  --amber: #F59E0B;
+  --emerald: #10B981;
+  --green: #10B981;
+  --teal: #0EA5A4;
+  --rose: #FF5C5C;
+  --red: #EF4444;
+  --danger: #FF5C5C;
+  --danger-soft: rgba(255, 92, 92, 0.12);
+
+  /* Elevation, Radii & Motion */
+  --sky-shadow: 0 8px 24px rgba(59, 130, 246, 0.08);
+  --sky-shadow-lg: 0 12px 30px rgba(47, 128, 237, 0.14);
+  --sky-btn-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+  --sky-radius: 22px;
+  --sky-radius-sm: 16px;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Midnight Twilight Sky — Dark Theme */
+[data-theme="dark"] {
+  --bg: #0B1220;
+  --sky-bg-gradient:
+    radial-gradient(60% 45% at 15% 10%, rgba(37, 99, 235, 0.22) 0%, transparent 72%),
+    radial-gradient(52% 44% at 86% 16%, rgba(139, 92, 246, 0.18) 0%, transparent 70%),
+    radial-gradient(50% 46% at 80% 88%, rgba(14, 165, 233, 0.14) 0%, transparent 72%),
+    linear-gradient(165deg, #0D1628 0%, #0B1220 48%, #090F1B 100%);
+  --surface: rgba(22, 32, 50, 0.84);
+  --surface-strong: rgba(24, 36, 58, 0.95);
+  --surface-soft: rgba(16, 25, 42, 0.84);
+  --glass: rgba(13, 22, 40, 0.82);
+  --fill: rgba(148, 197, 255, 0.13);
+  --border: rgba(148, 197, 255, 0.18);
+  --border-strong: rgba(148, 197, 255, 0.3);
+  --sep: rgba(148, 197, 255, 0.14);
+
+  --text: #F1F5F9;
+  --secondary: #9BB0CC;
+  --muted: #7C93B2;
+
+  --accent: #60A5FA;
+  --accent-soft: rgba(96, 165, 250, 0.18);
+  --blue: #60A5FA;
+  --purple: #A78BFA;
+  --amber: #FBBF24;
+  --emerald: #34D399;
+  --green: #34D399;
+  --teal: #2DD4BF;
+  --rose: #FB7185;
+  --red: #F87171;
+  --danger: #FB7185;
+  --danger-soft: rgba(251, 113, 133, 0.18);
+
+  --sky-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+  --sky-shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.48);
+  --sky-btn-shadow: 0 6px 18px rgba(37, 99, 235, 0.34);
+}
+
+/* Base Canvas */
+html,
+body {
+  background-color: var(--bg);
+  background-image: var(--sky-bg-gradient);
+  background-attachment: fixed;
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sky-page {
+  min-height: 100dvh;
+  background: transparent;
+  color: var(--text);
+}
+
+/* Translucent Sky-Glass Topbar */
+.topbar,
+.sky-header {
+  background: var(--glass);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 18px rgba(59, 130, 246, 0.06);
+}
+
+.topbar h1,
+.topbar-title,
+.sky-header h1 {
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.sub-line,
+.user-sub,
+.topbar-sub {
+  color: var(--secondary);
+}
+
+/* Frosted Cloud-White Cards */
+.card,
+.doc-card,
+.menu-tile,
+.sky-card {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--sky-radius);
+  box-shadow: var(--sky-shadow);
+}
+
+.stat-card,
+.kpi-card,
+.kpi-box,
+.form-tile,
+.sky-card-soft {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--sky-shadow);
+}
+
+.menu-tile,
+.form-tile,
+.doc-card {
+  transition: transform 0.22s var(--spring), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.menu-tile:active,
+.form-tile:active,
+.doc-card:active {
+  transform: scale(0.975);
+}
+
+/* Pill Segmented Tabs */
+.seg-bar,
+.seg-tabs,
+.segmented,
+.scope-seg,
+.sky-seg {
+  background: var(--fill);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.seg-btn,
+.seg-tab,
+.scope-btn,
+.sky-seg-btn {
+  border-radius: 999px;
+  color: var(--secondary);
+  transition: background 0.2s var(--ease), color 0.18s var(--ease), box-shadow 0.2s var(--ease), transform 0.18s var(--spring);
+}
+
+.seg-btn.active,
+.seg-tab.active,
+.scope-btn.active,
+.sky-seg-btn.active {
+  background: var(--surface-strong);
+  color: var(--accent);
+  box-shadow: 0 4px 12px rgba(47, 128, 237, 0.14);
+}
+
+/* Filter Pills & Badges */
+.cat-pill,
+.yr-pill,
+.grade-pill,
+.date-pill,
+.sky-pill {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.18s var(--spring), background 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+.cat-pill.active,
+.yr-pill.active,
+.grade-pill.active,
+.sky-pill.active {
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+}
+
+/* Pastel Tinted Utility Pills */
+.sky-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+
+.sky-pill-sky      { background: rgba(219, 234, 254, 0.78); color: #1D4ED8; border-color: rgba(147, 197, 253, 0.55); }
+.sky-pill-lavender { background: rgba(237, 233, 254, 0.82); color: #6D28D9; border-color: rgba(196, 181, 253, 0.55); }
+.sky-pill-apricot  { background: rgba(254, 243, 199, 0.85); color: #B45309; border-color: rgba(252, 211, 77, 0.55); }
+.sky-pill-mint     { background: rgba(209, 250, 229, 0.82); color: #047857; border-color: rgba(110, 231, 183, 0.55); }
+.sky-pill-coral    { background: rgba(254, 226, 226, 0.82); color: #B91C1C; border-color: rgba(252, 165, 165, 0.55); }
+
+[data-theme="dark"] .sky-pill-sky      { background: rgba(37, 99, 235, 0.24); color: #93C5FD; border-color: rgba(96, 165, 250, 0.32); }
+[data-theme="dark"] .sky-pill-lavender { background: rgba(139, 92, 246, 0.24); color: #DDD6FE; border-color: rgba(167, 139, 250, 0.32); }
+[data-theme="dark"] .sky-pill-apricot  { background: rgba(245, 158, 11, 0.22); color: #FDE68A; border-color: rgba(251, 191, 36, 0.32); }
+[data-theme="dark"] .sky-pill-mint     { background: rgba(16, 185, 129, 0.22); color: #A7F3D0; border-color: rgba(52, 211, 153, 0.32); }
+[data-theme="dark"] .sky-pill-coral    { background: rgba(255, 92, 92, 0.22); color: #FECACA; border-color: rgba(251, 113, 133, 0.32); }
+
+/* Tactile Sky Buttons */
+.btn-primary,
+.sky-btn-primary {
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 14px;
+  box-shadow: var(--sky-btn-shadow);
+  transition: transform 0.2s var(--spring), box-shadow 0.2s var(--ease), filter 0.18s var(--ease);
+}
+
+.btn-primary:hover,
+.sky-btn-primary:hover {
+  filter: brightness(1.04);
+}
+
+.btn-primary:active,
+.sky-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-soft,
+.sky-btn-soft {
+  background: var(--fill);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform 0.18s var(--spring), background 0.18s var(--ease);
+}
+
+.btn-soft:active,
+.sky-btn-soft:active {
+  transform: scale(0.97);
+}
+
+.btn-ico,
+.icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+  transition: transform 0.18s var(--spring), background 0.18s var(--ease);
+}
+
+.btn-ico:active,
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* Pure-White Pill Search Inputs & Form Controls */
+.search-input,
+.sky-search {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 16px;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.08);
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s var(--ease);
+}
+
+.search-input:focus,
+.sky-search:focus,
+.sky-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 18px rgba(47, 128, 237, 0.14);
+}
+
+.sky-input {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  font-size: 16px;
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-color: var(--border);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Prevent iOS Safari auto-zoom on mobile inputs while keeping official print sheets untouched */
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Frosted Sheets, Modals & Soft Pastel Tables */
+.sheet,
+.sheet-card,
+.modal-box,
+.sky-sheet {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--sky-shadow-lg);
+  color: var(--text);
+}
+
+.sky-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.sky-table th {
+  background: var(--fill);
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+
+.sky-table td {
+  border-bottom: 1px solid var(--sep);
+  color: var(--text);
+}
+
+.sky-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sky-divider {
+  height: 1px;
+  background: var(--sep);
+  border: none;
+  margin: 12px 0;
+}
+
+/* Dark Theme Fine-Tuning */
+[data-theme="dark"] .topbar,
+[data-theme="dark"] .sky-header {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+}
+
+[data-theme="dark"] .seg-btn.active,
+[data-theme="dark"] .seg-tab.active,
+[data-theme="dark"] .scope-btn.active,
+[data-theme="dark"] .sky-seg-btn.active {
+  background: rgba(37, 99, 235, 0.28);
+  color: #93C5FD;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .sky-search,
+[data-theme="dark"] .sky-input {
+  background: rgba(18, 29, 48, 0.92);
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .sky-btn-primary {
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  color: #FFFFFF;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .menu-tile,
+  .form-tile,
+  .doc-card,
+  .seg-btn,
+  .seg-tab,
+  .scope-btn,
+  .cat-pill,
+  .yr-pill,
+  .grade-pill,
+  .btn-primary,
+  .btn-soft,
+  .btn-ico,
+  .icon-btn {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   CRITICAL PRINT PROTECTION — Crisp Official White-Paper A4 PDFs
+   Ensures student-care, leave, saraban, executive, scores, attendance,
+   supervision, and ebudget print/export pure #000000 ink on pure #FFFFFF A4.
+   ========================================================================== */
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --bg: #FFFFFF !important;
+    --surface: #FFFFFF !important;
+    --surface-strong: #FFFFFF !important;
+    --surface-soft: #FFFFFF !important;
+    --glass: #FFFFFF !important;
+    --fill: transparent !important;
+    --border: #000000 !important;
+    --sep: #CCCCCC !important;
+    --text: #000000 !important;
+    --secondary: #000000 !important;
+    --muted: #333333 !important;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .card,
+  .stat-card,
+  .kpi-card,
+  .kpi-box,
+  .doc-card,
+  .menu-tile,
+  .form-tile,
+  .sky-card,
+  .sky-card-soft,
+  .sky-sheet,
+  .sky-table,
+  .topbar,
+  .sky-header {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+}

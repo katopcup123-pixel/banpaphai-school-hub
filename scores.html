@@ -132,6 +132,50 @@
       .report-paper { box-shadow: none; border: none; padding: 0; border-radius: 0; }
     }
   </style>
+  <link rel="stylesheet" href="./sky-pastel-theme.css" />
+  <style id="bpp-sky-override">
+    html, body { overflow-x: hidden; }
+    .select-field, .sc-in {
+      background: var(--surface-strong);
+      border-color: var(--border);
+      border-radius: 13px;
+      color: var(--text);
+    }
+    .sc-in { font-size: 16px; }
+    .sc-total {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 5px 14px rgba(16, 185, 129, 0.24);
+    }
+    table.sum-table thead th {
+      background: var(--fill);
+      color: var(--text);
+    }
+    .toast {
+      background: rgba(15, 39, 71, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .report-paper,
+    [data-theme="dark"] .report-paper {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      border: 1px solid #E5E7EB;
+    }
+    .report-paper * { color: #000000 !important; }
+    @media print {
+      .topbar, .no-print, .toast, #viewEntry, #viewSummary { display: none !important; }
+      #viewReport { display: block !important; }
+      .report-paper { border: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+    }
+  </style>
 </head>
 <body>
   <div class="app">

@@ -896,7 +896,99 @@
     .sup-mobile-bottombar .nav-pill .mb-ico { font-size: 17px; line-height: 1; }
   }
 </style>
-
+  <link rel="stylesheet" href="./sky-pastel-theme.css" />
+  <style id="bpp-sky-override">
+    :root {
+      --bg-app: transparent;
+      --bg-card: var(--surface);
+      --border-soft: var(--border);
+      --ink-primary: var(--text);
+      --ink-secondary: var(--secondary);
+      --ink-muted: var(--muted);
+      --blue: var(--sky-blue);
+      --shadow-card: var(--sky-shadow);
+      --radius-card: 20px;
+      --radius-sm: 12px;
+    }
+    html, body { overflow-x: hidden; }
+    .lector-sidebar {
+      background: var(--glass);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border-right: 1px solid var(--border);
+    }
+    .sidebar-brand {
+      background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 55%, #8B5CF6 100%);
+      box-shadow: 0 4px 16px rgba(47, 128, 237, 0.22);
+    }
+    .nav-pill:hover { background: var(--fill); color: var(--text); }
+    .nav-pill.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 14px 14px 0;
+    }
+    .nav-pill.active::before { background: linear-gradient(180deg, #3B82F6, #2563EB); }
+    .lector-topbar {
+      background: var(--glass);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.06);
+    }
+    .mobile-menu-btn, .year-select, .form-control {
+      background-color: var(--surface-strong);
+      border-color: var(--border);
+      color: var(--text);
+      border-radius: 12px;
+    }
+    .glass-card, .progress-card, .day-detail-box, .rubric-item {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--sky-shadow);
+      color: var(--text);
+    }
+    .btn { border-radius: 13px; }
+    .btn-pink, .btn-bamboo {
+      background: linear-gradient(135deg, #3B82F6, #2563EB);
+      color: #FFFFFF;
+      box-shadow: var(--sky-btn-shadow);
+    }
+    .btn-ghost {
+      background: var(--fill);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .sub-tabs { background: var(--fill); border: 1px solid var(--border); border-radius: 999px; padding: 4px; }
+    .sub-tab-btn { border-radius: 999px; color: var(--secondary); }
+    .sub-tab-btn.active { background: var(--surface-strong); color: var(--accent); box-shadow: 0 3px 10px rgba(47, 128, 237, 0.14); }
+    .data-table th { background: var(--fill); color: var(--text); border-bottom-color: var(--border); }
+    .data-table td { border-bottom-color: var(--sep); color: var(--text); }
+    .cal-cell { background: var(--surface-strong); border-color: var(--border); color: var(--text); border-radius: 12px; }
+    .cal-cell.selected { background: linear-gradient(135deg, #3B82F6, #2563EB); color: #FFFFFF; border-color: transparent; }
+    .score-btn { background: var(--surface-strong); border-color: var(--border); color: var(--text); border-radius: 10px; }
+    .live-summary-bar { background: var(--surface-strong); border: 1px solid var(--border); border-radius: 16px; color: var(--text); }
+    .sup-mobile-bottombar {
+      background: var(--glass);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 22px rgba(47, 128, 237, 0.1);
+    }
+    .sup-mobile-bottombar .nav-pill { color: var(--secondary); }
+    .sup-mobile-bottombar .nav-pill.active { color: var(--accent) !important; background: var(--accent-soft) !important; }
+    [data-theme="dark"] .progress-title { color: var(--text); }
+    [data-theme="dark"] .progress-step { color: var(--secondary); }
+    [data-theme="dark"] .progress-bar-track { background: var(--fill); }
+    @media print {
+      .lector-layout, #login-overlay, .toast-container, .progress-overlay, .no-print, .sup-mobile-bottombar { display: none !important; }
+      #print-area { display: block !important; background: #FFFFFF !important; color: #000000 !important; }
+      .official-doc, .official-doc * { color: #000000 !important; }
+    }
+  </style>
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("bpp_connect_theme_v1") || "light"; } catch (_) {}
+  </script>
 </head>
 <body>
   <div class="lector-layout">

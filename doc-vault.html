@@ -66,8 +66,8 @@
     .scope-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 5px rgba(0,0,0,0.08); }
 
     .search-input {
-      width: 100%; height: 38px; border: none; background: var(--fill); color: var(--text);
-      border-radius: 12px; padding: 0 12px; font-family: inherit; font-size: 16px;
+      width: 100%; height: 40px; border: 1px solid var(--border); background: var(--surface-strong); color: var(--text);
+      border-radius: 999px; padding: 0 16px; font-family: inherit; font-size: 16px;
       margin-top: 10px; outline: none;
     }
     .body-scroll {
@@ -81,7 +81,7 @@
     }
     .cat-bar::-webkit-scrollbar { display: none; }
     .cat-pill {
-      flex-shrink: 0; border: 0.5px solid var(--border); background: var(--surface); color: var(--text);
+      flex-shrink: 0; border: 1px solid var(--border); background: var(--surface); color: var(--text);
       font-family: inherit; font-size: 12px; font-weight: 600;
       padding: 7px 12px; border-radius: 999px; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px;
@@ -94,44 +94,55 @@
     .cat-pill.active .cat-cnt { background: rgba(255,255,255,0.25); color: #FFF; }
 
     .doc-card {
-      background: var(--surface); border: 0.5px solid var(--border);
-      border-radius: 18px; padding: 13px 14px; margin-bottom: 10px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 14px 15px; margin-bottom: 10px;
+      box-shadow: var(--sky-shadow);
     }
     .doc-top { display: flex; align-items: flex-start; gap: 11px; }
     .doc-ico {
-      width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
-      font-size: 19px; flex-shrink: 0; background: var(--accent-soft);
+      width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+      font-size: 20px; flex-shrink: 0;
+      background: linear-gradient(145deg, rgba(219, 234, 254, 0.9), rgba(237, 233, 254, 0.82));
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .doc-ico {
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.28), rgba(139, 92, 246, 0.24));
     }
     .doc-info { flex: 1; min-width: 0; }
     .doc-cat-badge {
-      display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px;
+      display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 9px;
       border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 4px;
     }
     .doc-title { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.35; word-break: break-word; }
     .doc-meta { font-size: 11.5px; color: var(--secondary); margin-top: 3px; }
     .doc-actions { display: flex; gap: 7px; margin-top: 10px; }
     .btn-view {
-      flex: 1; border: none; background: var(--accent); color: #FFF;
+      flex: 1; border: none; background: linear-gradient(135deg, #3B82F6, #2563EB); color: #FFF;
       font-family: inherit; font-size: 12.5px; font-weight: 600;
-      padding: 8px 12px; border-radius: 11px; cursor: pointer;
+      padding: 9px 12px; border-radius: 13px; cursor: pointer;
+      box-shadow: var(--sky-btn-shadow);
+      transition: transform 0.18s var(--spring), filter 0.18s;
     }
     .btn-view:active { transform: scale(0.97); }
     .btn-del {
-      border: none; background: rgba(239, 68, 68, 0.12); color: #DC2626;
+      border: 1px solid rgba(255, 92, 92, 0.22); background: var(--danger-soft); color: var(--danger);
       font-family: inherit; font-size: 12px; font-weight: 600;
-      padding: 8px 12px; border-radius: 11px; cursor: pointer;
+      padding: 9px 12px; border-radius: 13px; cursor: pointer;
+      transition: transform 0.18s var(--spring);
     }
+    .btn-del:active { transform: scale(0.96); }
     .empty {
       text-align: center; padding: 42px 18px; color: var(--secondary); font-size: 13.5px; line-height: 1.6;
     }
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.92); color: #FFF; font-size: 13px; font-weight: 600;
+      background: rgba(15, 39, 71, 0.92); backdrop-filter: blur(12px); color: #FFF; font-size: 13px; font-weight: 600;
       padding: 10px 18px; border-radius: 999px; display: none; z-index: 95;
+      box-shadow: 0 8px 24px rgba(15, 39, 71, 0.24);
     }
     .toast.show { display: block; }
   </style>
+  <link rel="stylesheet" href="./sky-pastel-theme.css" />
 </head>
 <body>
   <div class="app">

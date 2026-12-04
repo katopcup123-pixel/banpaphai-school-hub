@@ -551,6 +551,7 @@
               updatedAt: parsed.updatedAt || 0,
               years: Array.isArray(parsed.years) && parsed.years.length ? parsed.years : defaultYears,
               docYearOverrides: parsed.docYearOverrides || {},
+              deletedIds: parsed.deletedIds || {},
               received: parsed.received || [],
               sent: parsed.sent || [],
               reservations: parsed.reservations || []
@@ -558,9 +559,9 @@
           }
         }
         const old = JSON.parse(localStorage.getItem(LEGACY_KEY) || "[]");
-        return { updatedAt: 0, years: defaultYears, docYearOverrides: {}, received: Array.isArray(old) ? old : [], sent: [], reservations: [] };
+        return { updatedAt: 0, years: defaultYears, docYearOverrides: {}, deletedIds: {}, received: Array.isArray(old) ? old : [], sent: [], reservations: [] };
       } catch (_) {
-        return { updatedAt: 0, years: defaultYears, docYearOverrides: {}, received: [], sent: [], reservations: [] };
+        return { updatedAt: 0, years: defaultYears, docYearOverrides: {}, deletedIds: {}, received: [], sent: [], reservations: [] };
       }
     })();
 
@@ -663,6 +664,30 @@
       if (!db.years.includes(String(y))) db.years.push(String(y));
     }
 
+    async function uploadSarabanFileToDrive(file, title, group, category) {
+      const apiUrl = getDocsApiUrl();
+      if (!file || !apiUrl || file.size > 18 * 1024 * 1024) return "";
+      const payload = {
+        action: "addDoc",
+        group,
+        category,
+        title,
+        author: currentUser.name,
+        fileName: file.name,
+        mimeType: file.type || "application/pdf",
+        base64Data: await readFileBase64(file),
+        notify: false
+      };
+      const res = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+      const json = await res.json();
+      if (!json || !json.ok) throw new Error((json && json.error) || "upload_failed");
+      if (json.doc) {
+        adminDocs.list = [json.doc, ...adminDocs.list];
+        writeAdminDocsCache();
+      }
+      return json.fileUrl || (json.doc && json.doc.fileUrl) || "";
+    }
+
     function saveDb() {
       db.updatedAt = Date.now();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (_) {}
@@ -672,7 +697,16 @@
           method: "POST",
           headers: { "Content-Type": "text/plain" },
           body: JSON.stringify({ action: "save_kv", key: STORAGE_KEY, value: db })
-        }).catch(() => {});
+        })
+          .then((r) => r.json())
+          .then((json) => {
+            if (json && json.ok && json.value && window.BPP_SARABAN && window.BPP_SARABAN.mergeSarabanDb) {
+              db = window.BPP_SARABAN.mergeSarabanDb(db, json.value);
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (_) {}
+              render();
+            }
+          })
+          .catch(() => {});
       }
       updateTabCounts();
       renderYearBar();
@@ -694,16 +728,11 @@
       fetch(`${apiUrl}?action=get_kv&key=${encodeURIComponent(STORAGE_KEY)}`, { cache: "no-store" })
         .then((r) => r.json())
         .then((json) => {
-          if (json && json.ok && json.value && (json.value.updatedAt || 0) > (db.updatedAt || 0)) {
-            db = {
-              updatedAt: json.value.updatedAt || Date.now(),
-              years: Array.isArray(json.value.years) && json.value.years.length ? json.value.years : db.years,
-              docYearOverrides: json.value.docYearOverrides || {},
-              received: Array.isArray(json.value.received) ? json.value.received : [],
-              sent: Array.isArray(json.value.sent) ? json.value.sent : [],
-              reservations: Array.isArray(json.value.reservations) ? json.value.reservations : []
-            };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+          if (json && json.ok && json.value) {
+            db = (window.BPP_SARABAN && window.BPP_SARABAN.mergeSarabanDb)
+              ? window.BPP_SARABAN.mergeSarabanDb(db, json.value)
+              : { ...db, ...json.value };
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (_) {}
             render();
           }
         })
@@ -717,6 +746,7 @@
       rawText: "",
       previewDataUrl: "",
       fileName: "",
+      currentFile: null,
       readMethod: "",
       recQuery: "",
       recType: "ทั้งหมด",
@@ -864,7 +894,7 @@
 
     async function handleFileUpload(file) {
       if (!file) return;
-      ui.fileName = file.name; ui.previewDataUrl = ""; ui.rawText = ""; ui.readMethod = "";
+      ui.currentFile = file; ui.fileName = file.name; ui.previewDataUrl = ""; ui.rawText = ""; ui.readMethod = "";
       const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
       try {
         let fullCanvas = null;
@@ -1017,6 +1047,7 @@
           <textarea class="textarea-field" id="fSubject" rows="2" placeholder="ชื่อเรื่องหนังสือราชการ">${escHtml(p.subject || "")}</textarea>
           <label class="lbl"><span>เรียน / ถึงใคร</span>${tag("to")}</label>
           <input class="field" id="fTo" placeholder="เช่น ผู้อำนวยการโรงเรียนบ้านป่าไผ่" value="${escHtml(p.to)}" />
+          ${ui.currentFile ? `<label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0 10px"><input type="checkbox" id="fUploadDriveChk" checked /> ☁️ อัปโหลดไฟล์ต้นเรื่องขึ้น Google Drive อัตโนมัติ (${escHtml(ui.currentFile.name)})</label>` : ""}
           <button type="button" class="btn-primary" id="saveReceivedBtn">📥 ลงทะเบียนรับ ปี ${targetYear} (เลขรับ ${nextReceiveNo(targetYear)})</button>
           ${ui.rawText ? `
             <details class="raw-box">
@@ -1075,6 +1106,7 @@
                       ${r.urgency && r.urgency !== "ปกติ" ? `<span class="badge red">${escHtml(r.urgency)}</span>` : ""}
                       <strong>${escHtml(r.subject || "-")}</strong>
                       <div class="meta">เรียน: ${escHtml(r.to || "-")}</div>
+                      ${r.fileUrl ? `<div style="margin-top:4px"><a class="btn-soft" href="${escHtml(r.fileUrl)}" target="_blank" rel="noopener">📄 ไฟล์ ↗</a></div>` : ""}
                     </td>
                     <td>
                       ${r.endorseNote ? `<div>${escHtml(r.endorseNote)}</div><div class="meta">มอบหมาย: ${escHtml(r.assignedTo || "-")}</div>` : `<span class="badge amber">รอ ผอ.เกษียณ</span>`}
@@ -1132,7 +1164,10 @@
                     <td>โรงเรียนบ้านป่าไผ่<br><span class="meta">ถึง: ${escHtml(s.to || "-")}</span></td>
                     <td><strong>${escHtml(s.subject || "-")}</strong></td>
                     <td>${escHtml(s.requestedBy || "-")}<br><span class="meta">อนุมัติ: ${escHtml(s.approvedBy || "-")}</span></td>
-                    <td><button type="button" class="btn-soft danger" data-del-sent="${escHtml(s.id)}">ลบ</button></td>
+                    <td style="white-space:nowrap">
+                      ${s.fileUrl ? `<a class="btn-soft" href="${escHtml(s.fileUrl)}" target="_blank" rel="noopener">📄 ไฟล์ ↗</a> ` : ""}
+                      <button type="button" class="btn-soft danger" data-del-sent="${escHtml(s.id)}">ลบ</button>
+                    </td>
                   </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--secondary)">ยังไม่มีรายการในทะเบียนส่ง (${yrTitle})</td></tr>`}
               </tbody>
             </table>
@@ -1420,9 +1455,11 @@
         resItem.assignedNo = assignedNo;
         resItem.approvedBy = currentUser.shortName || currentUser.name;
         resItem.approvedAt = new Date().toLocaleString("th-TH");
+        resItem.updatedAt = Date.now();
 
         db.sent.unshift({
           id: "sent-" + Date.now(),
+          updatedAt: Date.now(),
           sentNo: assignedNo,
           year: itemYr,
           reserveTypeId: resItem.reserveTypeId,
@@ -1464,25 +1501,47 @@
         <input class="field" id="dsTo" placeholder="เช่น ผอ.สพป.นครราชสีมา เขต 4" />
         <label class="lbl"><span>เรื่อง</span></label>
         <input class="field" id="dsSubj" placeholder="ชื่อเรื่องหนังสือส่ง" />
+        <label class="dropzone" style="padding:10px;margin-bottom:8px">
+          <strong id="dsFileLbl" style="font-size:12.5px">📎 แนบไฟล์หนังสือส่งขึ้น Google Drive (ไม่บังคับ)</strong>
+          <input type="file" id="dsFile" accept=".pdf,.doc,.docx,image/*" class="hidden" />
+        </label>
         <button type="button" class="btn-primary" id="dsSaveBtn">💾 บันทึกลงทะเบียนส่ง</button>
         <button type="button" class="btn-soft" id="dsCloseBtn" style="width:100%;margin-top:8px">ยกเลิก</button>
       `);
+      let dsChosenFile = null;
+      document.getElementById("dsFile").onchange = (e) => {
+        dsChosenFile = e.target.files && e.target.files[0];
+        if (dsChosenFile) document.getElementById("dsFileLbl").textContent = `เลือกแล้ว: ${dsChosenFile.name}`;
+      };
       document.getElementById("dsType").onchange = (e) => { document.getElementById("dsNo").value = nextSentNo(e.target.value, yr); };
       document.getElementById("dsCloseBtn").onclick = closeSheet;
-      document.getElementById("dsSaveBtn").onclick = () => {
+      document.getElementById("dsSaveBtn").onclick = async () => {
         const subject = document.getElementById("dsSubj").value.trim();
         if (!subject) { showToast("กรุณากรอกชื่อเรื่อง"); return; }
         const tid = document.getElementById("dsType").value;
         const rt = RESERVE_TYPES.find((x) => x.id === tid) || RESERVE_TYPES[0];
+        const sentNoVal = document.getElementById("dsNo").value.trim() || nextSentNo(tid, yr);
+        const btn = document.getElementById("dsSaveBtn");
+        let uploadedUrl = "";
+        if (dsChosenFile && getDocsApiUrl()) {
+          btn.disabled = true; btn.textContent = "กำลังอัปโหลดไฟล์ขึ้น Google Drive...";
+          try {
+            uploadedUrl = await uploadSarabanFileToDrive(dsChosenFile, `[${sentNoVal}] ${subject}`, "ภายใน", "สารบรรณหนังสือส่ง");
+          } catch (_) {
+            showToast("บันทึกเลขส่งแล้ว (อัปโหลดไฟล์ไม่สำเร็จ)");
+          }
+        }
         db.sent.unshift({
           id: "sent-" + Date.now(),
-          sentNo: document.getElementById("dsNo").value.trim() || nextSentNo(tid, yr),
+          updatedAt: Date.now(),
+          sentNo: sentNoVal,
           year: yr,
           reserveTypeId: tid,
           docType: rt.label.split(" ")[0],
           docDate: document.getElementById("dsDate").value.trim() || thaiDateToday(),
           to: document.getElementById("dsTo").value.trim() || "-",
           subject,
+          fileUrl: uploadedUrl,
           requestedBy: currentUser.shortName || currentUser.name,
           approvedBy: currentUser.shortName || currentUser.name
         });
@@ -1515,7 +1574,7 @@
       document.getElementById("enSaveBtn").onclick = () => {
         const note = document.getElementById("enNote").value.trim() || document.getElementById("enPreset").value;
         const [assignId, assignName] = document.getElementById("enAssign").value.split("|");
-        rec.endorseNote = note; rec.assignedTo = assignName; rec.status = "endorsed";
+        rec.endorseNote = note; rec.assignedTo = assignName; rec.status = "endorsed"; rec.updatedAt = Date.now();
         saveDb();
         const notifyIds = assignId === "all" ? staff.map((u) => u.id) : [assignId];
         sendPushNotify(notifyIds, `✍️ ผอ.เกษียณหนังสือ (${rec.receiveNo})`, `${rec.subject} — ${note}`);
@@ -1607,16 +1666,30 @@
       if (aiBtn) aiBtn.onclick = openGeminiSettingsSheet;
 
       const saveRecBtn = document.getElementById("saveReceivedBtn");
-      if (saveRecBtn) saveRecBtn.onclick = () => {
+      if (saveRecBtn) saveRecBtn.onclick = async () => {
         const subject = document.getElementById("fSubject").value.trim();
         if (!subject) { showToast("กรุณากรอกหรืออัปโหลดไฟล์เพื่ออ่านชื่อเรื่องก่อน"); return; }
         const docDateVal = document.getElementById("fDocDate").value.trim();
         const yearVal = window.BPP_SARABAN.extractThaiYear(docDateVal) || targetYearForNew();
         ensureYearExists(yearVal);
+        const recNo = nextReceiveNo(yearVal);
+        const wantDrive = document.getElementById("fUploadDriveChk") ? document.getElementById("fUploadDriveChk").checked : false;
+        let uploadedUrl = "";
+        let driveWarn = false;
+        if (ui.currentFile && wantDrive && getDocsApiUrl()) {
+          saveRecBtn.disabled = true;
+          saveRecBtn.textContent = "กำลังอัปโหลดต้นเรื่องขึ้น Google Drive...";
+          try {
+            uploadedUrl = await uploadSarabanFileToDrive(ui.currentFile, `[${recNo}] ${subject}`, "ภายนอก", "สารบรรณหนังสือรับ");
+          } catch (_) {
+            driveWarn = true;
+          }
+        }
         const rec = {
           id: "rec-" + Date.now(),
+          updatedAt: Date.now(),
           year: yearVal,
-          receiveNo: nextReceiveNo(yearVal),
+          receiveNo: recNo,
           receivedDate: thaiDateToday(),
           docType: document.getElementById("fDocType").value,
           urgency: document.getElementById("fUrgency").value,
@@ -1625,6 +1698,7 @@
           docDate: docDateVal,
           subject,
           to: document.getElementById("fTo").value.trim(),
+          fileUrl: uploadedUrl,
           status: "pending",
           endorseNote: "",
           assignedTo: ""
@@ -1633,8 +1707,10 @@
         ui.activeYear = yearVal;
         saveDb();
         sendPushNotify(["napaporn"], `📥 หนังสือรับใหม่ (${rec.receiveNo})`, `${rec.subject} — รอ ผอ.เกษียณ`);
-        ui.parsed = null; ui.rawText = ""; ui.previewDataUrl = ""; ui.fileName = ""; ui.readMethod = "";
-        ui.tab = "received"; showToast(`ลงทะเบียนรับที่ ${rec.receiveNo} แล้ว!`); render();
+        ui.parsed = null; ui.rawText = ""; ui.previewDataUrl = ""; ui.fileName = ""; ui.currentFile = null; ui.readMethod = "";
+        ui.tab = "received";
+        showToast(driveWarn ? "ลงทะเบียนรับแล้ว (อัปโหลด Drive ไม่สำเร็จ)" : `ลงทะเบียนรับที่ ${rec.receiveNo}${uploadedUrl ? " + เก็บไฟล์ลง Drive" : ""} แล้ว!`);
+        render();
       };
 
       const goScan = document.getElementById("goScanBtn");
@@ -1656,10 +1732,10 @@
         b.onclick = () => { const r = db.received.find((x) => x.id === b.dataset.endorse); if (r) openEndorseSheet(r); };
       });
       document.querySelectorAll("[data-ack]").forEach((b) => {
-        b.onclick = () => { const r = db.received.find((x) => x.id === b.dataset.ack); if (r) { r.status = "ack"; saveDb(); showToast("บันทึกการรับทราบแล้ว"); render(); } };
+        b.onclick = () => { const r = db.received.find((x) => x.id === b.dataset.ack); if (r) { r.status = "ack"; r.updatedAt = Date.now(); saveDb(); showToast("บันทึกการรับทราบแล้ว"); render(); } };
       });
       document.querySelectorAll("[data-del-rec]").forEach((b) => {
-        b.onclick = () => { if (!confirm("ลบรายการนี้ออกจากทะเบียนรับ?")) return; db.received = db.received.filter((x) => x.id !== b.dataset.delRec); saveDb(); render(); };
+        b.onclick = () => { if (!confirm("ลบรายการนี้ออกจากทะเบียนรับ?")) return; db.deletedIds = db.deletedIds || {}; db.deletedIds[b.dataset.delRec] = Date.now(); db.received = db.received.filter((x) => x.id !== b.dataset.delRec); saveDb(); render(); };
       });
 
       const sentSearch = document.getElementById("sentSearchIn");
@@ -1676,7 +1752,7 @@
         );
       };
       document.querySelectorAll("[data-del-sent]").forEach((b) => {
-        b.onclick = () => { if (!confirm("ลบรายการนี้ออกจากทะเบียนส่ง?")) return; db.sent = db.sent.filter((x) => x.id !== b.dataset.delSent); saveDb(); render(); };
+        b.onclick = () => { if (!confirm("ลบรายการนี้ออกจากทะเบียนส่ง?")) return; db.deletedIds = db.deletedIds || {}; db.deletedIds[b.dataset.delSent] = Date.now(); db.sent = db.sent.filter((x) => x.id !== b.dataset.delSent); saveDb(); render(); };
       });
 
       const subResBtn = document.getElementById("submitReserveBtn");
@@ -1687,6 +1763,7 @@
         ensureYearExists(yr);
         const item = {
           id: "res-" + Date.now(),
+          updatedAt: Date.now(),
           year: yr,
           reserveTypeId: document.getElementById("resTypeSel").value,
           docDate: document.getElementById("resDateIn").value.trim() || thaiDateToday(),
@@ -1713,7 +1790,7 @@
           if (!it) return;
           const reason = prompt("ระบุเหตุผลที่ไม่อนุมัติ:", "ข้อมูลไม่ครบถ้วน");
           if (reason === null) return;
-          it.status = "rejected"; it.rejectReason = reason.trim();
+          it.status = "rejected"; it.rejectReason = reason.trim(); it.updatedAt = Date.now();
           saveDb();
           if (it.requesterId) sendPushNotify([it.requesterId], "✕ คำขอจองเลขไม่ได้รับการอนุมัติ", `เรื่อง: ${it.subject} (${it.rejectReason})`);
           showToast("บันทึกไม่อนุมัติและแจ้งเตือนครูแล้ว"); render();

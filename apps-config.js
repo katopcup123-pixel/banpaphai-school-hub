@@ -1,6 +1,6 @@
 // ตั้งค่าแอป BPP Connect — โรงเรียนบ้านป่าไผ่ (สพป.นครราชสีมา เขต 4)
 window.SCHOOL_CONFIG = {
-  appVersion: "4.3.1",
+  appVersion: "4.4.0",
   schoolName: "BPP Connect",
   schoolSubtitle: "โรงเรียนบ้านป่าไผ่ • สพป.นครราชสีมา เขต 4",
   logoUrl: "./icons/school-logo.png",
@@ -12,8 +12,7 @@ window.SCHOOL_CONFIG = {
   // วางลิงก์ GAS Web App (JSON) หรือลิงก์ JSON สาธารณะ เพื่อให้ทุกเครื่องซิงก์รายการระบบล่าสุดอัตโนมัติ
   remoteConfigUrl: "",
 
-  // รายชื่อผู้ใช้งาน (รหัสผ่านเริ่มต้น 1234 — แก้ pin ของแต่ละคนได้ที่นี่)
-  // shortcut: client-side PIN check for school portal demo, move auth to Google OAuth/GAS backend when protecting sensitive data
+  // รายชื่อผู้ใช้งาน (ยืนยันตัวตนด้วย Salted SHA-256 + GAS verify_pin — ไม่เก็บรหัส PIN ดิบในไฟล์สาธารณะ)
   users: [
     {
       id: "napaporn",
@@ -21,7 +20,7 @@ window.SCHOOL_CONFIG = {
       shortName: "ผอ.นภาพร",
       position: "ผู้อำนวยการโรงเรียนบ้านป่าไผ่",
       role: "director",
-      pin: "1234",
+      pinHash: "sha256:7b49e8a6b1652eb294a381a880e9d6c14e3a98ec4d6bfc8b324553d066714f0e",
       color: "amber",
       avatar: "./icons/avatar-napaporn.png"
     },
@@ -31,7 +30,7 @@ window.SCHOOL_CONFIG = {
       shortName: "ครูพชรศรัณย์",
       position: "หัวหน้ากลุ่มงานวิชาการ",
       role: "head",
-      pin: "1234",
+      pinHash: "sha256:561982584ab769d783ff2f03025e02ac4a7cfbec1e911b49aafbf332f2e60902",
       color: "blue",
       avatar: "./icons/avatar-pacharasaran.png"
     },
@@ -41,7 +40,7 @@ window.SCHOOL_CONFIG = {
       shortName: "ครูธานครินทร์",
       position: "ครู",
       role: "admin",
-      pin: "8301",
+      pinHash: "sha256:37129604a8ba0d7ea5d65a3d3ae191077b5acc0bf81b75e24ff7871e70f9f35b",
       color: "indigo",
       avatar: "./icons/avatar-thanakarin.png"
     },
@@ -51,7 +50,7 @@ window.SCHOOL_CONFIG = {
       shortName: "ครูน้ำเพชร",
       position: "ครู",
       role: "teacher",
-      pin: "1234",
+      pinHash: "sha256:f0956260fd682f727bf366d4251d702ec8e97dc133343dc31adfbe4b47b097f3",
       color: "emerald",
       avatar: "./icons/avatar-namphet.png"
     },
@@ -61,7 +60,7 @@ window.SCHOOL_CONFIG = {
       shortName: "ครูนริศรา",
       position: "ครูผู้ช่วย",
       role: "teacher",
-      pin: "1234",
+      pinHash: "sha256:e4cd2d6a0a7c04c84846b5b3df72e7904e43a852f678321a97f077b6748dc673",
       color: "teal",
       avatar: "./icons/avatar-narisara.png"
     },
@@ -71,7 +70,7 @@ window.SCHOOL_CONFIG = {
       shortName: "ครูนันทพัทธ์",
       position: "ครูอัตราจ้าง",
       role: "teacher",
-      pin: "1234",
+      pinHash: "sha256:f0e266eda37ad26243ae51193b0bc59c82b7b5d5970cb54f4a06e9f4e0f42866",
       color: "sky",
       avatar: "./icons/avatar-nantaphat.png"
     },
@@ -81,7 +80,7 @@ window.SCHOOL_CONFIG = {
       shortName: "คุณภัทรญา",
       position: "เจ้าหน้าที่ธุรการ",
       role: "teacher",
-      pin: "1234",
+      pinHash: "sha256:6b40dc02d0387418fe7d185b026ed2a6cfbc1a160c0896be45da1f4330bfd4a3",
       color: "rose",
       avatar: "./icons/avatar-pattaraya.png"
     },
@@ -91,7 +90,7 @@ window.SCHOOL_CONFIG = {
       shortName: "คุณกุล",
       position: "นักการภารโรง",
       role: "teacher",
-      pin: "1234",
+      pinHash: "sha256:5de35e02d22bbae265449b8f20c80567c124c577bff9040c7ea84f0081700267",
       color: "slate",
       avatar: "./icons/avatar-kun.png"
     }

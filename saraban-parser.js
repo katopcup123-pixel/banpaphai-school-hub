@@ -270,7 +270,54 @@
     return res;
   }
 
-  const api = { parseThaiOfficialDoc, normalizeThaiPdfText, isTextReadableThai, extractThaiYear };
+  // รวมข้อมูลทะเบียนรับ/ส่ง/จองเลขระหว่างเครื่องแบบไม่ทับกัน (ใช้ id + updatedAt + tombstone deletedIds)
+  function mergeSarabanDb(localDb, remoteDb) {
+    const l = localDb || {};
+    const r = remoteDb || {};
+    const deletedIds = { ...(r.deletedIds || {}), ...(l.deletedIds || {}) };
+    Object.keys(deletedIds).forEach((id) => {
+      deletedIds[id] = Math.max(Number((r.deletedIds && r.deletedIds[id]) || 0), Number((l.deletedIds && l.deletedIds[id]) || 0));
+    });
+
+    function mergeList(listA, listB) {
+      const byId = new Map();
+      const apply = (arr) => {
+        (Array.isArray(arr) ? arr : []).forEach((item) => {
+          if (!item || !item.id) return;
+          const delTs = Number(deletedIds[item.id] || 0);
+          const itemTs = Number(item.updatedAt || 0);
+          if (delTs && delTs >= itemTs) return;
+          const prev = byId.get(item.id);
+          if (!prev || itemTs >= Number(prev.updatedAt || 0)) {
+            byId.set(item.id, item);
+          }
+        });
+      };
+      apply(listB);
+      apply(listA);
+      const out = Array.from(byId.values());
+      out.sort((x, y) => Number(y.updatedAt || 0) - Number(x.updatedAt || 0));
+      return out;
+    }
+
+    const yearsSet = new Set([...(Array.isArray(r.years) ? r.years : []), ...(Array.isArray(l.years) ? l.years : [])]);
+    const years = Array.from(yearsSet)
+      .map(String)
+      .filter((y) => /^25\d{2}$/.test(y))
+      .sort((a, b) => Number(b) - Number(a));
+
+    return {
+      updatedAt: Math.max(Number(l.updatedAt || 0), Number(r.updatedAt || 0), Date.now()),
+      years,
+      docYearOverrides: { ...(r.docYearOverrides || {}), ...(l.docYearOverrides || {}) },
+      deletedIds,
+      received: mergeList(l.received, r.received),
+      sent: mergeList(l.sent, r.sent),
+      reservations: mergeList(l.reservations, r.reservations)
+    };
+  }
+
+  const api = { parseThaiOfficialDoc, normalizeThaiPdfText, isTextReadableThai, extractThaiYear, mergeSarabanDb };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.BPP_SARABAN = api;
 })(typeof window !== "undefined" ? window : globalThis);

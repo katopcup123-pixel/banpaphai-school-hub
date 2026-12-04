@@ -97,11 +97,66 @@
     });
   }
 
+  // Pure-JS UTF-8 FIPS 180-4 SHA-256 for synchronous salted PIN verification without storing plaintext PINs
+  function sha256Hex(str) {
+    const K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const utf8 = unescape(encodeURIComponent(String(str || "")));
+    const bytes = [];
+    for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while ((bytes.length % 64) !== 56) bytes.push(0);
+    for (let i = 7; i >= 0; i--) bytes.push(i < 4 ? (bitLen >>> (i * 8)) & 0xff : 0);
+    const W = new Array(64);
+    const ror = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < bytes.length; off += 64) {
+      for (let i = 0; i < 16; i++) {
+        W[i] = ((bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3]) >>> 0;
+      }
+      for (let i = 16; i < 64; i++) {
+        const s0 = ror(W[i - 15], 7) ^ ror(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+        const s1 = ror(W[i - 2], 17) ^ ror(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = ror(e, 6) ^ ror(e, 11) ^ ror(e, 25);
+        const ch = (e & f) ^ ((~e) & g);
+        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+        const S0 = ror(a, 2) ^ ror(a, 13) ^ ror(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+      H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+    }
+    return H.map((v) => v.toString(16).padStart(8, "0")).join("");
+  }
+
+  function hashUserPin(userId, pin) {
+    return "sha256:" + sha256Hex("bpp-v4:" + String(userId || "") + ":" + String(pin || ""));
+  }
+
   function authenticateUser(users, userId, pin) {
     const user = (users || []).find((u) => u.id === userId);
     if (!user) return { ok: false, reason: "not_found" };
-    if (String(user.pin) !== String(pin)) return { ok: false, reason: "invalid_pin" };
-    return { ok: true, user };
+    if (user.pinHash) {
+      if (String(user.pinHash) !== hashUserPin(user.id, pin)) return { ok: false, reason: "invalid_pin" };
+      return { ok: true, user };
+    }
+    if (user.pin && String(user.pin) === String(pin)) return { ok: true, user };
+    return { ok: false, reason: "invalid_pin" };
   }
 
   function getInitial(user) {
@@ -142,7 +197,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { filterSystems, authenticateUser, canAccessExecutive, isAdminUser, canManageNews, formatNewsDate, fixDriveImgUrl };
+    module.exports = { filterSystems, authenticateUser, hashUserPin, canAccessExecutive, isAdminUser, canManageNews, formatNewsDate, fixDriveImgUrl };
     return;
   }
 
@@ -196,9 +251,15 @@
         if (Array.isArray(parsed) && parsed.length > 0) {
           const defaultById = Object.fromEntries((config.users || []).map((u) => [u.id, u]));
           const seen = new Set(parsed.map((u) => u.id));
-          const merged = parsed.map((u) => (!u.avatar && defaultById[u.id] && defaultById[u.id].avatar)
-            ? { ...u, avatar: defaultById[u.id].avatar }
-            : u);
+          const merged = parsed.map((u) => {
+            const def = defaultById[u.id];
+            const next = { ...u };
+            if (!next.avatar && def && def.avatar) next.avatar = def.avatar;
+            if (!next.pinHash && next.pin) next.pinHash = hashUserPin(next.id, next.pin);
+            else if (!next.pinHash && def && def.pinHash) next.pinHash = def.pinHash;
+            delete next.pin;
+            return next;
+          });
           (config.users || []).forEach((u) => {
             if (!seen.has(u.id)) merged.push({ ...u });
           });
@@ -1370,9 +1431,10 @@
         name,
         shortName: shortName || u.shortName,
         phone,
-        pin: newPin || u.pin,
+        pinHash: newPin ? hashUserPin(u.id, newPin) : (u.pinHash || hashUserPin(u.id, u.pin || "1234")),
         avatar: avatarData
       };
+      delete updated.pin;
       state.users = state.users.map((x) => (x.id === u.id ? updated : x));
       state.currentUser = updated;
       try { localStorage.setItem(STORAGE_USERS, JSON.stringify(state.users)); } catch (_) {}
@@ -1398,7 +1460,7 @@
         <option value="director" ${existing?.role === "director" ? "selected" : ""}>บทบาท: ผู้อำนวยการ</option>
         <option value="admin" ${existing?.role === "admin" ? "selected" : ""}>บทบาท: แอดมิน</option>
       </select>
-      <input class="admin-input" id="admUsrPin" type="tel" maxlength="4" placeholder="ตั้งรหัส PIN 4 หลัก" value="${esc(existing?.pin || "1234")}" />
+      <input class="admin-input" id="admUsrPin" type="tel" maxlength="4" placeholder="${existing ? "เว้นว่างหากไม่เปลี่ยน (คงเดิม)" : "ตั้งรหัส PIN 4 หลัก"}" value="${existing ? "" : "1234"}" />
       <button class="btn-primary" id="admUsrSaveBtn">บันทึกผู้ใช้งาน</button>
       <button class="btn-secondary" id="admUsrCancelBtn">ยกเลิก</button>
     `;
@@ -1408,14 +1470,17 @@
       const name = document.getElementById("admUsrName").value.trim();
       const pin = document.getElementById("admUsrPin").value.trim();
       if (!name) { notifyIsland("กรุณากรอกชื่อ-นามสกุล"); return; }
-      if (!/^\d{4}$/.test(pin)) { notifyIsland("รหัส PIN ต้องเป็นตัวเลข 4 หลัก"); return; }
+      if ((!existing && !/^\d{4}$/.test(pin)) || (existing && pin && !/^\d{4}$/.test(pin))) {
+        notifyIsland("รหัส PIN ต้องเป็นตัวเลข 4 หลัก"); return;
+      }
+      const id = existing ? existing.id : "usr-" + Date.now();
       const saved = {
-        id: existing ? existing.id : "usr-" + Date.now(),
+        id,
         name,
         shortName: document.getElementById("admUsrShort").value.trim() || name.split(" ")[0],
         position: document.getElementById("admUsrPos").value.trim() || "ครู",
         role: document.getElementById("admUsrRole").value,
-        pin,
+        pinHash: pin ? hashUserPin(id, pin) : (existing.pinHash || hashUserPin(id, existing.pin || "1234")),
         color: existing ? existing.color : ["blue", "emerald", "amber", "teal", "purple", "sky"][state.users.length % 6],
         avatar: existing ? (existing.avatar || "") : ""
       };
@@ -1576,13 +1641,16 @@
           }
           if (Array.isArray(data.users) && data.users.length) {
             const byId = new Map(state.users.map((u) => [u.id, u]));
-            data.users.forEach((u) => {
+              data.users.forEach((u) => {
               const prev = byId.get(u.id) || {};
-              byId.set(u.id, {
+              const mergedUser = {
                 ...prev,
                 ...u,
+                pinHash: u.pinHash || prev.pinHash || (u.pin ? hashUserPin(u.id, u.pin) : ""),
                 avatar: (u.avatar && String(u.avatar).trim()) ? u.avatar : (prev.avatar || "")
-              });
+              };
+              delete mergedUser.pin;
+              byId.set(u.id, mergedUser);
             });
             state.users = [...byId.values()];
             try { localStorage.setItem(STORAGE_USERS, JSON.stringify(state.users)); } catch (_) {}
@@ -2678,7 +2746,7 @@
                     <div class="admin-sys-row">
                       <div style="min-width:0;flex:1">
                         <strong style="font-size:13px">${usr.name}</strong>
-                        <div class="info-meta" style="margin:0">${usr.position} • PIN: ${usr.pin}</div>
+                        <div class="info-meta" style="margin:0">${usr.position} • รหัส PIN: เข้ารหัสแล้ว 🔒</div>
                       </div>
                       <button class="admin-mini-btn" data-adm-usr-edit="${usr.id}">แก้/รหัส</button>
                       ${usr.id !== "thanakarin" ? `<button class="admin-mini-btn del" data-adm-usr-del="${usr.id}">ลบ</button>` : ""}

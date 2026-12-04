@@ -506,3 +506,26 @@ textarea:focus {
     color: #000000 !important;
   }
 }
+
+/* Shared Duotone Pastel Icons & Shimmer Loader */
+.ui-ico {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  vertical-align: -2px;
+}
+.sky-skel {
+  height: 76px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, rgba(219, 234, 254, 0.52) 25%, rgba(255, 255, 255, 0.92) 50%, rgba(219, 234, 254, 0.52) 75%);
+  background-size: 200% 100%;
+  animation: skyShimmer 1.3s ease-in-out infinite;
+}
+[data-theme="dark"] .sky-skel {
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0.72) 25%, rgba(59, 130, 246, 0.24) 50%, rgba(30, 41, 59, 0.72) 75%);
+  background-size: 200% 100%;
+}
+@keyframes skyShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

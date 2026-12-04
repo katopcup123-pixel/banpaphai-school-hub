@@ -248,17 +248,17 @@
     <header class="topbar">
       <div class="top-row">
         <div>
-          <h1>📨 ระบบสารบรรณโรงเรียนบ้านป่าไผ่</h1>
+          <h1 style="display:flex;align-items:center;gap:6px"><svg class="ui-ico" style="width:20px;height:20px;color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" fill="var(--accent-soft)"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg> ระบบสารบรรณโรงเรียนบ้านป่าไผ่</h1>
           <div class="sub-line" id="userSub">ทะเบียนรับ • ทะเบียนส่ง • จองเลข • เอกสารธุรการ</div>
         </div>
-        <button type="button" class="btn-soft" id="exportPdfBtn">🖨️ พิมพ์ A4</button>
+        <button type="button" class="btn-soft" id="exportPdfBtn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" fill="var(--accent-soft)"/></svg> พิมพ์ A4</button>
       </div>
       <div class="seg-bar">
-        <button type="button" class="seg-btn active" data-tab="scan">📥 สแกน</button>
-        <button type="button" class="seg-btn" data-tab="received">📋 รับ<span class="cnt-dot" id="cntRec">0</span></button>
-        <button type="button" class="seg-btn" data-tab="sent">📤 ส่ง<span class="cnt-dot" id="cntSent">0</span></button>
-        <button type="button" class="seg-btn" data-tab="reserve">🎫 จอง<span class="cnt-dot" id="cntRes">0</span></button>
-        <button type="button" class="seg-btn" data-tab="docs">📁 ธุรการ<span class="cnt-dot" id="cntDocs">0</span></button>
+        <button type="button" class="seg-btn active" data-tab="scan"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> สแกน</button>
+        <button type="button" class="seg-btn" data-tab="received"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" fill="var(--accent-soft)"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg> รับ<span class="cnt-dot" id="cntRec">0</span></button>
+        <button type="button" class="seg-btn" data-tab="sent"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2" fill="var(--accent-soft)"/></svg> ส่ง<span class="cnt-dot" id="cntSent">0</span></button>
+        <button type="button" class="seg-btn" data-tab="reserve"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" fill="var(--accent-soft)"/></svg> จอง<span class="cnt-dot" id="cntRes">0</span></button>
+        <button type="button" class="seg-btn" data-tab="docs"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" fill="var(--accent-soft)"/></svg> ธุรการ<span class="cnt-dot" id="cntDocs">0</span></button>
       </div>
       <div class="year-bar" id="yearBar"></div>
     </header>

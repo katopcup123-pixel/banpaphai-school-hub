@@ -222,7 +222,7 @@
               return { ...s, url: nextUrl, color: nextColor, ...(upgrade ? { openExternal: false } : {}) };
             });
           const seen = new Set(cleaned.map((s) => s.id));
-          ["executive-brief", "academic-hub", "student-care", "doc-vault", "saraban"].forEach((newId) => {
+          ["executive-brief", "academic-hub", "student-care", "doc-vault", "saraban", "pr-studio"].forEach((newId) => {
             if (!seen.has(newId)) {
               const def = config.systems.find((x) => x.id === newId);
               if (def) cleaned.unshift(def);
@@ -910,7 +910,20 @@
 
     const u = state.currentUser;
     const now = new Date();
-    const greetWord = getThaiGreeting(u);
+    const hr = now.getHours();
+    const isFem = /^(นางสาว|นาง|ด\.ญ\.|เด็กหญิง)/.test((u && u.name) || "") || !(u && u.name);
+    const suffix = isFem ? "ค่ะ" : "ครับ";
+    let greetWord = hr < 12 ? `อรุณสวัสดิ์${suffix}` : hr < 17 ? `สวัสดี${suffix}` : `สวัสดีตอนเย็น${suffix}`;
+    let subGreeting = hr < 12
+      ? "เช้านี้พร้อมลุยงานโรงเรียนไปด้วยกันนะ"
+      : hr < 17
+        ? "วันนี้มีอะไรให้ BPP Connect ช่วยดูแลบ้าง?"
+        : "สรุปงานวันนี้เรียบร้อยแล้วพักผ่อนด้วยนะ";
+    let bubbleHtml = hr < 12
+      ? 'เช้านี้พร้อมลุยงาน<br>โรงเรียนแล้วนะ <span class="bubble-heart">♡</span>'
+      : hr < 17
+        ? 'ดูแลงานโรงเรียนครบ<br>จบในที่เดียว <span class="bubble-heart">♡</span>'
+        : 'งานครบพร้อมเสมอ<br>พักผ่อนด้วยนะ <span class="bubble-heart">♡</span>';
     const shortName = u ? u.shortName : "";
     const thaiDate = `วัน${THAI_DAYS[now.getDay()]}ที่ ${now.getDate()} ${THAI_MONTHS[now.getMonth()]} ${now.getFullYear() + 543}`;
     const todayStr = formatDateYmd(now);
@@ -919,10 +932,12 @@
     const latestUrgent = state.announcements.find((a) => a.urgent) || state.announcements[0];
     const todayHoliday = THAI_HOLIDAYS[todayStr] || "";
 
+    const rawUrgentTitle = latestUrgent ? String(latestUrgent.title || "").trim() : "";
+    const hasLeadingSym = /^[\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF]/.test(rawUrgentTitle);
     const pillTop = todayHoliday
       ? `🏛️ วันหยุดราชการ • ${todayHoliday}`
-      : latestUrgent
-        ? `✨ ${latestUrgent.title}`
+      : rawUrgentTitle
+        ? (hasLeadingSym ? rawUrgentTitle : `✨ ${rawUrgentTitle}`)
         : `📅 ${thaiDate}`;
     const pillSub = unreadCount > 0
       ? `ประกาศใหม่ ${unreadCount} เรื่อง • กิจกรรมวันนี้ ${todayCount}`
@@ -937,14 +952,14 @@
               <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
             </svg>
           </div>
-          <p class="sky-greeting-sub">วันนี้มีอะไรให้ BPP Connect ช่วยดูแลบ้างคะ?</p>
+          <p class="sky-greeting-sub">${subGreeting}</p>
           <button type="button" class="sky-status-pill" id="heroStatusPill">
             <span class="sky-pill-main">${pillTop}</span>
             <span class="sky-pill-sub">${pillSub}</span>
           </button>
         </div>
         <div class="sky-hero-mascot-wrap" id="heroMascotWrap">
-          <div class="sky-speech-bubble">ดูแลงานโรงเรียนครบ<br>จบในที่เดียว <span class="bubble-heart">♡</span></div>
+          <div class="sky-speech-bubble">${bubbleHtml}</div>
           <img class="sky-mascot-hero" src="./icons/mascot-hero.png?v=431" alt="มาสคอตคุณครูโรงเรียนบ้านป่าไผ่" onerror="this.closest('.sky-hero-mascot-wrap').classList.add('mascot-missing')" />
         </div>
       </div>`;
@@ -2150,6 +2165,26 @@
     const totalArc = nOut * slotDeg;
     const outerStartBase = activeMidDeg - totalArc / 2;
 
+    const RADIAL_SHORT_LABELS = {
+      "executive-brief": "ผู้บริหาร",
+      "academic-hub": "ตารางสอน",
+      saraban: "สารบรรณ",
+      "doc-vault": "คลัง PDF",
+      "student-care": "เยี่ยมบ้าน",
+      "e-budget": "งบประมาณ",
+      supervision: "นิเทศ",
+      bdms: "เอกสาร",
+      certificate: "เกียรติบัตร",
+      "classroom-admin": "ธุรการชั้น",
+      "school-admin-office": "ธุรการ ร.ร.",
+      attendance: "เช็คชื่อ",
+      "pr-studio": "สร้างข่าว PR",
+      "bpp-album": "คลังภาพ",
+      "school-lunch": "อาหารกลางวัน",
+      "e-leave": "ใบลา",
+      "academic-report": "คะแนน"
+    };
+
     const outerWedgesHtml = outerList.map((sys, idx) => {
       const sDeg = outerStartBase + idx * slotDeg;
       const eDeg = sDeg + slotDeg;
@@ -2157,7 +2192,7 @@
       const path = annularSectorPath(cx, cy, 126, 204, sDeg, eDeg);
       const pos = polarXY(cx, cy, 165, mDeg);
       const icoBody = ICONS[sys.icon] || ICONS.folder;
-      const lbl = sys.shortName.length > 10 ? sys.shortName.slice(0, 9) + "…" : sys.shortName;
+      const lbl = RADIAL_SHORT_LABELS[sys.id] || (sys.shortName.length > 11 ? sys.shortName.slice(0, 10) + "…" : sys.shortName);
       return `
         <g class="radial-outer-wedge" data-open="${sys.id}" role="button" tabindex="0" style="animation-delay:${idx * 28}ms">
           <path d="${path}" class="rw-outer-path" style="--cat-col:${activeCatObj.color}" />
@@ -2227,17 +2262,17 @@
     });
     const byId = new Map(allAllowed.map((s) => [s.id, s]));
     const dailyShortcuts = [
-      { id: "saraban", label: "สารบรรณอัจฉริยะ", icon: "fileCheck" },
+      { id: "saraban", label: "สารบรรณ AI", icon: "fileCheck" },
       { id: "bdms", label: "เอกสารธุรการ", icon: "folder" },
       { id: "e-leave", label: "ใบลาออนไลน์", icon: "calendar" },
-      { id: "attendance", label: "บันทึกเข้าแถว", icon: "users" }
+      { id: "pr-studio", label: "สร้างข่าว PR", icon: "image" }
     ].filter((x) => byId.has(x.id));
 
     const secondaryShortcuts = [
-      { id: "doc-vault", label: "คลังเอกสาร PDF", icon: "fileCheck" },
+      { id: "attendance", label: "เช็คชื่อเด็ก", icon: "users" },
       { id: "supervision", label: "นิเทศภายใน", icon: "clipboardCheck" },
       { id: "e-budget", label: "e-Budget", icon: "wallet" },
-      { id: "bpp-album", label: "คลังภาพกิจกรรม", icon: "image" }
+      { id: "doc-vault", label: "คลังเอกสาร", icon: "fileCheck" }
     ].filter((x) => byId.has(x.id));
 
     if (!dailyShortcuts.length) return "";
@@ -2546,7 +2581,7 @@
         ${segHtml}
         ${
           state.obecLoading
-            ? '<div class="empty-state">กำลังดึงข่าวล่าสุดจากเว็บไซต์ สพฐ. (obec.go.th)...</div>'
+            ? '<div class="sky-skel" style="height:82px;margin-bottom:10px"></div><div class="sky-skel" style="height:82px"></div>'
             : state.obecNews.length === 0
               ? '<div class="empty-state">ไม่สามารถดึงข่าว สพฐ. ได้ชั่วคราว กดปุ่มโหลดใหม่</div>'
               : state.obecNews

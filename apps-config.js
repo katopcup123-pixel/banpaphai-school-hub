@@ -1,6 +1,6 @@
 // ตั้งค่าแอป BPP Connect — โรงเรียนบ้านป่าไผ่ (สพป.นครราชสีมา เขต 4)
 window.SCHOOL_CONFIG = {
-  appVersion: "4.1.0",
+  appVersion: "4.2.0",
   schoolName: "BPP Connect",
   schoolSubtitle: "โรงเรียนบ้านป่าไผ่ • สพป.นครราชสีมา เขต 4",
   logoUrl: "./icons/school-logo.png",
@@ -289,6 +289,18 @@ window.SCHOOL_CONFIG = {
       url: "./attendance.html",
       icon: "users",
       color: "blue",
+      pinned: true,
+      directorOnly: false
+    },
+    {
+      id: "pr-studio",
+      name: "สร้างข่าวประชาสัมพันธ์ (PR Studio)",
+      shortName: "สร้างข่าว FB",
+      description: "ออกแบบโปสเตอร์ข่าวโรงเรียนสไตล์ Canva แต่งภาพ ใส่เทมเพลต สติกเกอร์ และแชร์ลง Facebook ทันที",
+      division: "general",
+      url: "./pr-studio.html",
+      icon: "image",
+      color: "sky",
       pinned: true,
       directorOnly: false
     },

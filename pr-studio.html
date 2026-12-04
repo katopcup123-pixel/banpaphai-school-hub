@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>สตูดิโอสร้างข่าว PR — โรงเรียนบ้านป่าไผ่</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "TH SarabunIT9";
+      src: url("./fonts/THSarabunIT9.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "TH SarabunIT9";
+      src: url("./fonts/THSarabunIT9-Bold.ttf") format("truetype");
+      font-weight: 700;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100vw; height: 100%;
+      font-family: "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      overflow: hidden; overflow-x: hidden; touch-action: pan-y;
+    }
+    .app { max-width: 960px; width: 100%; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; }
+    .topbar {
+      flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: calc(10px + env(safe-area-inset-top)) 12px 10px; z-index: 20;
+    }
+    .top-title h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .top-title .sub { font-size: 11px; color: var(--secondary); margin-top: 2px; }
+    .top-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .body-scroll {
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
+      padding: 10px 12px calc(36px + env(safe-area-inset-bottom)); scrollbar-width: none;
+    }
+    .body-scroll::-webkit-scrollbar { display: none; }
+
+    .stage-card {
+      padding: 12px; margin-bottom: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .canvas-wrap {
+      width: 100%; max-width: 420px; display: flex; justify-content: center; align-items: center;
+      border-radius: 16px; overflow: hidden; box-shadow: 0 10px 28px rgba(15, 39, 71, 0.14);
+      border: 1px solid var(--border); background: #fff;
+    }
+    #prCanvas {
+      display: block; width: 100%; height: auto; max-height: 46dvh; object-fit: contain;
+      touch-action: none; cursor: grab;
+    }
+    #prCanvas:active { cursor: grabbing; }
+    .stage-hint { font-size: 11.5px; color: var(--secondary); text-align: center; }
+
+    .seg-bar {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+      background: var(--fill); padding: 4px; border-radius: 15px; margin-bottom: 10px;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--secondary); font-family: inherit;
+      font-size: 11px; font-weight: 600; padding: 8px 2px; border-radius: 11px; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .seg-btn.active { background: var(--surface-strong); color: var(--text); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+
+    .panel-card { padding: 14px; margin-bottom: 12px; }
+    .panel-card h2 { margin: 0 0 10px; font-size: 14.5px; font-weight: 700; }
+    .lbl {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 600; color: var(--secondary); margin: 8px 0 4px;
+    }
+    .field, .select-field, .textarea-field {
+      width: 100%; max-width: 100%; min-width: 0; font-family: inherit; font-size: 16px;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+      border-radius: 12px; padding: 9px 11px; margin-bottom: 8px; outline: none;
+    }
+    .field:focus, .select-field:focus, .textarea-field:focus { border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 11px;
+      border-radius: 999px; cursor: pointer;
+    }
+    .chip.active { background: var(--accent); border-color: var(--accent); color: #FFF; }
+
+    .tpl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    @media (min-width: 640px) { .tpl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .tpl-btn {
+      border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text);
+      border-radius: 15px; padding: 10px; text-align: left; cursor: pointer; font-family: inherit;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .tpl-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+    .tpl-prev {
+      height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: #FFF; font-weight: 700;
+    }
+    .tpl-name { font-size: 12.5px; font-weight: 700; }
+    .tpl-desc { font-size: 11px; color: var(--secondary); }
+
+    .swatch-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .swatch {
+      width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid #FFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); cursor: pointer;
+    }
+    .swatch.active { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+    .color-in { width: 38px; height: 34px; border: none; background: transparent; padding: 0; cursor: pointer; }
+
+    .slot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .slot-box {
+      border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 8px;
+      background: var(--surface-soft); text-align: center; cursor: pointer; position: relative;
+    }
+    .slot-box.active { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+    .slot-thumb {
+      width: 100%; height: 72px; object-fit: cover; border-radius: 10px; background: var(--fill);
+      display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 12px;
+    }
+    .slot-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 4px; }
+
+    .range-in { width: 100%; accent-color: var(--accent); margin: 2px 0 8px; }
+    .btn-primary {
+      width: 100%; border: none; color: #FFF; font-family: inherit; font-size: 14px; font-weight: 700;
+      height: 44px; border-radius: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-fb { background: linear-gradient(135deg, #1877F2, #0C5DC7); box-shadow: 0 6px 16px rgba(24, 119, 242, 0.28); }
+    .btn-soft {
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 600; padding: 8px 11px; border-radius: 11px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-decoration: none;
+    }
+    .btn-soft.danger { color: #DC2626; background: rgba(239, 68, 68, 0.12); border-color: transparent; }
+
+    .sticker-grid { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .stk-btn {
+      font-size: 20px; width: 42px; height: 42px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-soft); cursor: pointer;
+    }
+    .toggle-row { display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0 10px; font-size: 13px; font-weight: 600; }
+    .toggle-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+    .backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.44);
+      backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .sheet {
+      width: 100%; max-width: 540px; max-height: 86dvh; overflow-y: auto; overflow-x: hidden;
+      background: var(--surface-strong); border-radius: 24px 24px 0 0;
+      padding: 12px 16px calc(24px + env(safe-area-inset-bottom));
+      transform: translateY(100%); transition: transform 0.28s var(--spring);
+    }
+    .backdrop.open .sheet { transform: translateY(0); }
+    .grabber { width: 38px; height: 5px; border-radius: 999px; background: var(--fill); margin: 0 auto 12px; }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92); color: #FFF; font-size: 13px; font-weight: 600;
+      padding: 10px 18px; border-radius: 999px; display: none; z-index: 95; text-align: center; max-width: 92vw;
+    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="./sky-pastel-theme.css" />
+</head>
+<body class="sky-page">
+  <div class="app">
+    <header class="topbar sky-header">
+      <div class="top-title">
+        <h1>🎨 สตูดิโอสร้างข่าว PR</h1>
+        <div class="sub">แต่งภาพ • เลือกเทมเพลต • แชร์ลง Facebook</div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-soft" id="savePngBtn">⬇️ บันทึก PNG</button>
+        <button type="button" class="btn-soft sky-btn-primary" id="quickFbBtn" style="color:#FFF;border:none">📘 ลง Facebook</button>
+      </div>
+    </header>
+
+    <main class="body-scroll">
+      <section class="card sky-card stage-card">
+        <div class="canvas-wrap">
+          <canvas id="prCanvas" width="1080" height="1080"></canvas>
+        </div>
+        <div class="stage-hint" id="stageHint">แตะหรือลากสติกเกอร์และข้อความอิสระบนภาพเพื่อย้ายตำแหน่งได้</div>
+      </section>
+
+      <div class="seg-bar">
+        <button type="button" class="seg-btn active" data-tab="templates">🎨 เทมเพลต</button>
+        <button type="button" class="seg-btn" data-tab="photos">🖼️ รูปภาพ</button>
+        <button type="button" class="seg-btn" data-tab="text">✏️ ข้อความ</button>
+        <button type="button" class="seg-btn" data-tab="decor">✨ ตกแต่ง</button>
+        <button type="button" class="seg-btn" data-tab="publish">📘 Facebook</button>
+      </div>
+
+      <section class="card sky-card panel-card" id="editorPanel"></section>
+    </main>
+  </div>
+
+  <div class="backdrop" id="sheetBackdrop">
+    <div class="sheet sky-sheet">
+      <div class="grabber"></div>
+      <div id="sheetContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="./apps-config.js"></script>
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("bpp_connect_theme_v1") || "light";
+
+    const FB_CFG_KEY = "bpp_fb_page_cfg_v1";
+    const SCHOOL_FB_URL = "https://www.facebook.com/bannpapai.school";
+
+    const RATIOS = {
+      "1:1": { label: "1:1 โพสต์ FB", w: 1080, h: 1080 },
+      "4:5": { label: "4:5 แนวตั้ง", w: 1080, h: 1350 },
+      "16:9": { label: "16:9 ปก/แบนเนอร์", w: 1200, h: 675 }
+    };
+
+    const TEMPLATES = [
+      { id: "hero-sky", name: "ข่าวกิจกรรม 1 รูปเด่น", desc: "ภาพใหญ่เต็มตา + แถบพาดหัวไล่สี", slots: 1, grad: "linear-gradient(135deg,#3B82F6,#60A5FA)", ico: "🖼️" },
+      { id: "collage-3", name: "คอลลาจ 3 รูป", desc: "1 ภาพหลัก + 2 ภาพประกอบ", slots: 3, grad: "linear-gradient(135deg,#0EA5E9,#38BDF8)", ico: "🎞️" },
+      { id: "grid-4", name: "ตาราง 4 รูป 2×2", desc: "รวมภาพกิจกรรมครบทุกมุม", slots: 4, grad: "linear-gradient(135deg,#6366F1,#818CF8)", ico: "⊞" },
+      { id: "congrats-gold", name: "ขอแสดงความยินดี", desc: "กรอบทอง-น้ำเงินราชการ + ตรา ร.ร.", slots: 1, grad: "linear-gradient(135deg,#1E3A8A,#D97706)", ico: "🏆" },
+      { id: "pastel-cute", name: "พาสเทลโพลารอยด์", desc: "กรอบรูปน่ารัก + ดาว/เมฆประดับ", slots: 1, grad: "linear-gradient(135deg,#8B5CF6,#EC4899)", ico: "☁️" },
+      { id: "news-strip", name: "แถบข่าวประชาสัมพันธ์", desc: "พาดหัวแถบข่าวด้านบน-ล่างคมชัด", slots: 1, grad: "linear-gradient(135deg,#0F766E,#14B8A6)", ico: "📰" }
+    ];
+
+    const THEMES = [
+      { id: "sky", name: "ฟ้าพาสเทล BPP", primary: "#2F80ED", secondary: "#60A5FA", light: "#EBF5FF", textOnAccent: "#FFFFFF", gold: "#F59E0B" },
+      { id: "royal", name: "น้ำเงินราชการ-ทอง", primary: "#1E3A8A", secondary: "#2563EB", light: "#EFF6FF", textOnAccent: "#FFFFFF", gold: "#D97706" },
+      { id: "mint", name: "เขียวมิ้นต์", primary: "#0D9488", secondary: "#34D399", light: "#ECFDF5", textOnAccent: "#FFFFFF", gold: "#F59E0B" },
+      { id: "lavender", name: "ม่วงลาเวนเดอร์", primary: "#7C3AED", secondary: "#A78BFA", light: "#F5F3FF", textOnAccent: "#FFFFFF", gold: "#FBBF24" },
+      { id: "rose", name: "ชมพูพาสเทล", primary: "#DB2777", secondary: "#F472B6", light: "#FDF2F8", textOnAccent: "#FFFFFF", gold: "#F59E0B" },
+      { id: "warm", name: "ส้มอบอุ่น", primary: "#EA580C", secondary: "#FB923C", light: "#FFF7ED", textOnAccent: "#FFFFFF", gold: "#FBBF24" }
+    ];
+
+    const FILTER_PRESETS = {
+      none: { label: "ต้นฉบับ", brightness: 100, contrast: 100, saturate: 100 },
+      vivid: { label: "สดใส", brightness: 106, contrast: 112, saturate: 132 },
+      warm: { label: "อบอุ่น", brightness: 105, contrast: 104, saturate: 118 },
+      pastel: { label: "พาสเทล", brightness: 112, contrast: 92, saturate: 88 },
+      sharp: { label: "คมชัด", brightness: 102, contrast: 124, saturate: 108 },
+      bw: { label: "ขาวดำ", brightness: 105, contrast: 118, saturate: 0 }
+    };
+
+    const BADGE_PRESETS = ["ข่าวประชาสัมพันธ์", "กิจกรรมโรงเรียน", "ขอแสดงความยินดี", "ประกาศด่วน", "ผลงานวิชาการ"];
+    const STICKERS = ["✨", "🎉", "🏆", "🌟", "❤️", "🎓", "📚", "🏅", "💐", "📌", "👍", "📣"];
+    const DECOR_COLORS = ["#0F2747", "#FFFFFF", "#2F80ED", "#DC2626", "#D97706", "#7C3AED"];
+
+    function thaiDateToday() {
+      const d = new Date();
+      const m = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+      return `${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear() + 543}`;
+    }
+
+    function createEmptySlot() {
+      return { img: null, dataUrl: "", zoom: 1, offsetX: 0, offsetY: 0, brightness: 100, contrast: 100, saturate: 100, preset: "none" };
+    }
+
+    const state = {
+      tab: "templates",
+      ratio: "1:1",
+      templateId: "hero-sky",
+      themeId: "sky",
+      customPrimary: "",
+      slots: [createEmptySlot(), createEmptySlot(), createEmptySlot(), createEmptySlot()],
+      activeSlot: 0,
+      badge: "ข่าวประชาสัมพันธ์",
+      headline: "โรงเรียนบ้านป่าไผ่ จัดกิจกรรมส่งเสริมการเรียนรู้",
+      details: "มุ่งเน้นพัฒนาทักษะผู้เรียนอย่างสร้างสรรค์ เต็มศักยภาพ ตามหลักสูตรสถานศึกษา",
+      dateText: thaiDateToday(),
+      footerText: "โรงเรียนบ้านป่าไผ่ • สพป.นครราชสีมา เขต 4",
+      showLogo: true,
+      showDate: true,
+      fontFamily: "Noto Sans Thai",
+      headlineScale: 100,
+      layers: [],
+      selectedLayerId: null,
+      caption: "",
+      fbPublishedUrl: ""
+    };
+
+    function buildDefaultCaption() {
+      const parts = [
+        `📢 [${state.badge}] ${state.headline}`,
+        state.details ? state.details : "",
+        state.showDate && state.dateText ? `📅 วันที่ ${state.dateText}` : "",
+        `🏫 ${state.footerText}`,
+        "#โรงเรียนบ้านป่าไผ่ #สพปนครราชสีมาเขต4 #BPPConnect"
+      ].filter(Boolean);
+      return parts.join("\n\n");
+    }
+    state.caption = buildDefaultCaption();
+
+    const logoImg = new Image();
+    logoImg.onload = () => renderCanvas();
+    logoImg.onerror = () => {};
+    logoImg.src = "./icons/school-logo.png";
+
+    const canvas = document.getElementById("prCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function activeTheme() {
+      const base = THEMES.find((t) => t.id === state.themeId) || THEMES[0];
+      if (!state.customPrimary) return base;
+      return { ...base, primary: state.customPrimary, secondary: state.customPrimary };
+    }
+    function activeTemplate() {
+      return TEMPLATES.find((t) => t.id === state.templateId) || TEMPLATES[0];
+    }
+    function escHtml(v) {
+      return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2900);
+    }
+    function openSheet(html) {
+      document.getElementById("sheetContent").innerHTML = html;
+      document.getElementById("sheetBackdrop").classList.add("open");
+    }
+    function closeSheet() { document.getElementById("sheetBackdrop").classList.remove("open"); }
+    document.getElementById("sheetBackdrop").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("sheetBackdrop")) closeSheet();
+    });
+
+    // รองรับการตัดบรรทัดภาษาไทยที่ไม่มีช่องว่างโดยวัดความกว้างจริงทีละคำ/ทีละตัวอักษร
+    function wrapThaiText(c, text, maxWidth, maxLines = 4) {
+      const lines = [];
+      const paragraphs = String(text || "").split(/\r?\n/);
+      for (const para of paragraphs) {
+        if (!para.trim()) { lines.push(""); continue; }
+        let cur = "";
+        const tokens = para.split(/( +)/);
+        for (const tok of tokens) {
+          if (c.measureText(cur + tok).width <= maxWidth) {
+            cur += tok;
+          } else if (c.measureText(tok).width <= maxWidth) {
+            if (cur.trim()) lines.push(cur.trim());
+            cur = tok.trimStart();
+          } else {
+            // คำภาษาไทยยาวไม่มีเว้นวรรค -> วัดทีละตัวอักษร (จับคู่สระ/วรรณยุกต์ด้านบน-ล่างให้อยู่กับพยัญชนะ)
+            const clusters = tok.match(/[\u0E01-\u0E2E\u0E40-\u0E44]?.[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g) || Array.from(tok);
+            for (const ch of clusters) {
+              if (c.measureText(cur + ch).width <= maxWidth) {
+                cur += ch;
+              } else {
+                if (cur) lines.push(cur);
+                cur = ch;
+              }
+            }
+          }
+        }
+        if (cur.trim()) lines.push(cur.trim());
+      }
+      if (lines.length > maxLines) {
+        const sliced = lines.slice(0, maxLines);
+        sliced[maxLines - 1] = sliced[maxLines - 1].replace(/.$/, "") + "…";
+        return sliced;
+      }
+      return lines;
+    }
+
+    function drawRoundRectPath(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.arcTo(x + w, y, x + w, y + h, rad);
+      c.arcTo(x + w, y + h, x, y + h, rad);
+      c.arcTo(x, y + h, x, y, rad);
+      c.arcTo(x, y, x + w, y, rad);
+      c.closePath();
+    }
+
+    function drawPhotoSlot(slotIndex, x, y, w, h, radius, theme) {
+      const slot = state.slots[slotIndex] || createEmptySlot();
+      ctx.save();
+      drawRoundRectPath(ctx, x, y, w, h, radius);
+      ctx.clip();
+
+      if (slot.img && slot.img.complete && slot.img.naturalWidth > 0) {
+        const iw = slot.img.naturalWidth;
+        const ih = slot.img.naturalHeight;
+        const baseScale = Math.max(w / iw, h / ih);
+        const scale = baseScale * (slot.zoom || 1);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const maxShiftX = Math.max(40, (dw - w) / 2 + w * 0.2);
+        const maxShiftY = Math.max(40, (dh - h) / 2 + h * 0.2);
+        const dx = x + (w - dw) / 2 + ((slot.offsetX || 0) / 100) * maxShiftX;
+        const dy = y + (h - dh) / 2 + ((slot.offsetY || 0) / 100) * maxShiftY;
+        const warmSepia = slot.preset === "warm" ? "sepia(18%) " : "";
+        ctx.filter = `${warmSepia}brightness(${slot.brightness}%) contrast(${slot.contrast}%) saturate(${slot.saturate}%)`;
+        ctx.drawImage(slot.img, dx, dy, dw, dh);
+        ctx.filter = "none";
+      } else {
+        const g = ctx.createLinearGradient(x, y, x + w, y + h);
+        g.addColorStop(0, theme.light);
+        g.addColorStop(1, "#DCEBFF");
+        ctx.fillStyle = g;
+        ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = theme.primary;
+        ctx.globalAlpha = 0.22;
+        ctx.beginPath();
+        ctx.arc(x + w * 0.5, y + h * 0.44, Math.min(w, h) * 0.14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.72;
+        ctx.font = `700 ${Math.round(Math.min(w, h) * 0.065 + 14)}px "${state.fontFamily}", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`📷 รูปที่ ${slotIndex + 1}`, x + w / 2, y + h * 0.64);
+      }
+      ctx.restore();
+    }
+
+    function drawLogo(x, y, size) {
+      if (!state.showLogo || !logoImg.complete || logoImg.naturalWidth === 0) return;
+      ctx.save();
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.beginPath();
+      ctx.arc(x + size / 2, y + size / 2, size * 0.54, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(logoImg, x, y, size, size);
+      ctx.restore();
+    }
+
+    function drawBadgePill(text, x, y, theme, bgColor, fgColor, fontSize = 26) {
+      if (!text) return 0;
+      ctx.save();
+      ctx.font = `700 ${fontSize}px "${state.fontFamily}", sans-serif`;
+      const tw = ctx.measureText(text).width;
+      const pw = tw + 38;
+      const ph = fontSize + 20;
+      drawRoundRectPath(ctx, x, y, pw, ph, ph / 2);
+      ctx.fillStyle = bgColor || theme.primary;
+      ctx.fill();
+      ctx.fillStyle = fgColor || "#FFFFFF";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, x + 19, y + ph / 2 + 1);
+      ctx.restore();
+      return ph;
+    }
+
+    function drawTypographyBlock(x, y, maxW, theme, opts = {}) {
+      const scale = (state.headlineScale || 100) / 100;
+      const isShort = canvas.height <= 750;
+      const hSize = Math.round((opts.hSize || (isShort ? 38 : 48)) * scale);
+      const dSize = Math.round((opts.dSize || (isShort ? 22 : 27)) * Math.max(0.88, scale * 0.96));
+      const align = opts.align || "left";
+      const cx = align === "center" ? x + maxW / 2 : x;
+
+      ctx.save();
+      ctx.textAlign = align;
+      ctx.textBaseline = "top";
+      ctx.font = `800 ${hSize}px "${state.fontFamily}", sans-serif`;
+      ctx.fillStyle = opts.hColor || "#0F2747";
+      const hLines = wrapThaiText(ctx, state.headline || "หัวข้อข่าวโรงเรียน", maxW, opts.maxHLines || 3);
+      let cy = y;
+      const hStep = Math.round(hSize * 1.24);
+      for (const line of hLines) {
+        ctx.fillText(line, cx, cy);
+        cy += hStep;
+      }
+
+      if (state.details) {
+        cy += 8;
+        ctx.font = `500 ${dSize}px "${state.fontFamily}", sans-serif`;
+        ctx.fillStyle = opts.dColor || "#334155";
+        const dLines = wrapThaiText(ctx, state.details, maxW, opts.maxDLines || 2);
+        const dStep = Math.round(dSize * 1.32);
+        for (const line of dLines) {
+          ctx.fillText(line, cx, cy);
+          cy += dStep;
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawFooterBar(x, y, w, theme, color = "#475569") {
+      ctx.save();
+      ctx.font = `600 22px "${state.fontFamily}", sans-serif`;
+      ctx.fillStyle = color;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(state.footerText, x, y);
+      if (state.showDate && state.dateText) {
+        ctx.textAlign = "right";
+        ctx.fillText(`📅 ${state.dateText}`, x + w, y);
+      }
+      ctx.restore();
+    }
+
+    function measureLayerBox(layer) {
+      ctx.save();
+      if (layer.kind === "sticker") {
+        ctx.font = `${layer.size}px "Noto Sans Thai", "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+        const w = Math.max(layer.size, ctx.measureText(layer.text).width) + 16;
+        const h = layer.size + 16;
+        ctx.restore();
+        return { w, h };
+      }
+      ctx.font = `700 ${layer.size}px "${state.fontFamily}", sans-serif`;
+      const tw = ctx.measureText(layer.text || "ข้อความ").width;
+      const padX = layer.pill ? 26 : 12;
+      const padY = layer.pill ? 16 : 8;
+      ctx.restore();
+      return { w: tw + padX * 2, h: layer.size + padY * 2 };
+    }
+
+    function renderCanvas(opts = {}) {
+      const forExport = !!opts.forExport;
+      const spec = RATIOS[state.ratio] || RATIOS["1:1"];
+      if (canvas.width !== spec.w || canvas.height !== spec.h) {
+        canvas.width = spec.w;
+        canvas.height = spec.h;
+      }
+      const W = canvas.width;
+      const H = canvas.height;
+      const theme = activeTheme();
+      const tpl = state.templateId;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // พื้นหลังพื้นฐาน
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, theme.light);
+      bg.addColorStop(0.6, "#FFFFFF");
+      bg.addColorStop(1, theme.light);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      if (tpl === "hero-sky") {
+        const photoH = Math.round(H * 0.56);
+        drawPhotoSlot(0, 28, 28, W - 56, photoH, 28, theme);
+        // แถบหัวข่าวด้านล่างภาพแบบพาสเทลฟรอสต์
+        const panelY = photoH + 46;
+        drawRoundRectPath(ctx, 28, panelY, W - 56, H - panelY - 28, 28);
+        ctx.fillStyle = "rgba(255,255,255,0.94)";
+        ctx.fill();
+        ctx.strokeStyle = theme.secondary;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        drawLogo(48, 46, 86);
+        const bh = drawBadgePill(state.badge, 56, panelY + 26, theme, theme.primary, "#FFFFFF", 25);
+        drawTypographyBlock(56, panelY + 26 + bh + 18, W - 112, theme, { hSize: H < 800 ? 34 : 46, maxHLines: H < 800 ? 2 : 3 });
+        drawFooterBar(56, H - 58, W - 112, theme);
+      } else if (tpl === "collage-3") {
+        const topH = Math.round(H * 0.25);
+        const headerGrad = ctx.createLinearGradient(0, 0, W, topH);
+        headerGrad.addColorStop(0, theme.primary);
+        headerGrad.addColorStop(1, theme.secondary);
+        ctx.fillStyle = headerGrad;
+        ctx.fillRect(0, 0, W, topH);
+
+        drawLogo(36, 28, 76);
+        const textX = state.showLogo ? 128 : 40;
+        drawBadgePill(state.badge, textX, 26, theme, "rgba(255,255,255,0.22)", "#FFFFFF", 22);
+        drawTypographyBlock(textX, 86, W - textX - 36, theme, { hSize: H < 800 ? 30 : 40, dSize: 22, hColor: "#FFFFFF", dColor: "rgba(255,255,255,0.9)", maxHLines: 2, maxDLines: 1 });
+
+        const gridY = topH + 20;
+        const gridH = H - gridY - 64;
+        const leftW = Math.round((W - 64) * 0.57);
+        const rightW = (W - 64) - leftW - 14;
+        const smallH = (gridH - 14) / 2;
+        drawPhotoSlot(0, 24, gridY, leftW, gridH, 22, theme);
+        drawPhotoSlot(1, 24 + leftW + 14, gridY, rightW, smallH, 20, theme);
+        drawPhotoSlot(2, 24 + leftW + 14, gridY + smallH + 14, rightW, smallH, 20, theme);
+        drawFooterBar(28, H - 32, W - 56, theme);
+      } else if (tpl === "grid-4") {
+        const headH = Math.round(H * 0.27);
+        drawRoundRectPath(ctx, 24, 24, W - 48, headH, 26);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.strokeStyle = theme.secondary;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        drawLogo(46, 44, 78);
+        const tx = state.showLogo ? 142 : 48;
+        drawBadgePill(state.badge, tx, 42, theme, theme.primary, "#FFFFFF", 22);
+        drawTypographyBlock(tx, 102, W - tx - 48, theme, { hSize: H < 800 ? 30 : 40, dSize: 22, maxHLines: 2, maxDLines: 1 });
+
+        const gy = headH + 42;
+        const gh = H - gy - 64;
+        const cw = (W - 64) / 2;
+        const ch = (gh - 14) / 2;
+        drawPhotoSlot(0, 24, gy, cw, ch, 18, theme);
+        drawPhotoSlot(1, 24 + cw + 16, gy, cw, ch, 18, theme);
+        drawPhotoSlot(2, 24, gy + ch + 14, cw, ch, 18, theme);
+        drawPhotoSlot(3, 24 + cw + 16, gy + ch + 14, cw, ch, 18, theme);
+        drawFooterBar(28, H - 32, W - 56, theme);
+      } else if (tpl === "congrats-gold") {
+        const royalBg = ctx.createLinearGradient(0, 0, W, H);
+        royalBg.addColorStop(0, "#0F2557");
+        royalBg.addColorStop(0.5, theme.primary);
+        royalBg.addColorStop(1, "#0B1B3F");
+        ctx.fillStyle = royalBg;
+        ctx.fillRect(0, 0, W, H);
+
+        // กรอบเส้นทอง 2 ชั้น
+        ctx.strokeStyle = theme.gold || "#F59E0B";
+        ctx.lineWidth = 8;
+        drawRoundRectPath(ctx, 24, 24, W - 48, H - 48, 28);
+        ctx.stroke();
+        ctx.lineWidth = 2;
+        drawRoundRectPath(ctx, 38, 38, W - 76, H - 76, 20);
+        ctx.stroke();
+
+        drawLogo(W / 2 - 48, 52, 96);
+        const topPad = state.showLogo ? 160 : 64;
+        const photoW = Math.round(W * 0.72);
+        const photoH = Math.round(H * 0.42);
+        const px = (W - photoW) / 2;
+        // ขอบทองรอบภาพ
+        ctx.fillStyle = theme.gold || "#F59E0B";
+        drawRoundRectPath(ctx, px - 6, topPad - 6, photoW + 12, photoH + 12, 26);
+        ctx.fill();
+        drawPhotoSlot(0, px, topPad, photoW, photoH, 22, theme);
+
+        const textTop = topPad + photoH + 26;
+        ctx.save();
+        ctx.font = `700 28px "${state.fontFamily}", sans-serif`;
+        const bText = state.badge || "ขอแสดงความยินดี";
+        const bw = ctx.measureText(bText).width + 44;
+        drawBadgePill(bText, (W - bw) / 2, textTop, theme, theme.gold || "#F59E0B", "#0F2747", 24);
+        ctx.restore();
+
+        drawTypographyBlock(64, textTop + 58, W - 128, theme, { align: "center", hSize: H < 800 ? 34 : 44, dSize: 24, hColor: "#FFFFFF", dColor: "#E2E8F0", maxHLines: 2, maxDLines: 2 });
+        drawFooterBar(58, H - 64, W - 116, theme, "#FDE68A");
+      } else if (tpl === "pastel-cute") {
+        // วงกลมเมฆพาสเทลประดับพื้นหลัง
+        ctx.save();
+        ctx.fillStyle = "rgba(255,255,255,0.68)";
+        [[90, 90, 120], [W - 90, 140, 140], [110, H - 120, 110], [W - 100, H - 90, 130]].forEach(([cx, cy, r]) => {
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+
+        // กรอบโพลารอยด์เอียงนิดๆ น่ารัก
+        const pw = Math.round(W * 0.78);
+        const ph = Math.round(H * 0.5);
+        const px = (W - pw) / 2;
+        const py = 54;
+        ctx.save();
+        ctx.translate(W / 2, py + ph / 2);
+        ctx.rotate(-0.025);
+        ctx.shadowColor = "rgba(47, 128, 237, 0.18)";
+        ctx.shadowBlur = 24;
+        ctx.fillStyle = "#FFFFFF";
+        drawRoundRectPath(ctx, -pw / 2 - 18, -ph / 2 - 18, pw + 36, ph + 52, 26);
+        ctx.fill();
+        ctx.restore();
+        drawPhotoSlot(0, px, py, pw, ph, 18, theme);
+
+        drawLogo(44, 40, 82);
+        const textTop = py + ph + 54;
+        ctx.save();
+        ctx.font = `700 24px "${state.fontFamily}", sans-serif`;
+        const bw = ctx.measureText(state.badge).width + 38;
+        drawBadgePill(state.badge, (W - bw) / 2, textTop, theme, theme.primary, "#FFFFFF", 24);
+        ctx.restore();
+
+        drawTypographyBlock(64, textTop + 58, W - 128, theme, { align: "center", hSize: H < 800 ? 34 : 44, maxHLines: 2, maxDLines: 2 });
+        drawFooterBar(52, H - 44, W - 104, theme);
+      } else {
+        // news-strip
+        const barTopH = Math.round(H * 0.14);
+        const g = ctx.createLinearGradient(0, 0, W, 0);
+        g.addColorStop(0, theme.primary);
+        g.addColorStop(1, theme.secondary);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, barTopH);
+
+        drawLogo(28, Math.round((barTopH - 72) / 2), 72);
+        drawBadgePill(state.badge, state.showLogo ? 116 : 32, Math.round(barTopH / 2 - 22), theme, "rgba(255,255,255,0.22)", "#FFFFFF", 24);
+        ctx.save();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = `700 24px "${state.fontFamily}", sans-serif`;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        if (state.showDate && state.dateText) ctx.fillText(state.dateText, W - 32, barTopH / 2);
+        ctx.restore();
+
+        const photoY = barTopH + 16;
+        const photoH = Math.round(H * 0.56);
+        drawPhotoSlot(0, 24, photoY, W - 48, photoH, 20, theme);
+
+        const bottomY = photoY + photoH + 18;
+        drawTypographyBlock(34, bottomY, W - 68, theme, { hSize: H < 800 ? 34 : 46, maxHLines: 2, maxDLines: 2 });
+        drawFooterBar(34, H - 34, W - 68, theme, theme.primary);
+      }
+
+      // วาดชั้นสติกเกอร์ & ข้อความอิสระ (เรียงตามลำดับใน state.layers)
+      for (const layer of state.layers) {
+        const box = measureLayerBox(layer);
+        const cx = layer.x * W;
+        const cy = layer.y * H;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(((layer.rotate || 0) * Math.PI) / 180);
+
+        if (layer.kind === "sticker") {
+          ctx.font = `${layer.size}px "Noto Sans Thai", "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(layer.text, 0, 2);
+        } else {
+          if (layer.pill) {
+            drawRoundRectPath(ctx, -box.w / 2, -box.h / 2, box.w, box.h, box.h / 2);
+            ctx.fillStyle = layer.bg || theme.primary;
+            ctx.fill();
+          }
+          ctx.font = `700 ${layer.size}px "${state.fontFamily}", sans-serif`;
+          ctx.fillStyle = layer.color || "#0F2747";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(layer.text || "ข้อความ", 0, 2);
+        }
+
+        if (!forExport && layer.id === state.selectedLayerId) {
+          ctx.strokeStyle = "#2563EB";
+          ctx.lineWidth = 3;
+          ctx.setLineDash([10, 7]);
+          drawRoundRectPath(ctx, -box.w / 2 - 6, -box.h / 2 - 6, box.w + 12, box.h + 12, 14);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    // ลากย้ายสติกเกอร์และข้อความอิสระบนแคนวาส
+    let dragState = null;
+    function canvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const pt = canvasCoords(e);
+      let hit = null;
+      for (let i = state.layers.length - 1; i >= 0; i--) {
+        const l = state.layers[i];
+        const box = measureLayerBox(l);
+        const lx = l.x * canvas.width;
+        const ly = l.y * canvas.height;
+        if (Math.abs(pt.x - lx) <= box.w * 0.6 && Math.abs(pt.y - ly) <= box.h * 0.65) {
+          hit = l; break;
+        }
+      }
+      if (hit) {
+        state.selectedLayerId = hit.id;
+        dragState = { layer: hit, dx: pt.x - hit.x * canvas.width, dy: pt.y - hit.y * canvas.height };
+        canvas.setPointerCapture(e.pointerId);
+        renderCanvas();
+        if (state.tab === "decor") renderEditor();
+      } else if (state.selectedLayerId) {
+        state.selectedLayerId = null;
+        renderCanvas();
+        if (state.tab === "decor") renderEditor();
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragState) return;
+      const pt = canvasCoords(e);
+      dragState.layer.x = Math.min(0.95, Math.max(0.05, (pt.x - dragState.dx) / canvas.width));
+      dragState.layer.y = Math.min(0.95, Math.max(0.05, (pt.y - dragState.dy) / canvas.height));
+      renderCanvas();
+    });
+
+    canvas.addEventListener("pointerup", () => { dragState = null; });
+    canvas.addEventListener("pointercancel", () => { dragState = null; });
+
+    function loadSlotImage(idx, file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          state.slots[idx] = { ...createEmptySlot(), img, dataUrl: String(reader.result) };
+          state.activeSlot = idx;
+          renderCanvas();
+          renderEditor();
+          showToast(`ใส่รูปที่ ${idx + 1} แล้ว!`);
+        };
+        img.onerror = () => showToast("ไม่สามารถเปิดไฟล์รูปภาพนี้ได้");
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderTemplatesTab() {
+      return `
+        <h2>🎨 เลือกสัดส่วน เทมเพลต และโทนสี</h2>
+        <div class="lbl"><span>สัดส่วนภาพ</span></div>
+        <div class="pill-row">
+          ${Object.entries(RATIOS).map(([k, r]) => `
+            <button type="button" class="chip ${state.ratio === k ? "active" : ""}" data-ratio="${k}">${r.label}</button>
+          `).join("")}
+        </div>
+        <div class="lbl"><span>เทมเพลตข่าวประชาสัมพันธ์ (6 แบบ)</span></div>
+        <div class="tpl-grid">
+          ${TEMPLATES.map((t) => `
+            <button type="button" class="tpl-btn ${state.templateId === t.id ? "active" : ""}" data-tpl="${t.id}">
+              <div class="tpl-prev" style="background:${t.grad}">${t.ico}</div>
+              <div class="tpl-name">${t.name}</div>
+              <div class="tpl-desc">${t.desc}</div>
+            </button>
+          `).join("")}
+        </div>
+        <div class="lbl"><span>ชุดสีธีม + ปรับสีเอง</span></div>
+        <div class="swatch-row">
+          ${THEMES.map((th) => `
+            <button type="button" class="swatch ${!state.customPrimary && state.themeId === th.id ? "active" : ""}" data-theme-id="${th.id}" title="${th.name}" style="background:linear-gradient(135deg,${th.primary},${th.secondary})"></button>
+          `).join("")}
+          <input type="color" class="color-in" id="customColorIn" value="${state.customPrimary || activeTheme().primary}" title="เลือกสีหลักเอง" />
+        </div>`;
+    }
+
+    function renderPhotosTab() {
+      const tpl = activeTemplate();
+      const s = state.slots[state.activeSlot] || createEmptySlot();
+      return `
+        <h2>🖼️ รูปกิจกรรมและแต่งภาพ (${tpl.slots} ช่อง)</h2>
+        <div class="slot-grid">
+          ${Array.from({ length: tpl.slots }).map((_, idx) => {
+            const sl = state.slots[idx];
+            return `
+              <div class="slot-box ${state.activeSlot === idx ? "active" : ""}" data-select-slot="${idx}">
+                ${sl.dataUrl ? `<img class="slot-thumb" src="${sl.dataUrl}" alt="" />` : `<div class="slot-thumb">📷 ช่องรูปที่ ${idx + 1}</div>`}
+                <div class="slot-actions">
+                  <label class="btn-soft" style="flex:1;justify-content:center">
+                    <span>${sl.dataUrl ? "เปลี่ยนรูป" : "+ เพิ่มรูป"}</span>
+                    <input type="file" accept="image/*" class="hidden" data-upload-slot="${idx}" />
+                  </label>
+                  ${sl.dataUrl ? `<button type="button" class="btn-soft danger" data-clear-slot="${idx}">✕</button>` : ""}
+                </div>
+              </div>`;
+          }).join("")}
+        </div>
+
+        <div class="lbl"><span>โทนสีภาพสำเร็จรูป (ช่องที่ ${state.activeSlot + 1})</span></div>
+        <div class="pill-row">
+          ${Object.entries(FILTER_PRESETS).map(([k, p]) => `
+            <button type="button" class="chip ${s.preset === k ? "active" : ""}" data-preset="${k}">${p.label}</button>
+          `).join("")}
+        </div>
+
+        <div class="row-2">
+          <div>
+            <div class="lbl"><span>ความสว่าง</span><span>${s.brightness}%</span></div>
+            <input type="range" class="range-in" id="slBright" min="60" max="150" value="${s.brightness}" />
+          </div>
+          <div>
+            <div class="lbl"><span>คอนทราสต์</span><span>${s.contrast}%</span></div>
+            <input type="range" class="range-in" id="slContrast" min="60" max="150" value="${s.contrast}" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <div class="lbl"><span>ความสดสี</span><span>${s.saturate}%</span></div>
+            <input type="range" class="range-in" id="slSat" min="0" max="180" value="${s.saturate}" />
+          </div>
+          <div>
+            <div class="lbl"><span>ซูมภาพ</span><span>${Math.round(s.zoom * 100)}%</span></div>
+            <input type="range" class="range-in" id="slZoom" min="100" max="220" value="${Math.round(s.zoom * 100)}" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <div class="lbl"><span>เลื่อนซ้าย-ขวา</span><span>${s.offsetX}</span></div>
+            <input type="range" class="range-in" id="slOffX" min="-100" max="100" value="${s.offsetX}" />
+          </div>
+          <div>
+            <div class="lbl"><span>เลื่อนขึ้น-ลง</span><span>${s.offsetY}</span></div>
+            <input type="range" class="range-in" id="slOffY" min="-100" max="100" value="${s.offsetY}" />
+          </div>
+        </div>
+        <button type="button" class="btn-soft" id="resetSlotBtn" style="width:100%">↺ รีเซ็ตการแต่งภาพช่องนี้</button>`;
+    }
+
+    function renderTextTab() {
+      return `
+        <h2>✏️ พาดหัว รายละเอียด และฟอนต์</h2>
+        <div class="lbl"><span>ป้ายหมวดหมู่ข่าว</span></div>
+        <div class="pill-row">
+          ${BADGE_PRESETS.map((b) => `<button type="button" class="chip ${state.badge === b ? "active" : ""}" data-badge="${escHtml(b)}">${escHtml(b)}</button>`).join("")}
+        </div>
+        <input class="field" id="txtBadge" value="${escHtml(state.badge)}" placeholder="ป้ายหมวดหมู่ข่าว" />
+        <label class="lbl"><span>พาดหัวข่าว</span></label>
+        <textarea class="textarea-field" id="txtHeadline" rows="2" placeholder="พาดหัวข่าวเด่น">${escHtml(state.headline)}</textarea>
+        <label class="lbl"><span>รายละเอียดสั้นๆ</span></label>
+        <textarea class="textarea-field" id="txtDetails" rows="2" placeholder="รายละเอียดเพิ่มเติม">${escHtml(state.details)}</textarea>
+        <div class="row-2">
+          <div>
+            <label class="lbl"><span>วันที่</span></label>
+            <input class="field" id="txtDate" value="${escHtml(state.dateText)}" />
+          </div>
+          <div>
+            <label class="lbl"><span>ฟอนต์ภาษาไทย</span></label>
+            <select class="select-field" id="txtFont">
+              <option value="Noto Sans Thai" ${state.fontFamily === "Noto Sans Thai" ? "selected" : ""}>Noto Sans Thai (ทันสมัย)</option>
+              <option value="TH SarabunIT9" ${state.fontFamily === "TH SarabunIT9" ? "selected" : ""}>TH SarabunIT9 (ราชการ)</option>
+            </select>
+          </div>
+        </div>
+        <label class="lbl"><span>ข้อความส่วนท้าย</span></label>
+        <input class="field" id="txtFooter" value="${escHtml(state.footerText)}" />
+        <div class="lbl"><span>ขนาดตัวอักษรพาดหัว</span><span>${state.headlineScale}%</span></div>
+        <input type="range" class="range-in" id="txtScale" min="75" max="135" value="${state.headlineScale}" />
+        <div class="toggle-row">
+          <label><input type="checkbox" id="chkLogo" ${state.showLogo ? "checked" : ""} /> แสดงตราโรงเรียน</label>
+          <label><input type="checkbox" id="chkDate" ${state.showDate ? "checked" : ""} /> แสดงวันที่</label>
+        </div>`;
+    }
+
+    function renderDecorTab() {
+      const sel = state.layers.find((l) => l.id === state.selectedLayerId);
+      return `
+        <h2>✨ เพิ่มสติกเกอร์และข้อความอิสระ</h2>
+        <div class="lbl"><span>แตะสติกเกอร์เพื่อเพิ่มบนภาพ (ลากย้ายบนภาพได้เลย)</span></div>
+        <div class="sticker-grid">
+          ${STICKERS.map((st) => `<button type="button" class="stk-btn" data-add-stk="${st}">${st}</button>`).join("")}
+        </div>
+        <button type="button" class="btn-soft sky-btn-primary" id="addFreeTextBtn" style="width:100%;color:#FFF;border:none;margin-bottom:10px">+ เพิ่มข้อความอิสระ / ป้ายลอย</button>
+
+        ${sel ? `
+          <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px">
+            <div class="lbl"><span>ปรับแต่งชิ้นที่เลือก</span></div>
+            <input class="field" id="layerTextIn" value="${escHtml(sel.text)}" />
+            <div class="row-2">
+              <div>
+                <div class="lbl"><span>ขนาด</span><span>${sel.size}px</span></div>
+                <input type="range" class="range-in" id="layerSizeIn" min="24" max="160" value="${sel.size}" />
+              </div>
+              <div>
+                <div class="lbl"><span>หมุนเอียง</span><span>${sel.rotate || 0}°</span></div>
+                <input type="range" class="range-in" id="layerRotIn" min="-30" max="30" value="${sel.rotate || 0}" />
+              </div>
+            </div>
+            ${sel.kind === "text" ? `
+              <div class="lbl"><span>สีตัวอักษร</span></div>
+              <div class="swatch-row" style="margin-bottom:10px">
+                ${DECOR_COLORS.map((c) => `<button type="button" class="swatch ${sel.color === c ? "active" : ""}" data-lcolor="${c}" style="background:${c}"></button>`).join("")}
+              </div>
+              <div class="toggle-row">
+                <label><input type="checkbox" id="layerPillChk" ${sel.pill ? "checked" : ""} /> ใส่พื้นหลังป้ายแคปซูล</label>
+              </div>
+            ` : ""}
+            <button type="button" class="btn-soft danger" id="delLayerBtn" style="width:100%">🗑️ ลบชิ้นนี้</button>
+          </div>
+        ` : `<div class="stage-hint">ยังไม่ได้เลือกสติกเกอร์หรือข้อความ — แตะเพิ่มด้านบนหรือแตะชิ้นบนภาพเพื่อแก้ไข</div>`}`;
+    }
+
+    function readFbCfg() {
+      try {
+        return JSON.parse(localStorage.getItem(FB_CFG_KEY) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function renderPublishTab() {
+      const fb = readFbCfg();
+      const hasFbApi = !!(fb.pageId && fb.pageAccessToken);
+      return `
+        <h2>📘 เผยแพร่ข่าวลง Facebook</h2>
+        <div class="lbl">
+          <span>แคปชันโพสต์ Facebook</span>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn-soft" id="regenCapBtn">✨ สร้างแคปชันใหม่</button>
+            <button type="button" class="btn-soft" id="copyCapBtn">📋 คัดลอก</button>
+          </div>
+        </div>
+        <textarea class="textarea-field" id="fbCaptionIn" rows="4">${escHtml(state.caption)}</textarea>
+        <button type="button" class="btn-primary btn-fb" id="shareFbMainBtn" style="margin-bottom:8px">📘 แชร์ลง Facebook ทันที</button>
+        <div class="row-2" style="margin-bottom:8px">
+          <button type="button" class="btn-soft" id="postGraphFbBtn">🚀 โพสต์ตรงเข้าเพจ (Graph API)</button>
+          <button type="button" class="btn-soft" id="cfgFbPageBtn">⚙️ ${hasFbApi ? "ตั้งค่าเพจ ✓" : "ตั้งค่าเพจ Facebook"}</button>
+        </div>
+        <button type="button" class="btn-soft" id="postBppNewsBtn" style="width:100%">📰 ลงข่าวในแอป BPP Connect ด้วย</button>
+        ${state.fbPublishedUrl ? `<div style="margin-top:8px;text-align:center"><a class="btn-soft" href="${escHtml(state.fbPublishedUrl)}" target="_blank" rel="noopener">🔗 เปิดดูโพสต์บน Facebook ↗</a></div>` : ""}`;
+    }
+
+    function renderEditor() {
+      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === state.tab));
+      const panel = document.getElementById("editorPanel");
+      if (state.tab === "templates") panel.innerHTML = renderTemplatesTab();
+      else if (state.tab === "photos") panel.innerHTML = renderPhotosTab();
+      else if (state.tab === "text") panel.innerHTML = renderTextTab();
+      else if (state.tab === "decor") panel.innerHTML = renderDecorTab();
+      else panel.innerHTML = renderPublishTab();
+      wireEditor();
+    }
+
+    function exportCleanBlob(mime = "image/png", quality = 0.92) {
+      return new Promise((resolve, reject) => {
+        try {
+          renderCanvas({ forExport: true });
+          canvas.toBlob((blob) => {
+            renderCanvas({ forExport: false });
+            if (!blob) reject(new Error("ไม่สามารถสร้างไฟล์ภาพได้"));
+            else resolve(blob);
+          }, mime, quality);
+        } catch (err) {
+          renderCanvas({ forExport: false });
+          reject(err);
+        }
+      });
+    }
+
+    function triggerDownload(blob, filename) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+
+    async function savePng() {
+      try {
+        const blob = await exportCleanBlob("image/png", 0.96);
+        triggerDownload(blob, `BPP_PR_${Date.now()}.png`);
+        showToast("บันทึกภาพ PNG ลงเครื่องแล้ว!");
+      } catch (err) {
+        showToast("บันทึกภาพไม่สำเร็จ: " + (err && err.message ? err.message : "โปรดลองเปิดผ่านเว็บแอป"));
+      }
+    }
+
+    async function shareToFacebookFlow() {
+      const caption = state.caption || buildDefaultCaption();
+      try { await navigator.clipboard.writeText(caption); } catch (_) {}
+      try {
+        const blob = await exportCleanBlob("image/png", 0.96);
+        const file = new File([blob], `bpp_pr_${Date.now()}.png`, { type: "image/png" });
+        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+          await navigator.share({ files: [file], title: state.headline, text: caption });
+          showToast("เปิดหน้าต่างแชร์ลง Facebook แล้ว!");
+          return;
+        }
+        triggerDownload(blob, `BPP_PR_Facebook_${Date.now()}.png`);
+        window.open(SCHOOL_FB_URL, "_blank", "noopener");
+        showToast("ดาวน์โหลดภาพ + คัดลอกแคปชันแล้ว! วางโพสต์ลงเพจโรงเรียนได้เลย");
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        window.open(SCHOOL_FB_URL, "_blank", "noopener");
+        showToast("คัดลอกแคปชันและเปิดหน้าเพจ Facebook โรงเรียนแล้ว");
+      }
+    }
+
+    function openFbConfigSheet() {
+      const cfg = readFbCfg();
+      openSheet(`
+        <h3 style="margin:0 0 6px">⚙️ ตั้งค่าเพจ Facebook (Graph API)</h3>
+        <div class="meta" style="margin-bottom:10px;line-height:1.45">ข้อมูลจะถูกเก็บไว้เฉพาะในเครื่องนี้ (localStorage) เพื่อใช้โพสต์ภาพตรงเข้าเพจโรงเรียน</div>
+        <label class="lbl"><span>Facebook Page ID</span></label>
+        <input class="field" id="fbPageIdIn" placeholder="เช่น 102938475612345" value="${escHtml(cfg.pageId || "")}" />
+        <label class="lbl"><span>Page Access Token</span></label>
+        <input type="password" class="field" id="fbTokenIn" placeholder="EAAG..." value="${escHtml(cfg.pageAccessToken || "")}" />
+        <button type="button" class="btn-primary btn-fb" id="fbSaveCfgBtn">💾 บันทึกการตั้งค่าเพจ</button>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          ${cfg.pageId || cfg.pageAccessToken ? `<button type="button" class="btn-soft danger" id="fbClearCfgBtn" style="flex:1">ล้างข้อมูล</button>` : ""}
+          <button type="button" class="btn-soft" id="fbCloseCfgBtn" style="flex:1">ปิด</button>
+        </div>
+      `);
+      document.getElementById("fbCloseCfgBtn").onclick = closeSheet;
+      const clr = document.getElementById("fbClearCfgBtn");
+      if (clr) clr.onclick = () => {
+        localStorage.removeItem(FB_CFG_KEY);
+        closeSheet(); showToast("ล้างการตั้งค่าเพจ Facebook แล้ว"); renderEditor();
+      };
+      document.getElementById("fbSaveCfgBtn").onclick = () => {
+        const pageId = document.getElementById("fbPageIdIn").value.trim();
+        const pageAccessToken = document.getElementById("fbTokenIn").value.trim();
+        if (!pageId || !pageAccessToken) { showToast("กรุณากรอกทั้ง Page ID และ Access Token"); return; }
+        localStorage.setItem(FB_CFG_KEY, JSON.stringify({ pageId, pageAccessToken }));
+        closeSheet(); showToast("บันทึกข้อมูลเพจ Facebook แล้ว"); renderEditor();
+      };
+    }
+
+    async function postDirectGraphFb() {
+      const cfg = readFbCfg();
+      if (!cfg.pageId || !cfg.pageAccessToken) {
+        openFbConfigSheet();
+        showToast("กรุณาตั้งค่า Page ID และ Token ก่อนโพสต์ตรง");
+        return;
+      }
+      const btn = document.getElementById("postGraphFbBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "กำลังอัปโหลดลงเพจ..."; }
+      try {
+        const blob = await exportCleanBlob("image/png", 0.95);
+        const fd = new FormData();
+        fd.append("source", blob, `bpp_pr_${Date.now()}.png`);
+        fd.append("caption", state.caption || buildDefaultCaption());
+        fd.append("access_token", cfg.pageAccessToken);
+        const res = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(cfg.pageId)}/photos`, { method: "POST", body: fd });
+        const json = await res.json();
+        if (!res.ok || json.error) throw new Error((json.error && json.error.message) || "โพสต์ไม่สำเร็จ");
+        const postId = json.post_id || json.id;
+        state.fbPublishedUrl = postId ? `https://www.facebook.com/${postId}` : SCHOOL_FB_URL;
+        showToast("โพสต์ภาพข่าวลงเพจ Facebook สำเร็จแล้ว!");
+        renderEditor();
+      } catch (err) {
+        showToast("โพสต์เข้าเพจไม่สำเร็จ: " + (err && err.message ? err.message : String(err)));
+        if (btn) { btn.disabled = false; btn.textContent = "🚀 โพสต์ตรงเข้าเพจ (Graph API)"; }
+      }
+    }
+
+    async function postToBppNews() {
+      const apiUrl = (localStorage.getItem("bpp_connect_news_api_v1") || (window.SCHOOL_CONFIG && window.SCHOOL_CONFIG.newsBackendUrl) || "").trim();
+      if (!apiUrl) { showToast("ยังไม่ได้เชื่อมลิงก์ข่าว BPP Connect"); return; }
+      const uid = localStorage.getItem("bpp_connect_user_v1");
+      const users = (window.SCHOOL_CONFIG && window.SCHOOL_CONFIG.users) || [];
+      const u = users.find((x) => x.id === uid) || users[0] || {};
+      const btn = document.getElementById("postBppNewsBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "กำลังส่งลงหน้าข่าวแอป..."; }
+      try {
+        let smallJpeg = "";
+        try {
+          const blob = await exportCleanBlob("image/jpeg", 0.55);
+          if (blob.size <= 28000) {
+            smallJpeg = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.readAsDataURL(blob); });
+          }
+        } catch (_) {}
+        await fetch(apiUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            action: "create",
+            id: "news-" + Date.now(),
+            title: `[${state.badge}] ${state.headline}`,
+            body: state.details || state.caption || state.headline,
+            author: u.name || "งานประชาสัมพันธ์ โรงเรียนบ้านป่าไผ่",
+            authorId: u.id || "",
+            position: u.position || "",
+            urgent: state.badge === "ประกาศด่วน",
+            image: smallJpeg
+          })
+        });
+        showToast("ส่งข่าวขึ้นแอป BPP Connect เรียบร้อยแล้ว!");
+      } catch (_) {
+        showToast("ไม่สามารถส่งเข้าหน้าข่าว BPP Connect ได้");
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "📰 ลงข่าวในแอป BPP Connect ด้วย"; }
+      }
+    }
+
+    function wireEditor() {
+      document.querySelectorAll("[data-ratio]").forEach((b) => {
+        b.onclick = () => { state.ratio = b.dataset.ratio; renderCanvas(); renderEditor(); };
+      });
+      document.querySelectorAll("[data-tpl]").forEach((b) => {
+        b.onclick = () => {
+          state.templateId = b.dataset.tpl;
+          if (state.activeSlot >= activeTemplate().slots) state.activeSlot = 0;
+          renderCanvas(); renderEditor();
+        };
+      });
+      document.querySelectorAll("[data-theme-id]").forEach((b) => {
+        b.onclick = () => { state.themeId = b.dataset.themeId; state.customPrimary = ""; renderCanvas(); renderEditor(); };
+      });
+      const colorIn = document.getElementById("customColorIn");
+      if (colorIn) colorIn.oninput = (e) => { state.customPrimary = e.target.value; renderCanvas(); };
+
+      document.querySelectorAll("[data-select-slot]").forEach((b) => {
+        b.onclick = (e) => {
+          if (e.target.closest("label") || e.target.closest("button") || e.target.tagName === "INPUT") return;
+          state.activeSlot = Number(b.dataset.selectSlot); renderEditor();
+        };
+      });
+      document.querySelectorAll("[data-upload-slot]").forEach((inp) => {
+        inp.onchange = (e) => { if (e.target.files && e.target.files[0]) loadSlotImage(Number(inp.dataset.uploadSlot), e.target.files[0]); };
+      });
+      document.querySelectorAll("[data-clear-slot]").forEach((b) => {
+        b.onclick = () => { state.slots[Number(b.dataset.clearSlot)] = createEmptySlot(); renderCanvas(); renderEditor(); };
+      });
+      document.querySelectorAll("[data-preset]").forEach((b) => {
+        b.onclick = () => {
+          const p = FILTER_PRESETS[b.dataset.preset] || FILTER_PRESETS.none;
+          Object.assign(state.slots[state.activeSlot], { preset: b.dataset.preset, brightness: p.brightness, contrast: p.contrast, saturate: p.saturate });
+          renderCanvas(); renderEditor();
+        };
+      });
+      const bindSlider = (id, key, scale = 1) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.oninput = (e) => {
+          state.slots[state.activeSlot][key] = Number(e.target.value) / scale;
+          const valSpan = el.previousElementSibling && el.previousElementSibling.querySelectorAll("span")[1];
+          if (valSpan) valSpan.textContent = scale === 100 ? `${Math.round(state.slots[state.activeSlot][key] * 100)}%` : (id.startsWith("slOff") ? `${e.target.value}` : `${e.target.value}%`);
+          renderCanvas();
+        };
+      };
+      bindSlider("slBright", "brightness");
+      bindSlider("slContrast", "contrast");
+      bindSlider("slSat", "saturate");
+      bindSlider("slZoom", "zoom", 100);
+      bindSlider("slOffX", "offsetX");
+      bindSlider("slOffY", "offsetY");
+      const resetSlot = document.getElementById("resetSlotBtn");
+      if (resetSlot) resetSlot.onclick = () => {
+        const cur = state.slots[state.activeSlot];
+        Object.assign(cur, { zoom: 1, offsetX: 0, offsetY: 0, brightness: 100, contrast: 100, saturate: 100, preset: "none" });
+        renderCanvas(); renderEditor();
+      };
+
+      document.querySelectorAll("[data-badge]").forEach((b) => {
+        b.onclick = () => { state.badge = b.dataset.badge; renderCanvas(); renderEditor(); };
+      });
+      [["txtBadge", "badge"], ["txtHeadline", "headline"], ["txtDetails", "details"], ["txtDate", "dateText"], ["txtFooter", "footerText"]].forEach(([id, k]) => {
+        const el = document.getElementById(id);
+        if (el) el.oninput = (e) => { state[k] = e.target.value; renderCanvas(); };
+      });
+      const txtFont = document.getElementById("txtFont");
+      if (txtFont) txtFont.onchange = (e) => { state.fontFamily = e.target.value; renderCanvas(); };
+      const txtScale = document.getElementById("txtScale");
+      if (txtScale) txtScale.oninput = (e) => {
+        state.headlineScale = Number(e.target.value);
+        const sp = txtScale.previousElementSibling && txtScale.previousElementSibling.querySelectorAll("span")[1];
+        if (sp) sp.textContent = `${state.headlineScale}%`;
+        renderCanvas();
+      };
+      const chkLogo = document.getElementById("chkLogo");
+      if (chkLogo) chkLogo.onchange = (e) => { state.showLogo = e.target.checked; renderCanvas(); };
+      const chkDate = document.getElementById("chkDate");
+      if (chkDate) chkDate.onchange = (e) => { state.showDate = e.target.checked; renderCanvas(); };
+
+      document.querySelectorAll("[data-add-stk]").forEach((b) => {
+        b.onclick = () => {
+          const id = "l-" + Date.now() + Math.random();
+          state.layers.push({ id, kind: "sticker", text: b.dataset.addStk, x: 0.5, y: 0.45, size: 78, rotate: 0 });
+          state.selectedLayerId = id;
+          renderCanvas(); renderEditor();
+        };
+      });
+      const addFree = document.getElementById("addFreeTextBtn");
+      if (addFree) addFree.onclick = () => {
+        const id = "l-" + Date.now();
+        state.layers.push({ id, kind: "text", text: "เชิญชมผลงานนักเรียน", x: 0.5, y: 0.35, size: 36, color: "#FFFFFF", pill: true, bg: activeTheme().primary, rotate: 0 });
+        state.selectedLayerId = id;
+        renderCanvas(); renderEditor();
+      };
+      const sel = state.layers.find((l) => l.id === state.selectedLayerId);
+      if (sel) {
+        const lText = document.getElementById("layerTextIn");
+        if (lText) lText.oninput = (e) => { sel.text = e.target.value; renderCanvas(); };
+        const lSize = document.getElementById("layerSizeIn");
+        if (lSize) lSize.oninput = (e) => { sel.size = Number(e.target.value); renderCanvas(); };
+        const lRot = document.getElementById("layerRotIn");
+        if (lRot) lRot.oninput = (e) => { sel.rotate = Number(e.target.value); renderCanvas(); };
+        document.querySelectorAll("[data-lcolor]").forEach((b) => {
+          b.onclick = () => { sel.color = b.dataset.lcolor; renderCanvas(); renderEditor(); };
+        });
+        const lPill = document.getElementById("layerPillChk");
+        if (lPill) lPill.onchange = (e) => { sel.pill = e.target.checked; sel.bg = activeTheme().primary; renderCanvas(); };
+        const delL = document.getElementById("delLayerBtn");
+        if (delL) delL.onclick = () => {
+          state.layers = state.layers.filter((x) => x.id !== sel.id);
+          state.selectedLayerId = null;
+          renderCanvas(); renderEditor();
+        };
+      }
+
+      const capIn = document.getElementById("fbCaptionIn");
+      if (capIn) capIn.oninput = (e) => { state.caption = e.target.value; };
+      const regenCap = document.getElementById("regenCapBtn");
+      if (regenCap) regenCap.onclick = () => { state.caption = buildDefaultCaption(); renderEditor(); showToast("สร้างแคปชันใหม่จากหัวข้อข่าวแล้ว"); };
+      const copyCap = document.getElementById("copyCapBtn");
+      if (copyCap) copyCap.onclick = () => navigator.clipboard.writeText(state.caption || "").then(() => showToast("คัดลอกแคปชันแล้ว!"));
+      const shareMain = document.getElementById("shareFbMainBtn");
+      if (shareMain) shareMain.onclick = shareToFacebookFlow;
+      const graphBtn = document.getElementById("postGraphFbBtn");
+      if (graphBtn) graphBtn.onclick = postDirectGraphFb;
+      const cfgBtn = document.getElementById("cfgFbPageBtn");
+      if (cfgBtn) cfgBtn.onclick = openFbConfigSheet;
+      const newsBtn = document.getElementById("postBppNewsBtn");
+      if (newsBtn) newsBtn.onclick = postToBppNews;
+    }
+
+    document.querySelectorAll(".seg-btn").forEach((b) => {
+      b.onclick = () => { state.tab = b.dataset.tab; renderEditor(); };
+    });
+    document.getElementById("savePngBtn").onclick = savePng;
+    document.getElementById("quickFbBtn").onclick = () => { state.tab = "publish"; renderEditor(); shareToFacebookFlow(); };
+
+    renderCanvas();
+    renderEditor();
+  </script>
+</body>
+</html>
